@@ -1,0 +1,134 @@
+{
+  "character": "malik",
+  "spec_version": "1.1.0",
+  "note": "Verwachte landmark-y (px) per view. Kopieer naar final/<naam>_landmarks.json en vul de GEMETEN y-waarden van de definitieve render in.",
+  "sets": {
+    "body": {
+      "front": {
+        "file": "malik_body_front.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2902.5,
+          "knee": 2667.5,
+          "crotch": 2252.5,
+          "wrist": 1856.7,
+          "elbow": 1621.6,
+          "shoulder_line": 1360.0,
+          "chin": 1252.5,
+          "eye_line": 997.5,
+          "skull_top": 615.0,
+          "hair_top": 455.0
+        }
+      },
+      "left": {
+        "file": "malik_body_left.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2902.5,
+          "knee": 2667.5,
+          "crotch": 2252.5,
+          "shoulder_line": 1360.0,
+          "chin": 1252.5,
+          "eye_line": 997.5,
+          "skull_top": 615.0,
+          "hair_top": 455.0
+        }
+      },
+      "right": {
+        "file": "malik_body_right.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2902.5,
+          "knee": 2667.5,
+          "crotch": 2252.5,
+          "shoulder_line": 1360.0,
+          "chin": 1252.5,
+          "eye_line": 997.5,
+          "skull_top": 615.0,
+          "hair_top": 455.0
+        }
+      },
+      "back": {
+        "file": "malik_body_back.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2902.5,
+          "knee": 2667.5,
+          "crotch": 2252.5,
+          "wrist": 1856.7,
+          "elbow": 1621.6,
+          "shoulder_line": 1360.0,
+          "skull_top": 615.0,
+          "hair_top": 455.0
+        }
+      },
+      "three_quarter": {
+        "file": "malik_body_three_quarter.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2902.5,
+          "knee": 2667.5,
+          "crotch": 2252.5,
+          "shoulder_line": 1360.0,
+          "chin": 1252.5,
+          "eye_line": 997.5,
+          "skull_top": 615.0,
+          "hair_top": 455.0
+        }
+      }
+    },
+    "head": {
+      "front": {
+        "file": "malik_head_front.png",
+        "landmarks_y_px": {
+          "hair_top": 236.0,
+          "skull_top": 620.0,
+          "eye_line": 1538.0,
+          "nose_tip": 1754.0,
+          "mouth_line": 1904.0,
+          "chin": 2150.0
+        }
+      },
+      "left": {
+        "file": "malik_head_left.png",
+        "landmarks_y_px": {
+          "hair_top": 236.0,
+          "skull_top": 620.0,
+          "eye_line": 1538.0,
+          "nose_tip": 1754.0,
+          "mouth_line": 1904.0,
+          "chin": 2150.0
+        }
+      },
+      "right": {
+        "file": "malik_head_right.png",
+        "landmarks_y_px": {
+          "hair_top": 236.0,
+          "skull_top": 620.0,
+          "eye_line": 1538.0,
+          "nose_tip": 1754.0,
+          "mouth_line": 1904.0,
+          "chin": 2150.0
+        }
+      },
+      "back": {
+        "file": "malik_head_back.png",
+        "landmarks_y_px": {
+          "hair_top": 236.0,
+          "skull_top": 620.0
+        }
+      },
+      "three_quarter": {
+        "file": "malik_head_three_quarter.png",
+        "landmarks_y_px": {
+          "hair_top": 236.0,
+          "skull_top": 620.0,
+          "eye_line": 1538.0,
+          "nose_tip": 1754.0,
+          "mouth_line": 1904.0,
+          "chin": 2150.0
+        }
+      }
+    }
+  }
+}

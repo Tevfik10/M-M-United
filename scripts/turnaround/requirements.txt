@@ -1,0 +1,4 @@
+# Getest met Python 3.11+ en deze versies (2026-09-24).
+Pillow==12.3.0
+numpy==2.4.6
+PyYAML==6.0.1

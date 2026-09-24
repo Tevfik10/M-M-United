@@ -1,6 +1,22 @@
-# M&M United — Mahir & Malik 3D-animatieserie
+# M&M United: Mahir & Malik 3D-animatieserie
 
 Blender/bpy-productiepipeline voor een YouTube-serie rond Mahir en Malik.
 
-Status: **Fase 1 — technisch plan** (nog geen code).
-Zie [`docs/FASE1_TECHNISCH_PLAN.md`](docs/FASE1_TECHNISCH_PLAN.md).
+**Status:** modeling spec v1.0 gelockt (v1.1.0 additief) · turnaround-templates en validator gereed ·
+nog geen modeling.
+
+| Document | Inhoud |
+|---|---|
+| [`docs/FASE1_TECHNISCH_PLAN.md`](docs/FASE1_TECHNISCH_PLAN.md) | technisch plan, analyse character sheet |
+| [`docs/MODELING_TURNAROUND_SPEC.md`](docs/MODELING_TURNAROUND_SPEC.md) | maatvoering en turnaround-eisen |
+| [`docs/TURNAROUND_TEMPLATES.md`](docs/TURNAROUND_TEMPLATES.md) | templates genereren en turnarounds valideren |
+
+Source of truth: `characters/<naam>/modeling_spec.yaml` (maten) en
+`characters/_reference/mm_character_sheet_v001.png` (visuele identiteit).
+
+```bash
+pip install -r scripts/turnaround/requirements.txt
+python3 scripts/turnaround/generate_templates.py --check   # templates reproduceerbaar?
+python3 scripts/turnaround/validate_turnaround.py          # definitieve turnaround valideren
+python3 -m unittest tests.test_turnaround -v
+```

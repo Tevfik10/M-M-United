@@ -17,7 +17,11 @@
 # =====================================================================
 
 character: mahir
-spec_version: 1.0.0
+spec_version: 1.1.0
+# changelog:
+#   1.0.0  2026-09-24  gelockt door eigenaar
+#   1.1.0  2026-09-24  ADDITIEF: ankle-landmark, sectie turnaround + tolerances.
+#                      Geen enkele 1.0.0-waarde gewijzigd.
 age_look: 6
 role: oudere broer
 
@@ -45,6 +49,7 @@ body:
     shoulder_line_to_crotch: 1.60
     crotch_to_floor: 1.45       # binnenbeen incl. zool
   landmarks_from_floor_m:
+    ankle: 0.065              # v1.1.0: enkelgewricht = 0.25 H (±0.71x schoenhoogte)
     knee: 0.187
     crotch: 0.377
     shoulder_line: 0.793
@@ -267,3 +272,44 @@ never_change:
   - geen merken of merkachtige logo's
 
 silhouette_signature: [warrig puntig haar, grote uitstekende oren, rood jack met één witte mouwbaan]
+
+# ---------------------------------------------------------------------
+# 16. TURNAROUND (v1.1.0): canvas, schaal en toleranties
+#     Gebruikt door scripts/turnaround/generate_templates.py en
+#     scripts/turnaround/validate_turnaround.py. Identiek voor Mahir en Malik.
+# ---------------------------------------------------------------------
+turnaround:
+  views: [front, left, right, back, three_quarter]
+  view_definitions:
+    front: character kijkt recht in de lens
+    left: linkerkant van het character zichtbaar, neus wijst naar links in beeld
+    right: rechterkant van het character zichtbaar, neus wijst naar rechts in beeld
+    back: achterkant
+    three_quarter: 45 graden gedraaid, linkerwang naar camera, neus schuin links in beeld
+  body:
+    canvas_px: [2400, 3200]       # breedte, hoogte
+    px_per_mm: 2.5
+    floor_y_px: 3050
+    centerline_x_px: 1200
+  head:
+    canvas_px: [2400, 2400]
+    px_per_mm: 6.0
+    chin_y_px: 2150
+    centerline_x_px: 1200
+  background_hex: "#C8C8C8"
+  arm_pose:
+    angle_below_horizontal_deg: 45
+    pivot: acromion             # op schouderlijn-hoogte, x = +/- shoulders.body_acromion_to_acromion / 2
+    elbow_bend_deg_ignored: 10  # templates tekenen de arm gestrekt (constructielijn)
+
+tolerances:
+  body_landmark_mm: 6.0         # = 15 px bij 2.5 px/mm (±0.5% van de lichaamslengte)
+  head_landmark_mm: 2.0         # = 12 px bij 6 px/mm
+  total_height_pct: 0.5
+  head_height_pct: 1.5
+  centerline_mm: 6.0
+  cross_view_mm: 6.0            # dezelfde landmark in verschillende views
+  left_right_height_pct: 0.5
+  left_right_mirror_iou_min: 0.85
+  background_rgb: 3
+  height_ratio_malik_mahir: {target: 0.87, abs: 0.01}

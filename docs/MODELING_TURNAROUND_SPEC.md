@@ -3,7 +3,11 @@
 > **Doel:** de exacte eisen voor de *definitieve* modeling-turnaround. Die turnaround wordt de
 > referentie in Blender (image-planes in orthografische views) voor het bouwen van de master characters.
 >
-> **Status:** spec v1.0, ter goedkeuring. Er wordt nog niet gemodelleerd.
+> **Status:** spec **v1.0 gelockt** (2026-09-24); v1.1.0 voegt additief enkelhoogte, turnaround-instellingen en toleranties toe.
+> Templates en validator: [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md).
+>
+> **Source of truth:** `modeling_spec.yaml` voor alle maten (bij een maatconflict wint de YAML);
+> de character sheet / goedgekeurde character reference voor gezicht, uitstraling, haar en identity.
 >
 > **Machineleesbare bron:** `characters/mahir/modeling_spec.yaml` en `characters/malik/modeling_spec.yaml`.
 > Bij verschil tussen dit document en de YAML is de **YAML leidend**.
@@ -259,16 +263,15 @@ en dat is te weinig om het gezicht nauwkeurig te modelleren.
 | # | View | Rotatie character | Richting in beeld |
 |---|---|---|---|
 | 1 | `front` | 0° | kijkt recht in de lens |
-| 2 | `side_L` | 90° | **linkerkant** van het character zichtbaar, neus wijst naar **links** in beeld (= Blender *Right* view, Numpad 3) |
-| 3 | `side_R` | 270° | rechterkant zichtbaar, neus wijst naar **rechts** in beeld (= Blender *Left* view, Ctrl+Numpad 3) |
+| 2 | `left` | 90° | **linkerkant** van het character zichtbaar, neus wijst naar **links** in beeld (= Blender *Right* view, Numpad 3) |
+| 3 | `right` | 270° | rechterkant zichtbaar, neus wijst naar **rechts** in beeld (= Blender *Left* view, Ctrl+Numpad 3) |
 | 4 | `back` | 180° | achterkant (= Blender *Back* view, Ctrl+Numpad 1) |
 | 5 | `three_quarter` | 45° | linkerwang naar camera, neus wijst schuin links in beeld |
 
 - **Full-body set:** alle 5 views.
-- **Head set:** front, side_L, back, three_quarter. Het hoofd en de bovenkant van de schouders.
+- **Head set:** ook alle 5 views (front, left, right, back, three_quarter): het hoofd en de bovenkant van de schouders.
 
-Omdat het model symmetrisch is, kan side_R een gespiegelde side_L zijn, **behalve** bij asymmetrische details:
-Mahirs vlag-embleem en de haarlokken, die niet symmetrisch zijn. Daarom worden beide zijkanten apart geleverd.
+Beide zijkanten worden apart geleverd, omdat Mahirs vlag-embleem en haarlokken asymmetrisch zijn.
 
 ### 3.2 Projectie
 
@@ -290,20 +293,9 @@ verhoudingen automatisch en kunnen de beelden direct naast elkaar in Blender.
 | Mahir hoogte in beeld | 2938 px (tot haartop) ✔ ≥ 2048 | kin → haartop 1902 px |
 | Malik hoogte in beeld | 2595 px (tot haartop) ✔ ≥ 2048 | kin → haartop 1914 px |
 
-**Hulplijnen full-body** (y-pixel op het canvas; lever ze **op een aparte laag/versie**, niet in de schone view):
-
-| Lijn | Mahir y | Malik y |
-|---|---|---|
-| Haartop | 112 | 455 |
-| Schedeltop | 255 | 615 |
-| Ooglijn | 664 | 997 |
-| Neuspunt | 775 | 1086 |
-| Mondlijn | 827 | 1150 |
-| Kin | 905 | 1252 |
-| Schouderlijn | 1068 | 1361 |
-| Kruis | 2108 | 2253 |
-| Knie | 2582 | 2668 |
-| Vloer | 3050 | 3050 |
+**Hulplijnen full-body:** de exacte waarden (inclusief elleboog, pols en enkel) staan in
+`characters/<naam>/turnaround/template/<naam>_turnaround_template.json` en in [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md) §3.
+Die gegenereerde waarden zijn leidend. (Een eerdere handmatige tabel hier week door afronding soms 1 px af.)
 
 De hulplijnen moeten in **alle views** van één character op exact dezelfde y liggen. Tolerantie ±0,5% (±15 px).
 
@@ -337,22 +329,9 @@ De hulplijnen moeten in **alle views** van één character op exact dezelfde y l
 
 - **PNG**, sRGB, 8-bit, zonder transparantie (zodat het achtergrondgrijs meetbaar is).
 - **Geen** tekst, labels, watermerk of logo in de views zelf.
-- Locatie: `characters/<naam>/reference/turnaround_v001/`
-
-```
-characters/mahir/reference/turnaround_v001/
-  mahir_body_front.png          2400x3200
-  mahir_body_side_L.png
-  mahir_body_side_R.png
-  mahir_body_back.png
-  mahir_body_three_quarter.png
-  mahir_head_front.png          2400x2400
-  mahir_head_side_L.png
-  mahir_head_back.png
-  mahir_head_three_quarter.png
-  guides/                       zelfde bestanden met hulplijnen
-characters/malik/reference/turnaround_v001/   (identiek, prefix malik_)
-```
+- Locatie en naamgeving: zie [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md) §1 en §6:
+  `characters/<naam>/turnaround/final/<naam>_<body|head>_<front|left|right|back|three_quarter>.png`
+  + `<naam>_landmarks.json`.
 
 ---
 
@@ -378,11 +357,11 @@ In alle routes geldt: **de sheet-hero en de portretten zijn de rechter** voor he
 
 Een turnaround is pas goedgekeurd als **alle** punten kloppen:
 
-**Automatisch te controleren (script, volgt later):**
+**Automatisch te controleren:** `scripts/turnaround/validate_turnaround.py` (zie `TURNAROUND_TEMPLATES.md` §6).
 - [ ] Canvasmaten, bestandsnamen en achtergrondkleur `#C8C8C8` (±3 per kanaal) kloppen.
 - [ ] Hulplijnen: haartop, schedeltop, ooglijn, kin, schouder, kruis, knie en vloer liggen in alle views binnen ±15 px van de tabel.
 - [ ] Hoogte tot schedeltop: Malik / Mahir = 0,87 (±0,01).
-- [ ] Side_L en side_R zijn even groot (bounding box ±0,5%).
+- [ ] Left en right zijn even groot en uitgelijnd (±0,5%, gespiegelde IoU ≥ 0,85).
 - [ ] Silhouettest: Mahir en Malik zijn in silhouet duidelijk verschillend; Mahirs haar puntig, Maliks haar rond.
 - [ ] Kleurstalen van huid, haar, iris en kleding binnen ΔE < 8 van §2.13.
 
@@ -402,6 +381,6 @@ Na akkoord wordt turnaround v001 **vergrendeld**, net als de sheet. Wijzigingen 
 ## 6. Wat hierna komt (nog niet uitvoeren)
 
 1. Jij keurt deze spec (maten, beslissingen, outfit-correcties).
-2. Ik genereer de lege turnaround-sjablonen met hulplijnen (script, deterministisch).
+2. ✅ Lege turnaround-templates met hulplijnen gegenereerd (`scripts/turnaround/generate_templates.py`).
 3. De turnaround wordt gemaakt volgens route 1, 2 of 3 en gekeurd (G2).
 4. Pas dan: Blender-referentiescene met image-planes op deze schaal, en de blockout.

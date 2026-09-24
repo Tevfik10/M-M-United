@@ -1,0 +1,156 @@
+{
+  "character": "malik",
+  "spec_version": "1.1.0",
+  "spec_sha256": "4484a561b40a5d9d6bb2c930fe6e638ead2f21802af48eb6af9346c82f9a5e36",
+  "generator_version": "1.0.0",
+  "background_hex": "#C8C8C8",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "back",
+    "three_quarter"
+  ],
+  "sets": {
+    "body": {
+      "canvas_px": [
+        2400,
+        3200
+      ],
+      "px_per_mm": 2.5,
+      "anchor": "floor",
+      "anchor_y_px": 3050,
+      "centerline_x_px": 1200,
+      "landmarks_mm_above_anchor": {
+        "ankle": 59.0,
+        "knee": 153.0,
+        "crotch": 319.0,
+        "shoulder_line": 676.0,
+        "chin": 719.0,
+        "mouth_line": 760.0,
+        "nose_tip": 785.0,
+        "eye_line": 821.0,
+        "skull_top": 974.0,
+        "hair_top": 1038.0,
+        "floor": 0.0,
+        "elbow": 571.35,
+        "wrist": 477.3,
+        "fingertip": 422.86
+      },
+      "landmarks_y_px": {
+        "ankle": 2902.5,
+        "knee": 2667.5,
+        "crotch": 2252.5,
+        "shoulder_line": 1360.0,
+        "chin": 1252.5,
+        "mouth_line": 1150.0,
+        "nose_tip": 1087.5,
+        "eye_line": 997.5,
+        "skull_top": 615.0,
+        "hair_top": 455.0,
+        "floor": 3050.0,
+        "elbow": 1621.6,
+        "wrist": 1856.7,
+        "fingertip": 1992.9
+      },
+      "lateral_mm": {
+        "shoulder_half": 121.0,
+        "shoulder_clothed_half": 143.0,
+        "hips_half": 115.0,
+        "head_half": 121.0,
+        "head_ears_half": 138.98,
+        "hair_half": 168.3
+      },
+      "arm_points_mm": {
+        "acromion": [
+          121.0,
+          676.0
+        ],
+        "elbow": [
+          225.65,
+          571.35
+        ],
+        "wrist": [
+          319.7,
+          477.3
+        ],
+        "fingertip": [
+          374.14,
+          422.86
+        ]
+      },
+      "blender_image_plane": {
+        "size_m": [
+          0.96,
+          1.28
+        ],
+        "center_world_z_m": 0.58,
+        "center_world_lateral_m": 0.0,
+        "note": "front/back: plane in XZ-vlak op Y achter het model; left/right: YZ-vlak. Orthografische camera; 1 BU = 1 m."
+      }
+    },
+    "head": {
+      "canvas_px": [
+        2400,
+        2400
+      ],
+      "px_per_mm": 6.0,
+      "anchor": "chin",
+      "anchor_y_px": 2150,
+      "centerline_x_px": 1200,
+      "landmarks_mm_above_anchor": {
+        "chin": 0.0,
+        "mouth_line": 41.0,
+        "nose_tip": 66.0,
+        "eye_line": 102.0,
+        "eye_top": 128.6,
+        "eye_bottom": 75.4,
+        "brow_bottom": 148.2,
+        "skull_top": 255.0,
+        "hair_top": 319.0,
+        "shoulder_line": -43.0,
+        "ear_bottom": 66.0,
+        "ear_top": 127.0
+      },
+      "landmarks_y_px": {
+        "chin": 2150.0,
+        "mouth_line": 1904.0,
+        "nose_tip": 1754.0,
+        "eye_line": 1538.0,
+        "eye_top": 1378.4,
+        "eye_bottom": 1697.6,
+        "brow_bottom": 1260.8,
+        "skull_top": 620.0,
+        "hair_top": 236.0,
+        "shoulder_line": 2408.0,
+        "ear_bottom": 1754.0,
+        "ear_top": 1388.0
+      },
+      "lateral_mm": {
+        "head_half": 121.0,
+        "head_ears_half": 138.98,
+        "hair_half": 168.3,
+        "chin_half": 57.5,
+        "eye_inner": 29.4,
+        "eye_outer": 85.4,
+        "eye_center": 57.4,
+        "iris_radius": 20.16,
+        "eye_half_open": 26.6,
+        "nose_half": 19.5,
+        "mouth_half": 45.0,
+        "head_depth": 268.0,
+        "neck_half": 53.55
+      },
+      "arm_points_mm": {},
+      "blender_image_plane": {
+        "size_m": [
+          0.4,
+          0.4
+        ],
+        "center_world_z_m": 0.877333,
+        "center_world_lateral_m": 0.0,
+        "note": "front/back: plane in XZ-vlak op Y achter het model; left/right: YZ-vlak. Orthografische camera; 1 BU = 1 m."
+      }
+    }
+  }
+}
