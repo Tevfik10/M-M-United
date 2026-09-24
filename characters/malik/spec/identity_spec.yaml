@@ -1,0 +1,35 @@
+# Identity spec: Malik. Afgeleid van characters/_reference/mm_character_sheet_v001.png
+# Status: CONCEPT (wacht op antwoorden op de open vragen in docs/FASE1_TECHNISCH_PLAN.md §1.4)
+character: malik
+source_sheet: characters/_reference/mm_character_sheet_v001.png
+source_sheet_sha256: 9d65d8680c4ac0d0ae7306859633656c49e848e4478d5dcffa87fe4420f9c303
+age_look: 4
+role: jongere broer
+personality: [vrolijk, slim, ondeugend, grappig, creatief]
+primary_color: yellow
+proportions:
+  height_ratio: 0.87          # t.o.v. Mahir (open vraag)
+  head_heights: 3.1
+locked:
+  face_shape: rond, bolle wangen, zachte kleine kin
+  eyes: {size: zeer groot (groter dan Mahir), shape: rond, iris: bruin, open: wijd}
+  brows: {rest: lichtbruin, dun, geboogd, hoog}
+  nose: klein rond knopneusje, iets breder/platter dan Mahir
+  mouth_rest: brede open lach, boventanden zichtbaar
+  ears: middelgroot, deels onder krullen
+  hair: {color: kastanje/roodbruin, style: dichte krullen (ringlets), ronde bol, volume rondom incl. nek, krullen op voorhoofd}
+  skin: vrijwel gelijk aan Mahir, fractie lichter/rozer, rode blosjes
+measured_colors:   # gerenderd, neutraal licht (turnaround), geen albedo
+  hair:   {shadow: "#331105", mid: "#672B10", light: "#9B4A20"}
+  skin:   {shadow: "#CF6E3E", mid: "#F19359", light: "#EFBB8F"}
+  hoodie: {shadow: "#E18D0B", mid: "#FABD21"}
+  pants:  {shadow: "#271A17", mid: "#5C321E"}
+default_outfit:
+  top: gele hoodie, capuchon, koordjes, kangoeroezak, grote zwart-witte voetbal op borst
+  bottom: donkere cargo-jogger
+  shoes: witte sneakers met blauw/navy, geen merklogo
+  backpack: blauw met voetbal
+outfits_later: [school, sport, vakantie]
+expressions: [blij, verrast, ondeugend, nieuwsgierig, bedenkelijk, lachen, sad]
+silhouette_signature: [ronde bol kastanjekrullen, kleiner en ronder lijf, gele hoodie met voetbal]
+open_questions: [lengteverhouding, iriskleur]

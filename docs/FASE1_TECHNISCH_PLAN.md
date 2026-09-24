@@ -5,60 +5,168 @@
 
 ---
 
-## 0. Openstaand blokkerend punt: de character sheet
+## 0. Bron: de character sheet
 
-De character sheet zat **niet** bij de opdracht (geen afbeelding ontvangen, repo was leeg).
-Daarom kan ik stap 1 en 2 (visuele analyse) nog niet op de echte afbeelding uitvoeren. Ik ga
-hieronder niets verzinnen over gezichten of kleding. Wat er nu wél staat:
+- Bestand: `characters/_reference/mm_character_sheet_v001.png` (1536×1024 px, sha256 `9d65d868…9c303`)
+- Dit is de **visuele source of truth**. Het bestand wordt nooit bewerkt of overschreven.
+- De kleurwaarden hieronder zijn met een script uit de pixels gemeten. Ik heb de **turnaround-views** gebruikt,
+  omdat die in neutraal studiolicht staan; de hero-afbeelding heeft warm zonsonderganglicht.
+  Het zijn *gerenderde* kleuren, geen albedo. De uiteindelijke materiaalwaarden stellen we af in look-dev,
+  totdat een render in hetzelfde neutrale licht deze waarden benadert.
 
-- de kenmerken die jij expliciet hebt genoemd (rood/donker haar voor Mahir, geel/krullend bruin haar voor Malik);
-- een **analyse-checklist** (§1) die ik invul zodra de sheet er is;
-- de rest van het plan (§3–§9). Dat hangt niet af van de exacte pixels.
+### Wat de sheet bevat, en of dat genoeg is voor 3D
 
-**Actie voor jou:** zet de sheet in `characters/_reference/mm_character_sheet_v001.png`
-(of upload hem in de chat). Daarna vul ik §1–§2 in met concrete metingen.
+| Onderdeel | Aanwezig | Bruikbaar voor 3D? |
+|---|---|---|
+| Hero-shot (¾ view, zittend) | ja | ✅ beste bron voor gezicht en haar (hoogste resolutie) |
+| Close-up portret per character | ja | ✅ gezicht, ¾ view |
+| Turnaround voor / zij / achter / zij | ja | ⚠️ goed voor silhouet en outfit, maar **klein (±200 px hoog)**, in perspectief, ontspannen pose |
+| 6 expressies per character | ja | ✅ directe referentie voor de shape keys |
+| 3 extra outfits (school/sport/vakantie) | ja | ✅ voor later |
+| Accessoires, huisdier (Misket), familie (Baba, Anne), locaties | ja | buiten scope van Fase 1 |
+
+**Conclusie:** qua *identiteit* voldoende, qua *modelleer-referentie* te klein.
+Vóór het modelleren hebben we een **turnaround in hoge resolutie** nodig: orthografisch, A-pose,
+minimaal 2048 px hoog per view, met front, side, back en ¾. Dit is gate G2.
+
+### Inconsistenties in de sheet zelf
+
+De sheet is duidelijk AI-gegenereerd. Daardoor verschillen de views onderling. In 3D bestaat er maar
+**één** versie, dus we moeten per punt kiezen. Mijn voorstel staat hieronder; jij beslist.
+
+| # | Inconsistentie | Voorstel canoniek |
+|---|---|---|
+| 1 | Mahirs haar is in de **turnaround** duidelijk krullerig (bijna als Malik), in hero, portret en expressies **warrig-golvend met plukken** | Hero + expressies zijn leidend. Zo blijft het silhouet duidelijk anders dan bij Malik |
+| 2 | Mahirs rugzak: **zwart** (achterview), **navy** (zijviews), **rood met maansikkel** (accessoires) | Default: zwart met rode accenten. De rode Turkije-rugzak wordt een accessoire |
+| 3 | Mahirs broek: in de zijview met **witte zijstrepen**, elders zonder | Donkere cargo-jogger zonder strepen. Beslissen |
+| 4 | **Lengteverschil:** in de turnaround zijn beide jongens ongeveer even groot (elk paneel apart geschaald); in de hero is Malik duidelijk kleiner | Malik ≈ **0,87×** Mahirs lengte (4 vs 6 jaar); zie §1 |
+| 5 | Details van de Turkse vlag, ritsen en koordjes verschillen per view | Eén versie vastleggen in de hi-res turnaround |
+| 6 | De sportoutfits hebben een **swoosh-achtig merklogo**; Maliks geel-navy #10-tenue lijkt op bestaande clubtenues | Eigen logo en eigen tenue-ontwerp. **Geen merken of clubs** |
+| 7 | De stijl ligt heel dicht bij één bekende grote animatiestudio | Eigen identiteit via materialen, licht en shape language (zie §2.4). Het gezicht blijft identiek aan de sheet |
 
 ---
 
-## 1. Analyse van de character sheet (in te vullen)
+## 1. Analyse van de character sheet
 
-Per personage leggen we elk kenmerk vast als **meetbare specificatie**, niet als losse indruk.
-Dit wordt later `characters/<naam>/spec/identity_spec.yaml`, en de validatiescripts lezen dat bestand.
+### 1.1 Mahir: oudere broer, 6 jaar
 
-| Categorie | Wat we vastleggen | Mahir | Malik |
+**Persoonlijkheid (uit de sheet):** stoer, fanatiek, competitief, zorgzaam, echte leider.
+Hobby's: voetbal, gamen, nieuwe dingen ontdekken. Droom: profvoetballer worden.
+Typische uitspraak: *"Ben ik de beste? Tuurlijk!"* De vaste lichaamstaal volgt daaruit:
+zelfverzekerd, borst vooruit, handen in de zij.
+
+| Kenmerk | Beschrijving |
+|---|---|
+| **Proportie** | ±3,6 koppen hoog (incl. haarvolume); groot hoofd, slank lichaam, lange benen t.o.v. Malik |
+| **Gezichtsvorm** | Zacht ovaal, iets **langer en smaller dan Malik**; afgeronde kin met een lichte kaaklijn; volle wangen, maar minder babyrond |
+| **Ogen** | Groot en rond, met een grote **warmbruine iris** (±60% van de oogopening) en een grote pupil; twee catchlights; bovenooglid iets zwaarder (licht halfgesloten = zelfverzekerd) |
+| **Wenkbrauwen** | **Dik, donker, vrij recht**, licht naar binnen/omlaag gekanteld. Zijn sterkste expressiemiddel (boos, zelfvertrouwen) |
+| **Neus** | Klein, rond, "knopneus", licht opgewipt |
+| **Mond** | Middelbreed; standaard een **scheve zelfverzekerde grijns** (smirk, rechtermondhoek hoger); dunne lippen |
+| **Oren** | **Groot en duidelijk uitstekend**, op ooghoogte; een herkenbaar kenmerk |
+| **Haar** | **Zeer donkerbruin** (geen zwart). Warrig, golvend en veel volume bovenop; losse plukken wijzen omhoog en opzij; een paar lokken vallen op het voorhoofd; zijkanten korter, oren vrij |
+| **Huid** | Warm licht-olijf met **rode blosjes** op de wangen; mogelijk subtiele sproetjes (zie open vraag) |
+| **Standaardoutfit** | Rood trainingsjack met witte strepen over de mouwen, **witte capuchon/hoodie-kraag**, witte koordjes, rits, **Turkse maan en ster** (wit) op de linkerborst, grijze manchetten · donkere (zwartbruine) cargo-jogger met zakken op de dijen, elastische enkels · witte sneakers met rood en zwart · zwarte rugzak |
+| **Silhouet-signatuur** | ① warrig puntig haar met plukken ② grote uitstekende oren ③ rood jack met witte strepen |
+
+**Gemeten kleuren (turnaround, neutraal licht):**
+
+| Onderdeel | Schaduw | Mid | Licht |
 |---|---|---|---|
-| Aanwezige views | front / ¾ / side / back / expressies / outfits? | ? | ? |
-| Leeftijdsuitstraling | geschatte leeftijd, "kind/tiener" | ? | ? |
-| Hoofd:lichaam-verhouding | aantal hoofdhoogtes (bijv. 4,5 kop) | ? | ? |
-| Gezichtsvorm | rond/ovaal/hoekig, kinbreedte, wangvolume | ? | ? |
-| Ogen | grootte t.o.v. gezicht, afstand, vorm, irisgrootte, iriskleur, oogleden, wimpers | ? | ? |
-| Wenkbrauwen | dikte, vorm, kleur, hoogte boven oog | ? | ? |
-| Neus | lengte, breedte, vorm van de punt | ? | ? |
-| Mond | breedte t.o.v. oogafstand, lipvolume, standaard mondhoek | ? | ? |
-| Oren | grootte, hoogte (t.o.v. ogen/neus), uitsteken | ? | ? |
-| Haar | silhouet, aantal hoofdlokken, richting, scheiding, volume, kleur (hex) | donker, ? | bruin, krullend, ? |
-| Huidskleur | hex-waarde licht/schaduw | ? | ? |
-| Lichaamsbouw | schouderbreedte, armlengte, handgrootte, beenlengte | ? | ? |
-| Standaardoutfit | kledingstukken, snit, logo's/nummers, schoenen | rood, ? | geel, ? |
-| Kleurpalet | primaire/secundaire/accent (hex) | rood primair | geel primair |
-| Signatuurkenmerken | wat hem direct herkenbaar maakt (top 3) | ? | ? |
+| Haar | `#190B07` | `#3E1F14` | `#76462D` |
+| Huid | `#C76435` | `#F29155` | `#E5B790` |
+| Jack rood | `#990B0D` | `#D42218` | – |
+| Broek | `#1C0E0B` | `#3D241D` | – |
 
-**Verschil Mahir/Malik:** we noteren expliciet de kenmerken waarmee je ze in silhouet uit elkaar houdt
-(haarsilhouet, lengte, bouw, kleur). Die moeten in elke shot overeind blijven.
+**Expressies op de sheet:** blij · zelfvertrouwen · verrast · boos · gedachten · lachen.
+
+### 1.2 Malik: jongere broer, 4 jaar
+
+**Persoonlijkheid (uit de sheet):** vrolijk, slim, ondeugend, grappig, creatief.
+Hobby's: voetbal, lego, katten, verkennen. Droom: de wereld rondreizen.
+Typische uitspraak: *"Kom op, dit wordt leuk!"* De vaste lichaamstaal: open, stuiterend, nieuwsgierig.
+
+| Kenmerk | Beschrijving |
+|---|---|
+| **Proportie** | ±3,1 koppen hoog; nog groter hoofd t.o.v. het lichaam; kortere ledematen; iets molliger |
+| **Gezichtsvorm** | **Rond**, bolle wangen, zachte kleine kin; echt peutergezicht |
+| **Ogen** | **Nog groter en ronder dan bij Mahir**, met een grote bruine iris; wijd open, oprecht en nieuwsgierig |
+| **Wenkbrauwen** | **Lichter bruin** (haarkleur), **dunner en geboogd**, hoog boven het oog |
+| **Neus** | Klein, rond knopneusje, iets breder en platter dan bij Mahir |
+| **Mond** | Standaard een **brede open lach met zichtbare boventanden**; ondeugende scheve variant bij "ondeugend" |
+| **Oren** | Middelgroot, deels onder de krullen, wel zichtbaar |
+| **Haar** | **Kastanje/roodbruin**, **veel dichte krullen** (ringlets) in een ronde bol; volume rondom, ook in de nek; krullen vallen tot op het voorhoofd |
+| **Huid** | Vrijwel dezelfde tint als Mahir (broers), een fractie lichter en rozer; rode blosjes |
+| **Standaardoutfit** | **Gele hoodie** met capuchon, koordjes, kangoeroezak en een grote **zwart-witte voetbal** op de borst · donkere cargo-jogger · witte sneakers met **blauw/navy** · **blauwe rugzak met voetbal** |
+| **Silhouet-signatuur** | ① ronde bol kastanjekrullen ② kleiner en ronder lijf ③ gele hoodie met voetbal |
+
+**Gemeten kleuren (turnaround, neutraal licht):**
+
+| Onderdeel | Schaduw | Mid | Licht |
+|---|---|---|---|
+| Haar | `#331105` | `#672B10` | `#9B4A20` |
+| Huid | `#CF6E3E` | `#F19359` | `#EFBB8F` |
+| Hoodie geel | `#E18D0B` | `#FABD21` | – |
+| Broek | `#271A17` | `#5C321E` | – |
+
+**Expressies op de sheet:** blij · verrast · ondeugend · nieuwsgierig · bedenkelijk · lachen.
+
+### 1.3 Hoe houd je ze uit elkaar (ook op 20 meter afstand)
+
+| | Mahir | Malik |
+|---|---|---|
+| Lengte | 1,00× (voorstel: ±1,15 m) | **±0,87×** (±1,00 m) |
+| Haarsilhouet | puntig, warrig, plukken omhoog | rond, dichte krullen |
+| Haarkleur | bijna zwart-bruin | kastanje/roodbruin |
+| Kleur | **rood** | **geel** |
+| Houding | zelfverzekerd, borst vooruit | open, stuiterend |
+| Gezicht | ovaal, dikke rechte wenkbrauwen, smirk | rond, dunne geboogde wenkbrauwen, brede lach |
+
+**Test:** beide characters als zwart silhouet renderen. Ze moeten dan direct uit elkaar te houden zijn.
+Dit wordt een automatische check (§8).
+
+### 1.4 Open vragen voor jou
+
+1. Mahirs haar: hero-versie (warrig-golvend) of turnaround-versie (krullerig)? *Mijn advies: hero.*
+2. Mahir: subtiele sproetjes op de wangen, of niet?
+3. Lengteverhouding: is Malik ≈ 0,87× Mahir akkoord?
+4. Mahirs default rugzak: zwart, of de rode met de Turkse vlag?
+5. Mahirs broek: met of zonder witte zijstrepen?
+6. Irisskleur: allebei warmbruin, of Malik iets lichter (amber)?
+
+---
 
 ## 2. Te behouden kenmerken (identity contract)
 
-Zodra §1 is ingevuld, splitsen we elk kenmerk in drie niveaus:
+Elk kenmerk valt in één van drie niveaus. Machineleesbaar staat dit in
+`characters/<naam>/spec/identity_spec.yaml`.
 
-- **LOCKED (nooit wijzigen):** hoofdmesh, gezichtsproporties, ogen, neus, oren, haarmesh/-silhouet,
-  huidskleur, lichaamsproporties, rig-skelet, namen van shape keys.
-- **CONTROLLED (alleen via goedgekeurde varianten):** outfits, schoenen, accessoires, vuil/zweet-overlays.
-- **FREE (per scène):** pose, animatie, expressie via de rig, belichting, camera.
+### 2.1 LOCKED: nooit wijzigen, in geen enkele aflevering
 
-Wat al vastligt uit jouw opdracht:
+- Hoofd-mesh: gezichtsvorm, ogen (vorm, grootte, positie), neus, oren, mond in rust
+- Haar-mesh en haarkleur: Mahirs warrige plukken, Maliks krullenbol
+- Iriskleur, huidskleur, blosjes
+- Wenkbrauwvorm in rust (Mahir dik en recht, Malik dun en geboogd)
+- Lichaamsproporties en lengteverhouding
+- Rig-skelet, bone-namen, shape-key-namen
+- Kleurtoewijzing: **Mahir = rood, Malik = geel**. Elke outfit bevat de eigen primaire kleur als accent
 
-- **Mahir:** donker kapsel met een vaste vorm, **rood** als primaire kleur, standaardoutfit afgeleid van de rode outfit.
-- **Malik:** karakteristiek **krullend bruin** haar, **geel** als primaire kleur, standaardoutfit afgeleid van de gele outfit.
+### 2.2 CONTROLLED: alleen via goedgekeurde varianten
+
+- Outfits: default, school, sport, vakantie. Later meer, maar altijd op dezelfde body
+- Rugzakken, petten en accessoires
+- Vuil, zweet, nat haar en andere overlays
+
+### 2.3 FREE: per scène
+
+- Pose, animatie, expressie (via de rig), camera, belichting, DoF
+
+### 2.4 Eigen visuele identiteit (serie-look)
+
+De gezichten blijven exact zoals op de sheet. De series-look maken we eigen via:
+- een kenmerkend "zonsondergang-Istanbul"-kleurgrading (warm goud + turquoise schaduwen);
+- zachte, licht handgeschilderde textures (stoffen met zichtbare weefstructuur), geen plastic look;
+- eigen grafische elementen: het M&M United-logo, een eigen tenue-ontwerp en eigen sneakers zonder merken.
 
 ---
 
@@ -150,10 +258,13 @@ een paar haar-bones, niet via simulatie.
 **Facial rig, ontwerp:**
 - **Shape keys**, voor ieder character met de hand gesculpt. Namen zijn identiek bij beide characters, zodat scripts ze op dezelfde manier aansturen:
   - expressies: `brow_up_L/R`, `brow_down_L/R`, `brow_angry`, `brow_sad`, `blink_L/R`, `eye_wide_L/R`, `eye_squint_L/R`,
-    `smile`, `smile_L/R`, `frown`, `jaw_open`, `mouth_surprised`, `cheek_puff`, `sneer_L/R`;
+    `smile`, `smile_L/R` (Mahirs smirk), `frown`, `jaw_open`, `mouth_surprised`, `cheek_puff`, `sneer_L/R`, `teeth_show`;
   - visemes (Preston Blair/Rhubarb-set): `vis_A` (MBP), `vis_B` (K/S/T…), `vis_C` (E), `vis_D` (AI), `vis_E` (O), `vis_F` (U/W), `vis_G` (F/V), `vis_H` (L), `vis_X` (rust).
 - **Control bones** in een face-rig-UI: een oog-target (look left/right), jaw-bone, oogleden en wenkbrauwen. Drivers koppelen die aan de shape keys.
-- **Expressie-presets** (smile, angry, surprised, sad) als pose-assets. Scripts en de latere scene-JSON roepen die op met één naam.
+- **Expressie-presets** als pose-assets, precies de expressies van de sheet:
+  Mahir `blij`, `zelfvertrouwen`, `verrast`, `boos`, `gedachten`, `lachen`;
+  Malik `blij`, `verrast`, `ondeugend`, `nieuwsgierig`, `bedenkelijk`, `lachen`;
+  plus `sad` voor allebei. Elke preset wordt naast het sheet-plaatje gerenderd en goedgekeurd (G11). Scripts en de latere scene-JSON roepen die op met één naam.
 - **Lip sync:** audio → Rhubarb → tijdcodes → bpy zet keyframes op `vis_*` → blend met de actieve expressie.
 
 **Basisanimaties** (idle, walk, run, talk, blink, look L/R, smile, surprised, angry, kick, goalkeeper dive, celebrate):
@@ -264,6 +375,10 @@ Consistency mag niet afhangen van discipline alleen. Daarom gebruiken we vijf la
    angry, surprised, sad, visemes). Elke wijziging aan een master rendert die opnieuw en vergelijkt ze met
    `golden/` (SSIM/pixel-diff met drempel). Jij keurt elk verschil.
 
+   Daarnaast een **silhouettest**: beide characters worden als zwart silhouet gerenderd (front en ¾).
+   Een eenvoudige vormvergelijking moet ze duidelijk uit elkaar houden (§1.3), en elk silhouet moet
+   overeenkomen met zijn golden silhouet.
+
 4. **Vaste contracten.**
    Bone-namen, shape-key-namen, collectienamen (`CH_mahir`, `CH_malik`) en objectnamen liggen vast in
    `characters/_shared/`. Scripts en de latere scene-JSON praten alleen via die namen, dus nooit direct tegen mesh-data.
@@ -300,7 +415,7 @@ Alles in `wip/` blijft werkmateriaal en wordt nooit door scènes gelinkt.
 
 ## 10. Voorstel volgende stap (na jouw akkoord)
 
-1. Jij levert de character sheet aan. Ik vul §1–§2 in met concrete metingen en kleuren.
+1. ✅ Character sheet ontvangen; §0–§2 ingevuld. **Jij beantwoordt de open vragen in §1.4.**
 2. We beslissen: **3D-artist voor hoofd en haar**, of iteratief zelf in Blender.
 3. Samen maken en keuren we de turnaround (G2).
 4. Pas daarna: repo-skelet, `.gitattributes`/LFS, vastgepinde Blender-versie en de eerste bpy-scripts
