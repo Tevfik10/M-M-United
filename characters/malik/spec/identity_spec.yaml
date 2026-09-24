@@ -1,5 +1,5 @@
 # Identity spec: Malik. Afgeleid van characters/_reference/mm_character_sheet_v001.png
-# Status: CONCEPT (wacht op antwoorden op de open vragen in docs/FASE1_TECHNISCH_PLAN.md §1.4)
+# Status: BESLIST 2026-09-24. Maatvoering: characters/malik/modeling_spec.yaml
 character: malik
 source_sheet: characters/_reference/mm_character_sheet_v001.png
 source_sheet_sha256: 9d65d8680c4ac0d0ae7306859633656c49e848e4478d5dcffa87fe4420f9c303
@@ -8,11 +8,11 @@ role: jongere broer
 personality: [vrolijk, slim, ondeugend, grappig, creatief]
 primary_color: yellow
 proportions:
-  height_ratio: 0.87          # t.o.v. Mahir (open vraag)
-  head_heights: 3.1
+  height_ratio: 0.87          # t.o.v. Mahir (beslist)
+  head_heights: 3.82          # tot schedeltop, zonder haar
 locked:
   face_shape: rond, bolle wangen, zachte kleine kin
-  eyes: {size: zeer groot (groter dan Mahir), shape: rond, iris: bruin, open: wijd}
+  eyes: {size: groot, oogt groter dan Mahir door rondere/hogere opening, shape: rond, iris: amber (beslist, lichter dan Mahir), open: wijd}
   brows: {rest: lichtbruin, dun, geboogd, hoog}
   nose: klein rond knopneusje, iets breder/platter dan Mahir
   mouth_rest: brede open lach, boventanden zichtbaar
@@ -32,4 +32,5 @@ default_outfit:
 outfits_later: [school, sport, vakantie]
 expressions: [blij, verrast, ondeugend, nieuwsgierig, bedenkelijk, lachen, sad]
 silhouette_signature: [ronde bol kastanjekrullen, kleiner en ronder lijf, gele hoodie met voetbal]
-open_questions: [lengteverhouding, iriskleur]
+brands_allowed: false
+open_questions: []

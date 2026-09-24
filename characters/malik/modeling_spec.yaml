@@ -1,0 +1,260 @@
+# =====================================================================
+# MODELING SPEC: MALIK
+# Definitieve maatvoering voor de modeling turnaround en het Blender-model.
+# Toelichting: docs/MODELING_TURNAROUND_SPEC.md
+#
+# Bron:     characters/_reference/mm_character_sheet_v001.png
+#           (sha256 9d65d8680c4ac0d0ae7306859633656c49e848e4478d5dcffa87fe4420f9c303)
+# Leidend:  gezicht en hoofdvorm = hero-afbeelding + portret + expressies.
+#           Silhouet en outfit = turnaround, gecorrigeerd met de beslissingen hieronder.
+# Status:   SPEC v1.0, ter goedkeuring (gate G2 volgt pas op de turnaround-afbeeldingen)
+#
+# Eenheden: H = hoofdhoogte = kin tot schedeltop, ZONDER haar.
+#           E = oogbreedte (binnen- tot buitenooghoek, front view).
+#           Meters = Blender-eenheden (1 BU = 1 m), afgeleid van de H-waarden.
+#           Waarden zijn gemeten op de sheet (±5% meetonzekerheid door lage resolutie)
+#           en daarna tot één consistent stelsel afgerond. Dit bestand is nu leidend.
+# =====================================================================
+
+character: malik
+spec_version: 1.0.0
+age_look: 4
+role: jongere broer
+
+units:
+  H_m: 0.255            # hoofdhoogte in meter (0.98x Mahir: de hoofden zijn bijna even groot)
+  E_m: 0.056            # oogbreedte in meter (= 0.22 H)
+
+decisions:              # vastgelegd door de eigenaar, 2026-09-24
+  height_ratio_to_mahir: 0.87   # op schedeltop gemeten
+  iris_color: amber             # iets lichter dan Mahir
+  hair_identity: ronde, dichte kastanjebruine krullen (kern-identiteitskenmerk)
+  brands_allowed: false
+
+# ---------------------------------------------------------------------
+# 1. LICHAAMSVERHOUDINGEN (verticaal, vloer = 0)
+# ---------------------------------------------------------------------
+body:
+  height_to_skull_top: {H: 3.82, m: 0.974}   # 0.974 / 1.118 = 0.871 x Mahir
+  height_to_hair_top:  {H: 4.07, m: 1.038}
+  segments_top_down_H:          # som = 3.82 H
+    head: 1.00
+    chin_to_shoulder_line: 0.17 # nauwelijks nek
+    shoulder_line_to_crotch: 1.40
+    crotch_to_floor: 1.25
+  landmarks_from_floor_m:
+    knee: 0.153
+    crotch: 0.319
+    shoulder_line: 0.676
+    chin: 0.719
+    mouth_line: 0.760
+    nose_tip: 0.785
+    eye_line: 0.821
+    skull_top: 0.974
+    hair_top: 1.038
+  build: peuterbouw; rond, zacht; licht bolle buik; korte ledematen
+
+# ---------------------------------------------------------------------
+# 2. HOOFDMATEN
+# ---------------------------------------------------------------------
+head:
+  height:  {H: 1.00, m: 0.255}
+  width_without_ears: {H: 0.95, m: 0.242}   # breedste punt ter hoogte van de wangen (laag)
+  width_with_ears:    {H: 1.09, m: 0.278}
+  depth_nose_to_back_of_skull: {H: 1.05, m: 0.268}
+  chin_width: {H: 0.45, m: 0.115}
+  cranium: groot en rond; het hoofd leest als een bijna-cirkel
+  neck: {length_visible_H: 0.17, width_H: 0.42}
+
+# ---------------------------------------------------------------------
+# 3. GEZICHTSVORM
+# ---------------------------------------------------------------------
+face_shape:
+  outline_front: rond; het breedste punt ligt LAAG (wangen), zachte kleine kin zonder kaaklijn
+  vs_mahir: ronder, breder, bollere wangen, korter onderste gezichtsdeel
+  cheeks: groot en bol (peuterwangen), volume ook onder de mondhoeken
+  forehead: bol, deels bedekt door krullen
+  profile: bol voorhoofd, platte kleine neus, zachte teruglopende kin
+  symmetry: symmetrisch modelleren
+
+# ---------------------------------------------------------------------
+# 4. OGEN
+# ---------------------------------------------------------------------
+eyes:
+  eye_line_above_chin: {H: 0.40, m: 0.102}
+  width_E: 1.00
+  opening_height: {E: 0.95}           # bijna rond, wijd open
+  gap_between_eyes: {E: 1.05}
+  shape: rond, groot en open; oogt groter dan bij Mahir door de hoogte, niet door de breedte
+  upper_lid_rest: raakt de bovenrand van de iris (geen bedekking)
+  lower_lid_rest: ruimte tussen iris en onderlid
+  iris_diameter: {E: 0.72}
+  pupil_diameter: {iris: 0.45}
+  catchlights: 2 via de cornea-shader
+  lashes: kort, alleen boven, donkerbruin
+  eyeball: aparte bol; sclera + iris-lens + transparante cornea
+  brows:
+    color: "#6A3218"
+    thickness: {E: 0.15}
+    length: {E: 1.10}
+    gap_above_eye: {E: 0.35}
+    shape: dun, zacht geboogd (boog ±0.12E), hoog; lichtbruin
+
+# ---------------------------------------------------------------------
+# 5. NEUS
+# ---------------------------------------------------------------------
+nose:
+  width: {E: 0.70, m: 0.039}
+  tip_above_chin: {H: 0.26, m: 0.066}
+  projection_from_face: {H: 0.07, m: 0.018}
+  shape: klein, rond, iets breder en platter dan die van Mahir; knopneusje
+
+# ---------------------------------------------------------------------
+# 6. MOND
+# ---------------------------------------------------------------------
+mouth:
+  width_rest: {E: 1.60, m: 0.090}
+  center_above_chin: {H: 0.16, m: 0.041}
+  lips: zacht, klein; onderlip vol
+  rest_pose_for_modeling: gesloten, ontspannen, neutraal (GEEN lach in de turnaround)
+  signature_expression: brede open lach met zichtbare boventanden -> shape keys smile + jaw_open + teeth_show
+  interior: tanden (melkgebit, klein en rond) + tong als aparte meshes
+
+# ---------------------------------------------------------------------
+# 7. OREN
+# ---------------------------------------------------------------------
+ears:
+  height: {H: 0.24, m: 0.061}
+  top_at: hoogte ooglijn
+  bottom_at: hoogte neuspunt
+  protrusion_from_skull: {H: 0.07, m: 0.018}
+  angle_from_head: 15deg
+  shape: middelgroot, rond, zacht
+  visibility: bovenkant deels onder de krullen, oorlel altijd zichtbaar
+
+# ---------------------------------------------------------------------
+# 8. HAAR: volume en silhouet
+# ---------------------------------------------------------------------
+hair:
+  color_albedo: {base: "#6A2E12", highlight: "#A5552A", shadow_measured: "#331105"}
+  volume_beyond_skull_H: {top: 0.25, temples_each_side: 0.18, back: 0.15, above_ears: 0.10, nape: 0.08}
+  silhouet_width: {H: 1.32}           # breedste punt van het haar, front view
+  structure: dichte kastanjebruine krullen (ringlets / spiraalkrullen)
+  curls:
+    count_visible: 45-60 krul-clumps rondom
+    curl_diameter: {H: 0.06}
+    direction: gevarieerd, maar gebundeld; geen twee naast elkaar identiek
+    forehead: 3-5 krullen vallen tot ±0.08H boven de wenkbrauwen
+    nape: krullen tot in de nek
+    over_ears: bedekken de bovenkant van de oren
+  silhouette_rule: ROND als een bol, met een hobbelige (krullen-)rand; nooit puntig
+  method: gesculpte mesh-krullen (eventueel geometry nodes -> omgezet naar mesh); geen particle-haar
+  signature: true                     # hét identiteitskenmerk van Malik
+
+# ---------------------------------------------------------------------
+# 9. HANDEN
+# ---------------------------------------------------------------------
+hands:
+  length_wrist_to_middle_fingertip: {H: 0.30, m: 0.077}
+  palm_width: {H: 0.16, m: 0.041}
+  fingers: 5; kort en mollig (peuterhand), kuiltjes bij de knokkels
+  palm_to_finger_ratio: 58/42
+  pose_in_turnaround: ontspannen, lichte kromming, duim ±30deg naar voren
+
+# ---------------------------------------------------------------------
+# 10. SCHOENEN / VOETEN
+# ---------------------------------------------------------------------
+shoes:
+  length_outsole: {H: 0.66, m: 0.168}
+  width_ball: {H: 0.29, m: 0.074}
+  height_incl_collar: {H: 0.32, m: 0.082}
+  sole_thickness: {H: 0.08, m: 0.020}
+  style: bolle, iets overmaatse peutersneaker; zeer ronde neus
+  foot_inside: ±0.58H
+
+# ---------------------------------------------------------------------
+# 11. SCHOUDERBREEDTE
+# ---------------------------------------------------------------------
+shoulders:
+  body_acromion_to_acromion: {H: 0.95, m: 0.242}
+  with_hoodie: {H: 1.12, m: 0.286}
+  slope: rond aflopend
+  waist: {H: 0.88}          # nauwelijks taille (peuterbuik)
+  hips:  {H: 0.90, m: 0.230}
+
+# ---------------------------------------------------------------------
+# 12. LENGTE ARMEN / BENEN
+# ---------------------------------------------------------------------
+limbs:
+  arm_total_shoulder_to_fingertip: {H: 1.40, m: 0.357}
+  upper_arm: {H: 0.58, m: 0.148}
+  forearm:   {H: 0.52, m: 0.133}
+  hand:      {H: 0.30, m: 0.077}
+  hanging_arm_fingertips_at: kruishoogte
+  leg_inseam_incl_sole: {H: 1.25, m: 0.319}
+  thigh_to_knee: {H: 0.65}
+  knee_to_floor: {H: 0.60, m: 0.153}
+
+# ---------------------------------------------------------------------
+# 13. KLEURCODES (albedo-startwaarden; bijstellen in look-dev)
+# ---------------------------------------------------------------------
+colors:
+  skin:        {albedo: "#EBAE88", measured_render_mid: "#F19359"}   # fractie lichter/rozer dan Mahir
+  skin_blush:  "#E67A66"
+  lips:        "#E5957C"
+  sclera:      "#F4EFEA"
+  iris:        {outer_ring: "#5A3212", main: "#A0622A", inner_glow: "#C8873C"}   # amber
+  pupil:       "#0A0605"
+  brows:       "#6A3218"
+  hair:        {base: "#6A2E12", highlight: "#A5552A"}
+  hoodie_yellow: {albedo: "#F7B81E", measured_render_mid: "#FABD21"}
+  hoodie_rib:    "#E9A812"
+  drawstrings:   "#F2EFE9"
+  ball_white:    "#F5F5F2"
+  ball_black:    "#1C1C1C"
+  pants:       {albedo: "#2E2320", measured_render_mid: "#5C321E"}
+  shoe_white:    "#F3F1EC"
+  shoe_navy:     "#1F2F6B"
+  shoe_blue:     "#2D5BD0"
+  outsole:       "#E9E4DA"
+
+# ---------------------------------------------------------------------
+# 14. KLEDINGDETAILS: modeling-outfit (= standaardoutfit, zonder accessoires)
+# ---------------------------------------------------------------------
+outfit_modeling:
+  name: default_yellow
+  hoodie:
+    type: gele pull-over hoodie (geen rits), ruim en zacht
+    hood: plat op de rug/schouders, niet opgezet
+    drawstrings: 2 witte koordjes, eindigen boven de voetbal-graphic
+    chest_graphic: klassieke zwart-witte voetbal (generiek patroon), gecentreerd op de borst; diameter ±0.40H; eigen tekening
+    pocket: kangoeroezak over de volle buikbreedte
+    cuffs_hem: geribd, iets donkerder geel
+  pants:
+    type: donkere cargo-jogger, elastische tailleband, geribde enkelboorden
+    side_stripe: geen
+    cargo_pockets: 1 per been, buitenkant dij, klep met knoop
+    fit: ruim; valt licht over de enkelboord
+  shoes:
+    type: eigen M&M-sneaker, peuterversie, klittenband mag
+    colors: witte basis, navy hielkap en panelen, koningsblauwe accenten, lichte zool
+    branding: geen; optioneel een klein eigen M&M-kroontje op de hiel
+  excluded_in_turnaround: [rugzak, voetbal (los), pet, alle losse accessoires]
+
+# ---------------------------------------------------------------------
+# 15. NOOIT VERANDEREN (identity lock)
+# ---------------------------------------------------------------------
+never_change:
+  - ronde bol dichte kastanjebruine krullen; rond silhouet met hobbelige rand
+  - krullen op het voorhoofd, in de nek en over de bovenkant van de oren
+  - rond peutergezicht met laag breedste punt en bolle wangen
+  - grote ronde, wijd open ogen met amber iris
+  - dunne, geboogde, lichtbruine wenkbrauwen, hoog boven het oog
+  - klein, breed, plat knopneusje
+  - huidtint (fractie lichter/rozer dan Mahir) + wangblos
+  - lichaamsverhouding 3.82 H; lengte 0.87x Mahir
+  - korte nek, korte mollige ledematen, lichte peuterbuik
+  - geel als primaire kleur; in elke outfit geel aanwezig
+  - geen merken of merkachtige logo's
+
+silhouette_signature: [ronde bol kastanjekrullen, kleiner en ronder lijf, gele hoodie met voetbal]

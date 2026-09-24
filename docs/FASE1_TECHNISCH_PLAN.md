@@ -125,14 +125,20 @@ Typische uitspraak: *"Kom op, dit wordt leuk!"* De vaste lichaamstaal: open, stu
 **Test:** beide characters als zwart silhouet renderen. Ze moeten dan direct uit elkaar te houden zijn.
 Dit wordt een automatische check (§8).
 
-### 1.4 Open vragen voor jou
+### 1.4 Beslissingen (2026-09-24)
 
-1. Mahirs haar: hero-versie (warrig-golvend) of turnaround-versie (krullerig)? *Mijn advies: hero.*
-2. Mahir: subtiele sproetjes op de wangen, of niet?
-3. Lengteverhouding: is Malik ≈ 0,87× Mahir akkoord?
-4. Mahirs default rugzak: zwart, of de rode met de Turkse vlag?
-5. Mahirs broek: met of zonder witte zijstrepen?
-6. Irisskleur: allebei warmbruin, of Malik iets lichter (amber)?
+| Vraag | Besluit |
+|---|---|
+| Mahirs haar | hero-versie: warrig/golvend met plukken omhoog, geen krullen |
+| Sproetjes Mahir | nee |
+| Lengteverhouding | Malik = 0,87× Mahir |
+| Mahirs rugzak | rood met Turkse vlag (accessoire) |
+| Mahirs broek | met witte zijstreep (één streep) |
+| Iriskleur | Mahir warmbruin, Malik amber (iets lichter) |
+| Merken | geen bestaande merken of merkachtige logo's; eigen kleding |
+| Werkwijze | zelf stap voor stap in Blender, nog geen externe 3D-artist |
+
+Maatvoering en turnaround-eisen: [`MODELING_TURNAROUND_SPEC.md`](MODELING_TURNAROUND_SPEC.md).
 
 ---
 
@@ -415,8 +421,8 @@ Alles in `wip/` blijft werkmateriaal en wordt nooit door scènes gelinkt.
 
 ## 10. Voorstel volgende stap (na jouw akkoord)
 
-1. ✅ Character sheet ontvangen; §0–§2 ingevuld. **Jij beantwoordt de open vragen in §1.4.**
-2. We beslissen: **3D-artist voor hoofd en haar**, of iteratief zelf in Blender.
+1. ✅ Character sheet ontvangen; §0–§2 ingevuld; beslissingen in §1.4 genomen.
+2. ✅ Besloten: iteratief zelf in Blender. Modeling-spec: `docs/MODELING_TURNAROUND_SPEC.md`.
 3. Samen maken en keuren we de turnaround (G2).
 4. Pas daarna: repo-skelet, `.gitattributes`/LFS, vastgepinde Blender-versie en de eerste bpy-scripts
    (referentiescene, validatie-skelet, Rigify-generatie).

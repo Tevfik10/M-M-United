@@ -1,5 +1,5 @@
 # Identity spec: Mahir. Afgeleid van characters/_reference/mm_character_sheet_v001.png
-# Status: CONCEPT (wacht op antwoorden op de open vragen in docs/FASE1_TECHNISCH_PLAN.md §1.4)
+# Status: BESLIST 2026-09-24. Maatvoering: characters/mahir/modeling_spec.yaml
 character: mahir
 source_sheet: characters/_reference/mm_character_sheet_v001.png
 source_sheet_sha256: 9d65d8680c4ac0d0ae7306859633656c49e848e4478d5dcffa87fe4420f9c303
@@ -9,27 +9,28 @@ personality: [stoer, fanatiek, competitief, zorgzaam, leider]
 primary_color: red
 proportions:
   height_ratio: 1.00          # referentie
-  head_heights: 3.6           # incl. haarvolume, gemeten op de turnaround
+  head_heights: 4.30          # tot schedeltop, zonder haar (zie modeling_spec.yaml)
 locked:
   face_shape: zacht ovaal, iets langer/smaller dan Malik, afgeronde kin
-  eyes: {size: groot, shape: rond, iris: warmbruin, upper_lid: iets zwaar (zelfverzekerd)}
+  eyes: {size: groot, shape: rond, iris: warmbruin (beslist), upper_lid: iets zwaar (zelfverzekerd)}
   brows: {rest: dik, donker, vrij recht, licht naar binnen gekanteld}
   nose: klein, rond, licht opgewipt
   mouth_rest: scheve smirk, rechtermondhoek hoger
   ears: groot, duidelijk uitstekend, op ooghoogte
-  hair: {color: zeer donkerbruin, style: warrig-golvend, volume bovenop, plukken omhoog/opzij, lokken op voorhoofd, zijkanten kort}
-  skin: warm licht-olijf, rode blosjes
+  hair: {color: zeer donkerbruin, version: hero (beslist), style: warrig-golvend GEEN krullen, volume bovenop, plukken omhoog/opzij, lokken op voorhoofd, zijkanten kort}
+  skin: warm licht-olijf, rode blosjes, GEEN sproeten (beslist)
 measured_colors:   # gerenderd, neutraal licht (turnaround), geen albedo
   hair:   {shadow: "#190B07", mid: "#3E1F14", light: "#76462D"}
   skin:   {shadow: "#C76435", mid: "#F29155", light: "#E5B790"}
   jacket: {shadow: "#990B0D", mid: "#D42218"}
   pants:  {shadow: "#1C0E0B", mid: "#3D241D"}
 default_outfit:
-  top: rood trainingsjack, witte mouwstrepen, witte capuchon, witte koordjes, Turkse maan+ster links op borst, grijze manchetten
-  bottom: donkere cargo-jogger, dijzakken, elastische enkels
+  top: rood trainingsjack, ÉÉN brede witte mouwbaan (geen 3 strepen), witte capuchon, witte koordjes, Turkse maan+ster links op borst, grijze manchetten
+  bottom: donkere cargo-jogger, dijzakken, elastische enkels, ÉÉN witte zijstreep (beslist)
   shoes: witte sneakers met rood/zwart, geen merklogo
-  backpack: zwart met rode accenten   # open vraag
+  backpack: rood met Turkse vlag   # beslist; accessoire, niet in modeling turnaround
 outfits_later: [school, sport, vakantie]
 expressions: [blij, zelfvertrouwen, verrast, boos, gedachten, lachen, sad]
-silhouette_signature: [warrig puntig haar, grote uitstekende oren, rood jack met witte strepen]
-open_questions: [haarversie hero-vs-turnaround, sproetjes, rugzakkleur, broekstrepen, iriskleur]
+silhouette_signature: [warrig puntig haar, grote uitstekende oren, rood jack met één witte mouwbaan]
+brands_allowed: false
+open_questions: []
