@@ -1,8 +1,8 @@
 {
   "character": "malik",
-  "spec_version": "1.1.0",
-  "spec_sha256": "4484a561b40a5d9d6bb2c930fe6e638ead2f21802af48eb6af9346c82f9a5e36",
-  "generator_version": "1.0.0",
+  "spec_version": "1.2.0",
+  "spec_sha256": "270844e343b37e2d0b6ca732ed7c16868439176ceda787cc3dfa10c1fa6c4720",
+  "generator_version": "1.1.0",
   "background_hex": "#C8C8C8",
   "views": [
     "front",

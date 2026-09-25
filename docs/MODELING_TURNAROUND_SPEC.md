@@ -3,7 +3,8 @@
 > **Doel:** de exacte eisen voor de *definitieve* modeling-turnaround. Die turnaround wordt de
 > referentie in Blender (image-planes in orthografische views) voor het bouwen van de master characters.
 >
-> **Status:** spec **v1.0 gelockt** (2026-09-24); v1.1.0 voegt additief enkelhoogte, turnaround-instellingen en toleranties toe.
+> **Status:** spec **v1.0 gelockt** (2026-09-24); v1.1.0 voegt additief enkelhoogte, turnaround-instellingen en toleranties toe;
+> **v1.2.0** (2026-09-25) legt de oorhoogte numeriek vast en bevestigt de overige open punten. Geen andere proportie is gewijzigd.
 > Templates en validator: [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md).
 >
 > **Source of truth:** `modeling_spec.yaml` voor alle maten (bij een maatconflict wint de YAML);
@@ -141,10 +142,15 @@ Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet gesch
 
 | | Mahir | Malik |
 |---|---|---|
-| Hoogte | 0,30 H | 0,24 H |
-| Van … tot | bovenooglid → neuspunt | ooglijn → neuspunt |
+| Hoogte (**definitief**, v1.2.0) | **78 mm** (0,30 H) | **61 mm** (0,24 H) |
+| Plaatsing boven de kin | onderkant 52 mm (neuspunt-hoogte), bovenkant 130 mm | onderkant 66 mm (neuspunt-hoogte), bovenkant 127 mm |
 | Uitsteken | 0,14 H, **30°** | 0,07 H, 15° |
 | Zichtbaarheid | **altijd volledig vrij** | bovenkant onder de krullen, oorlel zichtbaar |
+| Identity | relatief groot en uitstekend: **belangrijk identity feature** | duidelijk **minder prominent** dan bij Mahir |
+
+De numerieke oorhoogte is leidend. Er is geen anatomisch anker meer dat voorschrijft dat het oor exact van
+ooglijn tot neuspunt loopt. De onderkant ligt op neuspunt-hoogte en de bovenkant volgt uit de hoogte
+(bij Mahir tussen bovenooglid en wenkbrauw, bij Malik ongeveer op bovenooglid-hoogte).
 
 ### 2.8 Haarvolume en silhouet
 

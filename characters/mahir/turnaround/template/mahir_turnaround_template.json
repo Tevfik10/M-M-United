@@ -1,8 +1,8 @@
 {
   "character": "mahir",
-  "spec_version": "1.1.0",
-  "spec_sha256": "ba88606852bd2ec8b40020dfbf7561d7ff7e9a6dbf14356a4e7448bb43cd78f4",
-  "generator_version": "1.0.0",
+  "spec_version": "1.2.0",
+  "spec_sha256": "cbeae1685ba47ee98340a948f6470e940e3339132ed5b801c14caaef8760f350",
+  "generator_version": "1.1.0",
   "background_hex": "#C8C8C8",
   "views": [
     "front",

@@ -17,11 +17,15 @@
 # =====================================================================
 
 character: malik
-spec_version: 1.1.0
+spec_version: 1.2.0
 # changelog:
 #   1.0.0  2026-09-24  gelockt door eigenaar
 #   1.1.0  2026-09-24  ADDITIEF: ankle-landmark, sectie turnaround + tolerances.
 #                      Geen enkele 1.0.0-waarde gewijzigd.
+#   1.2.0  2026-09-25  Beslissingen eigenaar: oorhoogte numeriek definitief; tekstuele
+#                      oor-ankers vervangen door numerieke plaatsing; enkelhoogte bevestigd;
+#                      gestrekte-arm-vereenvoudiging en voorlopige items vastgelegd.
+#                      Geen andere proportie gewijzigd.
 age_look: 4
 role: jongere broer
 
@@ -130,12 +134,15 @@ mouth:
 # ---------------------------------------------------------------------
 ears:
   height: {H: 0.24, m: 0.061}
-  top_at: hoogte ooglijn
-  bottom_at: hoogte neuspunt
+  # v1.2.0: de numerieke oorhoogte is definitief; er is geen tekstueel anker meer
+  # dat voorschrijft dat het oor exact van ooglijn tot neuspunt loopt.
+  placement_above_chin_m: {bottom: 0.066, top: 0.127}   # onderkant op neuspunt-hoogte, top = onderkant + height
+  placement_note: onderkant oor op hoogte neuspunt; de bovenkant volgt uit de oorhoogte en valt ongeveer op hoogte bovenooglid
   protrusion_from_skull: {H: 0.07, m: 0.018}
   angle_from_head: 15deg
   shape: middelgroot, rond, zacht
   visibility: bovenkant deels onder de krullen, oorlel altijd zichtbaar
+  prominence: duidelijk minder prominent dan bij Mahir (kleiner, minder uitstekend)
 
 # ---------------------------------------------------------------------
 # 8. HAAR: volume en silhouet
@@ -291,7 +298,11 @@ turnaround:
   arm_pose:
     angle_below_horizontal_deg: 45
     pivot: acromion             # op schouderlijn-hoogte, x = +/- shoulders.body_acromion_to_acromion / 2
-    elbow_bend_deg_ignored: 10  # templates tekenen de arm gestrekt (constructielijn)
+    elbow_bend_deg_ignored: 10  # BEWUSTE VEREENVOUDIGING (goedgekeurd 2026-09-25): elleboog/pols
+                                # worden berekend met een gestrekte arm; afwijking door 10deg buiging < 1 cm
+  provisional:                  # voorlopig indicatief; visueel gelockt bij goedkeuring van de character turnaround
+    - three_quarter_lateral     # laterale posities in de 3/4-view (x cos45, zonder diepte)
+    - side_head_depth_position  # positie (niet de maat) van de hoofddiepte in left/right
 
 tolerances:
   body_landmark_mm: 6.0         # = 15 px bij 2.5 px/mm (±0.5% van de lichaamslengte)

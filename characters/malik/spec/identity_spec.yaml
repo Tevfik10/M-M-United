@@ -16,7 +16,7 @@ locked:
   brows: {rest: lichtbruin, dun, geboogd, hoog}
   nose: klein rond knopneusje, iets breder/platter dan Mahir
   mouth_rest: brede open lach, boventanden zichtbaar
-  ears: middelgroot, deels onder krullen
+  ears: middelgroot (61 mm, 15deg), deels onder krullen; duidelijk minder prominent dan bij Mahir
   hair: {color: kastanje/roodbruin, style: dichte krullen (ringlets), ronde bol, volume rondom incl. nek, krullen op voorhoofd}
   skin: vrijwel gelijk aan Mahir, fractie lichter/rozer, rode blosjes
 measured_colors:   # gerenderd, neutraal licht (turnaround), geen albedo

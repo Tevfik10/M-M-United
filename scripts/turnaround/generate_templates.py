@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mm_spec as S  # noqa: E402
 
-GENERATOR_VERSION = "1.0.0"
+GENERATOR_VERSION = "1.1.0"
 FONT_PATH = Path(__file__).resolve().parent / "fonts" / "DejaVuSans.ttf"
 
 # Subtiele, gedempte kleuren (RGBA). Goed zichtbaar op #C8C8C8, zonder te schreeuwen.
@@ -209,15 +209,16 @@ def draw_head_view(d, g: S.SetGeometry, view: str, fnt_small):
         vmark(d, g, L["chin_half"] * ls, h["chin"] - 6, h["mouth_line"], C_WIDTH)
         if h["shoulder_line"] > (g.anchor_y - g.canvas[1]) / g.px_per_mm:
             vmark(d, g, L["neck_half"] * ls, h["shoulder_line"], h["chin"], C_WIDTH)
-        # oren: indicatief (zie docs: spec-conflict hoogte vs. ankers)
+        # oren (spec v1.2.0, definitief): hoogte en plaatsing uit ears.placement_above_chin_m
         for sgn in (-1, 1):
             x = g.x(sgn * L["head_ears_half"] * ls)
             y0, y1 = g.y(h["ear_top"]), g.y(h["ear_bottom"])
-            dashed_vline(d, x, y0, y1, C_INDIC, 2, 8, 6)
-            d.line([(x - 10, y0), (x + 10, y0)], fill=C_INDIC, width=2)
-            d.line([(x - 10, y1), (x + 10, y1)], fill=C_INDIC, width=2)
-        d.text((g.x(L["head_ears_half"] * ls) + 12, g.y(h["ear_top"]) - 4), "EAR (indicatief)",
-               fill=C_INDIC, font=fnt_small)
+            d.line([(x, y0), (x, y1)], fill=C_HEAD, width=2)
+            d.line([(x - 12, y0), (x + 12, y0)], fill=C_HEAD, width=2)
+            d.line([(x - 12, y1), (x + 12, y1)], fill=C_HEAD, width=2)
+        ear_mm = h["ear_top"] - h["ear_bottom"]
+        d.text((g.x(L["head_ears_half"] * ls) + 14, g.y(h["ear_top"]) - 4), f"EAR {ear_mm:.0f} mm",
+               fill=C_TEXT, font=fnt_small)
     if view in ("front", "three_quarter"):
         ls = lat_scale
         # oogkaders, iris, neus- en mondbreedte
@@ -238,6 +239,12 @@ def draw_head_view(d, g: S.SetGeometry, view: str, fnt_small):
         if view == "three_quarter":
             d.text((g.centerline_x + 8, 36), "3/4: breedtes x cos45 (indicatief)", fill=C_INDIC, font=fnt_small)
     if view in ("left", "right"):
+        # oorhoogte (definitief) als korte markering bij de middellijn
+        y0, y1 = g.y(h["ear_top"]), g.y(h["ear_bottom"])
+        x = g.centerline_x
+        d.line([(x - 40, y0), (x + 40, y0)], fill=C_HEAD, width=2)
+        d.line([(x - 40, y1), (x + 40, y1)], fill=C_HEAD, width=2)
+        d.text((x + 46, y0 - 12), f"EAR {h['ear_top'] - h['ear_bottom']:.0f} mm", fill=C_TEXT, font=fnt_small)
         # hoofddiepte: maat exact, positie indicatief (gecentreerd op de middellijn)
         depth = L["head_depth"]
         for sgn in (-1, 1):
@@ -364,7 +371,7 @@ def metadata(name: str) -> tuple[dict, dict]:
         expected["sets"][set_name] = {}
         lm = g.landmarks_px()
         for view in S.VIEWS:
-            req = S.REQUIRED_LANDMARKS[set_name][view]
+            req = S.REQUIRED_LANDMARKS[set_name][view] + S.OPTIONAL_LANDMARKS[set_name][view]
             expected["sets"][set_name][view] = {
                 "file": S.image_name(name, set_name, view),
                 "landmarks_y_px": {k: lm[k] for k in req},

@@ -39,7 +39,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mm_spec as S  # noqa: E402
 
-VALIDATOR_VERSION = "1.0.0"
+VALIDATOR_VERSION = "1.1.0"
 FG_THRESHOLD = 12          # max. kanaalverschil met de achtergrond waarboven een pixel "character" is
 MIN_ROW_PIXELS = 3         # ruisfilter: een rij/kolom telt pas mee vanaf zoveel voorgrondpixels
 
@@ -268,6 +268,12 @@ def validate_character(name: str, final_dir: Path) -> tuple[Report, dict]:
             for key in S.REQUIRED_LANDMARKS[set_name][view]:
                 if key not in ann:
                     rep.fail(f"{cid}.lm.{key}", f"landmark '{key}' ontbreekt")
+                    continue
+                rep.add(f"{cid}.lm.{key}", abs(ann[key] - expected[key]) <= lm_tol_px,
+                        f"{key} volgens spec", ann[key], expected[key], lm_tol_px)
+            for key in S.OPTIONAL_LANDMARKS[set_name][view]:
+                if key not in ann:
+                    rep.skip(f"{cid}.lm.{key}", f"optionele landmark '{key}' niet geannoteerd")
                     continue
                 rep.add(f"{cid}.lm.{key}", abs(ann[key] - expected[key]) <= lm_tol_px,
                         f"{key} volgens spec", ann[key], expected[key], lm_tol_px)

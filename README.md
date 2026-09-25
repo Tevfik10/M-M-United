@@ -2,8 +2,8 @@
 
 Blender/bpy-productiepipeline voor een YouTube-serie rond Mahir en Malik.
 
-**Status:** modeling spec v1.0 gelockt (v1.1.0 additief) · turnaround-templates en validator gereed ·
-nog geen modeling.
+**Status:** modeling spec v1.2.0 (v1.0-proporties gelockt) · turnaround-templates en validator gereed ·
+volgende fase: definitieve turnaround van Mahir · nog geen modeling.
 
 | Document | Inhoud |
 |---|---|

@@ -1,6 +1,6 @@
 {
   "character": "malik",
-  "spec_version": "1.1.0",
+  "spec_version": "1.2.0",
   "note": "Verwachte landmark-y (px) per view. Kopieer naar final/<naam>_landmarks.json en vul de GEMETEN y-waarden van de definitieve render in.",
   "sets": {
     "body": {
@@ -86,7 +86,9 @@
           "eye_line": 1538.0,
           "nose_tip": 1754.0,
           "mouth_line": 1904.0,
-          "chin": 2150.0
+          "chin": 2150.0,
+          "ear_top": 1388.0,
+          "ear_bottom": 1754.0
         }
       },
       "left": {
@@ -97,7 +99,9 @@
           "eye_line": 1538.0,
           "nose_tip": 1754.0,
           "mouth_line": 1904.0,
-          "chin": 2150.0
+          "chin": 2150.0,
+          "ear_top": 1388.0,
+          "ear_bottom": 1754.0
         }
       },
       "right": {
@@ -108,14 +112,18 @@
           "eye_line": 1538.0,
           "nose_tip": 1754.0,
           "mouth_line": 1904.0,
-          "chin": 2150.0
+          "chin": 2150.0,
+          "ear_top": 1388.0,
+          "ear_bottom": 1754.0
         }
       },
       "back": {
         "file": "malik_head_back.png",
         "landmarks_y_px": {
           "hair_top": 236.0,
-          "skull_top": 620.0
+          "skull_top": 620.0,
+          "ear_top": 1388.0,
+          "ear_bottom": 1754.0
         }
       },
       "three_quarter": {

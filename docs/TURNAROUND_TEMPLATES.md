@@ -4,7 +4,7 @@
 > er is geen character op getekend. De definitieve views van Mahir en Malik worden er later op gemaakt en
 > daarna automatisch gevalideerd.
 >
-> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (v1.1.0).
+> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (v1.2.0).
 > Visuele identity source of truth: `characters/_reference/mm_character_sheet_v001.png`.
 > Bij een maatconflict wint de YAML; bij een identity-conflict wint de goedgekeurde character reference.
 
@@ -107,7 +107,7 @@ deze tabel is een kopie ter inzage.
 - **left / right:** de middellijn is de loodlijn (plumb line). De head-set toont de hoofddiepte
   (**maat exact, positie indicatief**: gecentreerd op de middellijn).
 - **head front / ¾:** oogkaders (E × openingshoogte), iriscirkels, neus- en mondbreedte, kinbreedte, nek;
-  oren gemarkeerd als **indicatief** (zie §7).
+  oren met hun **definitieve** hoogte en plaatsing (Mahir 78 mm, Malik 61 mm); in left/right als hoogtemarkering.
 
 Kleuren zijn gedempt, met lijnen van 2 px. Op de achtergrond `#C8C8C8` zijn ze duidelijk zichtbaar, maar ze domineren niet.
 
@@ -187,6 +187,7 @@ Alle toleranties komen uit `tolerances` in `modeling_spec.yaml`:
 | 9 | Consistentie tussen views | haartop en vloer gelijk in alle 5 views | 6 mm |
 | 10 | **Eye line, shoulder, crotch, knee**, ankle, elbow, wrist, chin, skull top, nose, mouth | geannoteerde y tegen de spec, per view | body 6 mm (15 px) · head 2 mm (12 px) |
 | 11 | **Head height** | kin − schedeltop = H | 1,5% |
+| 11b | Oren | `ear_top` / `ear_bottom` in head front/back/left/right tegen de spec. **Optioneel**: als de annotatie ontbreekt (bijv. Maliks oor onder de krullen) volgt SKIP | 2 mm (12 px) |
 | 12 | Landmarks tussen views | elke landmark gelijk in alle views waarin hij voorkomt | 6 mm |
 | 13 | Annotatie ↔ silhouet | geannoteerde haartop/vloer = gemeten hoogste/laagste pixel | 6 mm / 2 mm |
 | 14 | Kruis automatisch | front/back: gat tussen de benen langs de middellijn (alleen **WARN**; ruime broeken wijken af) | 12 mm |
@@ -209,21 +210,43 @@ python3 -m unittest tests.test_turnaround -v
 
 ---
 
-## 7. Bekende punten en open beslissingen
+## 7. Vastgelegde beslissingen (spec v1.2.0, 2026-09-25)
 
-1. **Oren: conflict in spec v1.0.** De tekstuele ankers (`top_at` / `bottom_at`) en de numerieke oorhoogte
-   spreken elkaar tegen:
-   - Mahir: 0,30 H = 78 mm, terwijl bovenooglid → neuspunt ±67 mm is;
-   - Malik: 0,24 H = 61 mm, terwijl ooglijn → neuspunt 36 mm is.
-
-   De templates tekenen het oor vanaf de neuspunt met de numerieke hoogte, en markeren het als **indicatief**.
-   Er is geen validatorcheck op de oren. Beslissing nodig: welke waarde wint?
-2. **Enkelhoogte is nieuw** (spec v1.1.0, additief): Mahir 0,25 H = 65 mm, Malik 0,23 H = 59 mm.
-   Dit is een afgeleide keuze (±0,71 × schoenhoogte) en graag bevestigen.
-3. **Elleboog en pols** zijn afgeleid van armlengtes + A-pose 45° met een **gestrekte** arm. De spec noemt 10°
-   elleboogbuiging; die zit niet in de constructielijn. Het verschil in hoogte is klein (<1 cm), maar de
-   geannoteerde elleboog/pols moet wel binnen 6 mm vallen.
-4. **¾-view** en **hoofddiepte in zijaanzicht** zijn indicatief. De validator controleert daar alleen
-   hoogtes en silhouet, geen laterale posities.
+1. **Oren: definitief.** De numerieke oorhoogte wint: **Mahir 78 mm**, **Malik 61 mm**.
+   - Plaatsing: onderkant op neuspunt-hoogte, bovenkant = onderkant + oorhoogte (`ears.placement_above_chin_m`).
+   - Het tekstuele anker "ooglijn → neuspunt" is vervallen.
+   - Mahirs grote, uitstekende oren zijn een identity feature; die van Malik zijn duidelijk minder prominent.
+   - In de templates is het oor geen indicatieve lijn meer. De validator controleert het als optionele landmark.
+2. **Enkelhoogte: bevestigd.** Mahir 65 mm (0,25 H), Malik 59 mm (0,23 H).
+3. **Elleboog en pols: bewuste vereenvoudiging.** Ze worden berekend met een **gestrekte** arm in A-pose 45°.
+   De 10° elleboogbuiging uit de spec zit niet in de constructie; het effect is < 1 cm en voor deze reference
+   templates niet relevant. Vastgelegd in `turnaround.arm_pose.elbow_bend_deg_ignored`.
+4. **Voorlopig indicatief** (`turnaround.provisional`): de laterale posities in de **three_quarter**-view en de
+   **positie** van de hoofddiepte in left/right. Deze worden visueel gelockt bij goedkeuring van de
+   daadwerkelijke character turnaround. De validator controleert daar alleen hoogtes en silhouet.
 5. De templates in `template/` blijven onbewerkt. Tekenen gebeurt op een **kopie**, en de schone render
    gaat naar `final/`.
+
+---
+
+## 8. Volgende fase: final character turnaround creation (nog niet gestart)
+
+Source of truth tijdens deze fase:
+- **visual identity:** `characters/_reference/mm_character_sheet_v001.png`;
+- **geometry:** `characters/<naam>/modeling_spec.yaml`;
+- **geometrische controlelaag:** deze templates + `validate_turnaround.py`.
+
+```
+character sheet + modeling_spec + templates
+  -> high-resolution MAHIR turnaround (10 views + landmarks.json in final/)
+  -> validate_turnaround.py --characters mahir
+  -> visual identity review (naast hero, portret en expressies van de sheet)
+  -> correcties -> opnieuw valideren
+  -> MAHIR TURNAROUND LOCK
+  -> dezelfde route voor MALIK -> validator incl. verhouding Malik/Mahir
+  -> MALIK TURNAROUND LOCK
+  -> pas daarna Blender modeling
+```
+
+Omdat Mahir eerst alleen wordt gevalideerd, draait de verhoudingscontrole (#15/#16) pas zodra ook Malik
+in `final/` staat.

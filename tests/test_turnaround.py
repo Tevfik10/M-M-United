@@ -215,6 +215,26 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("head.front.head_height", ids)
         self.assertIn("head.front.lm.chin", ids)
 
+    def test_ear_height_checked(self):
+        lm_p = self.final / "mahir" / "mahir_landmarks.json"
+        lm = json.loads(lm_p.read_text())
+        lm["sets"]["head"]["front"]["landmarks_y_px"]["ear_top"] += 60   # oor 10 mm te kort
+        lm_p.write_text(json.dumps(lm))
+        run(self.final, self.reports, "mahir")
+        self.assertIn("head.front.lm.ear_top", failed_ids(load_report(self.reports, "mahir")))
+
+    def test_ear_optional_when_hidden(self):
+        lm_p = self.final / "malik" / "malik_landmarks.json"
+        lm = json.loads(lm_p.read_text())
+        del lm["sets"]["head"]["front"]["landmarks_y_px"]["ear_top"]   # onder de krullen
+        lm_p.write_text(json.dumps(lm))
+        self.assertEqual(run(self.final, self.reports, "malik"), 0)
+
+    def test_ear_spec_values(self):
+        for n, mm in (("mahir", 78), ("malik", 61)):
+            g = S.head_geometry(S.load_spec(n))
+            self.assertAlmostEqual(g.heights_mm["ear_top"] - g.heights_mm["ear_bottom"], mm, places=6)
+
     def test_guides_left_in_render_fail_background(self):
         """Een template (met lijnen/tekst) mag niet als final worden ingeleverd."""
         spec = S.load_spec("mahir")

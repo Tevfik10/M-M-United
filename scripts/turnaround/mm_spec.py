@@ -89,6 +89,15 @@ REQUIRED_LANDMARKS = {
 }
 
 
+# Optionele landmarks: worden gecontroleerd als ze in landmarks.json staan.
+# Oren kunnen (bij Malik) deels onder het haar zitten; dan mag de annotatie ontbreken.
+OPTIONAL_LANDMARKS = {
+    "body": {v: [] for v in ("front", "left", "right", "back", "three_quarter")},
+    "head": {"front": ["ear_top", "ear_bottom"], "back": ["ear_top", "ear_bottom"],
+             "left": ["ear_top", "ear_bottom"], "right": ["ear_top", "ear_bottom"], "three_quarter": []},
+}
+
+
 def body_geometry(spec: dict) -> SetGeometry:
     t = spec["turnaround"]["body"]
     H = spec["units"]["H_m"] * 1000.0
@@ -145,10 +154,10 @@ def head_geometry(spec: dict) -> SetGeometry:
         "hair_top": lm["hair_top"] * 1000.0 - chin,
         "shoulder_line": lm["shoulder_line"] * 1000.0 - chin,  # negatief: onder de kin
     }
-    # Oren: boven- en onderkant uit de tekstuele spec afgeleid.
-    ear_h = spec["ears"]["height"]["m"] * 1000.0
-    heights["ear_bottom"] = heights["nose_tip"]
-    heights["ear_top"] = heights["ear_bottom"] + ear_h
+    # Oren (spec v1.2.0): numerieke plaatsing; hoogte = top - bottom = ears.height
+    ear = spec["ears"]["placement_above_chin_m"]
+    heights["ear_bottom"] = ear["bottom"] * 1000.0
+    heights["ear_top"] = ear["top"] * 1000.0
 
     eye_gap = eyes["gap_between_eyes"]["E"] * E
     lateral = {

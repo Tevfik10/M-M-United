@@ -16,7 +16,7 @@ locked:
   brows: {rest: dik, donker, vrij recht, licht naar binnen gekanteld}
   nose: klein, rond, licht opgewipt
   mouth_rest: scheve smirk, rechtermondhoek hoger
-  ears: groot, duidelijk uitstekend, op ooghoogte
+  ears: groot en duidelijk uitstekend (78 mm, 30deg); belangrijk identity feature
   hair: {color: zeer donkerbruin, version: hero (beslist), style: warrig-golvend GEEN krullen, volume bovenop, plukken omhoog/opzij, lokken op voorhoofd, zijkanten kort}
   skin: warm licht-olijf, rode blosjes, GEEN sproeten (beslist)
 measured_colors:   # gerenderd, neutraal licht (turnaround), geen albedo
