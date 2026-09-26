@@ -1,6 +1,6 @@
 # Mahir: parametrisch 3D-blockout (Fase 2A)
 
-> **Status:** blockout v1 klaar voor **visual review**. Dit is **niet** het definitieve character model:
+> **Status:** blockout v1 gereviewd: **needs visual corrections** (zie §8). Dit is **niet** het definitieve character model:
 > geen sculpt, kleding, textures of rig. Het blockout controleert de geometrie van `modeling_spec.yaml` in 3D.
 
 ## 1. Rollen: strikt gescheiden
@@ -167,7 +167,43 @@ Resultaten: zie §8.
 
 ## 8. Resultaat blockout v1
 
-*(wordt ingevuld na de volledige run)*
+**Geometrie** (`validation/mahir_geometry_report.md`): **64 PASS · 0 WARNING · 4 FAIL** (+1 INFO).
+- De enige FAILs zijn het spec-conflict uit §9:
+  - `elbow_L`/`elbow_R` −31,98 mm (0,6394 m gemeten, 0,67138 m volgens de template);
+  - `wrist_L`/`wrist_R` −30,36 mm (0,53425 m gemeten, 0,5646 m volgens de template).
+- Alle andere maten liggen binnen **≤ 0,5 mm** van de spec: lengte, schedel, haartop, schouder, kruis, knie,
+  enkel, hand 94 mm, schouderbreedte, oren 78 mm, schoenen, ogen, neus, mond, symmetrie.
+- De grootste resterende afwijking is `ear_protrusion` +0,5 mm. Die komt uit de afronding in de spec zelf
+  (1,15 H − 0,87 H vs. 36 mm).
+
+**Turnaround-validator** (`validation/turnaround/mahir/`): **174 PASS · 0 WARN · 4 FAIL**.
+- De 4 FAILs zijn dezelfde elleboog- en polslandmarks in front en back (+79,9 px ≙ 32 mm, +75,9 px ≙ 30,4 mm).
+- Canvas, achtergrond, vloer, totale lengte, haartop, middellijn, links/rechts-spiegeling, hoofdhoogte en
+  alle overige landmarks zijn PASS.
+- De verhouding Malik/Mahir is niet getest (alleen Mahir).
+
+**Visuele review t.o.v. `mm_character_sheet_v001.png`** (2026-09-26):
+
+| Onderdeel | Oordeel |
+|---|---|
+| Gezicht lijkt op Mahir | FAIL |
+| Hoofdvorm | WARNING |
+| Ogen | WARNING |
+| Wenkbrauwen | WARNING |
+| Oren | PASS |
+| Neus | WARNING |
+| Mond | PASS |
+| Kin/kaak | WARNING |
+| Haarvorm en silhouet | FAIL |
+| Lichaamsverhoudingen | WARNING |
+| Handen | PASS |
+| Voeten | PASS |
+| Kinderuitstraling | FAIL |
+| Overall herkenbaarheid | FAIL |
+
+**Conclusie: BLOCKOUT NEEDS VISUAL CORRECTIONS.** De geometrie klopt; de artistieke interpretatie
+(`mahir_blockout_style.yaml` en de vormfuncties in de builder) moet worden verbeterd. `modeling_spec.yaml`
+hoeft daarvoor niet te veranderen. Daarnaast is een beslissing nodig over het armconflict (§9).
 
 ## 9. Spec-conflict: schoudergewricht en A-pose (beslissing nodig)
 
