@@ -3,7 +3,7 @@
 Blender/bpy-productiepipeline voor een YouTube-serie rond Mahir en Malik.
 
 **Status:** modeling spec v1.2.0 (v1.0-proporties gelockt) · turnaround-templates en validator gereed ·
-Mahir: parametrisch 3D-blockout (Fase 2A) klaar voor visual review · nog geen definitief model.
+Mahir: face-spec v1.5.0 gerecalibreerd naar de hero · blockout v003 = technical base · volgende fase: sculpt.
 
 | Document | Inhoud |
 |---|---|
@@ -11,6 +11,7 @@ Mahir: parametrisch 3D-blockout (Fase 2A) klaar voor visual review · nog geen d
 | [`docs/MODELING_TURNAROUND_SPEC.md`](docs/MODELING_TURNAROUND_SPEC.md) | maatvoering en turnaround-eisen |
 | [`docs/TURNAROUND_TEMPLATES.md`](docs/TURNAROUND_TEMPLATES.md) | templates genereren en turnarounds valideren |
 | [`docs/MAHIR_BLOCKOUT.md`](docs/MAHIR_BLOCKOUT.md) | parametrisch Blender-blockout van Mahir: bouwen, renderen, valideren |
+| [`docs/MAHIR_FACE_SPEC_RECALIBRATION.md`](docs/MAHIR_FACE_SPEC_RECALIBRATION.md) | face-recalibratie naar de hero (spec v1.5.0) |
 
 Source of truth: `characters/<naam>/modeling_spec.yaml` (maten) en
 `characters/_reference/mm_character_sheet_v001.png` (visuele identiteit).

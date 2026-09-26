@@ -11,7 +11,7 @@
 #   alleen voor het algemene silhouet.
 # =====================================================================
 
-style_version: 3.0.0
+style_version: 3.5.0
 character: mahir
 
 # Coördinatensysteem (vast): +Z omhoog, vloer Z=0, middellijn X=0, +X = LINKERkant van het
@@ -22,29 +22,30 @@ mannequin_color: "#9AA3AD"     # neutrale grijsblauwe "bodysuit" voor romp/armen
 
 head:
   axis_y_H: -0.058             # hoofdas t.o.v. de loodlijn (oor ligt achter het midden van het hoofd)
-  dome_start_t: 0.62           # vanaf hier rondt de schedel af naar de schedeltop
+  dome_start_t: 0.72           # v3.5: later (wenkbrauwen liggen sinds spec v1.5.0 op t≈0.66-0.69)
   front_superellipse_n: 2.6    # >2 = vlakkere voorkant over ogen/wangen (kindergezicht)
   # breedteprofiel onder de koepel, als fractie van head.width_without_ears/2
   # (t=0 kin, t=1 schedeltop). Knoop t=0.04 wordt door de builder op chin_width gezet (spec).
   # v3: breedste punt op wanghoogte (t 0.30-0.36), schedel erboven optisch iets smaller
-  width_knots: [[0.0, 0.16], [0.015, 0.34], [0.04, "chin"], [0.08, 0.56], [0.13, 0.73], [0.19, 0.87], [0.25, 0.955], [0.30, 1.0], [0.36, 1.0], [0.45, 0.975], [0.55, 0.955], [0.62, 0.95]]
+  # v3.5 (spec v1.5.0): mond t=0.227, neus t=0.31, oog t=0.477. Breed onderste gezicht (>= 0.93 fw op mondhoogte),
+  # breedste zachte wangvolume tussen neus en oog, schedel erboven optisch iets smaller.
+  width_knots: [[0.0, 0.16], [0.015, 0.36], [0.04, "chin"], [0.08, 0.64], [0.13, 0.82], [0.18, 0.91], [0.227, 0.955], [0.31, 0.99], [0.39, 1.0], [0.47, 0.99], [0.58, 0.965], [0.72, 0.95]]
   # voorkant van het gezicht t.o.v. de hoofdas (H, negatief = naar voren)
-  front_knots: [[0.0, -0.27], [0.015, -0.315], [0.04, -0.345], [0.12, -0.38], [0.20, -0.40], [0.30, -0.41], [0.37, -0.415], [0.45, -0.44], [0.55, -0.46], [0.62, -0.47]]
+  front_knots: [[0.0, -0.27], [0.015, -0.315], [0.04, -0.345], [0.13, -0.385], [0.227, -0.40], [0.31, -0.41], [0.40, -0.415], [0.477, -0.42], [0.57, -0.45], [0.66, -0.46], [0.72, -0.47]]
   # achterkant, genormaliseerd (max = 1); de builder schaalt dit zodat
   # neuspunt -> achterhoofd exact head.depth_nose_to_back_of_skull (spec) is
-  back_knots: [[0.0, -0.30], [0.04, -0.05], [0.12, 0.32], [0.20, 0.55], [0.30, 0.75], [0.40, 0.90], [0.50, 0.98], [0.55, 1.0], [0.62, 1.0]]
+  back_knots: [[0.0, -0.30], [0.04, -0.05], [0.12, 0.32], [0.20, 0.55], [0.30, 0.75], [0.40, 0.90], [0.50, 0.98], [0.58, 1.0], [0.72, 1.0]]
   cheeks: null                 # losse wangmassa's gaven harde bulten; volume zit nu in het hoofdprofiel
   # gezichtsvolumes (v2): vloeiend in het hoofdoppervlak, niet als losse bollen.
   # x_H/t = midden (gespiegeld), 'eye' = exacte spec-oogpositie; sx_H/st = breedte (Gauss); amount_H = uitstulping.
   # Begrensd door de builder: nooit breder dan head.width_without_ears, niet onder t=0.07 (kinbreedte exact).
   face_volumes:
-    - {name: cheeks,      x_H: 0.23,  t: 0.22, sx_H: 0.17, st: 0.11, amount_H: 0.062}
-    - {name: cheek_low,   x_H: 0.25,  t: 0.13, sx_H: 0.12, st: 0.06, amount_H: 0.030}
+    - {name: cheeks,      x_H: 0.23,  t: 0.36, sx_H: 0.17, st: 0.11, amount_H: 0.062}   # tussen neus en oog
+    - {name: cheek_low,   x_H: 0.25,  t: 0.22, sx_H: 0.13, st: 0.07, amount_H: 0.035}   # vol op mondhoogte
     - {name: eye_socket,  x_H: eye,   t: eye,  sx_H: 0.080, st: 0.050, amount_H: -0.022}
-    - {name: brow_ridge,  x_H: 0.20,  t: 0.49, sx_H: 0.16, st: 0.035, amount_H: 0.008}
+    - {name: brow_ridge,  x_H: 0.20,  t: 0.67, sx_H: 0.16, st: 0.035, amount_H: 0.008}
   lids:
-    upper_iris_cover: 0.10       # spec: bovenooglid bedekt ±10% van de iris
-    # onderlidrand volgt uit de spec-opening 0.64E (v1.4.0)
+    # lidranden volgen uit de spec (v1.5.0): iris gecentreerd, opening 0.74E, rustvorm
     upper_scale: [1.06, 1.16, 1.06]   # v3: dunner en zachter
     lower_scale: [1.03, 1.10, 1.03]
     canthus_inner_H: -0.008      # binnenooghoek t.o.v. het oogmidden
@@ -113,7 +114,8 @@ shoe:
   sole_bevel_H: 0.023
 
 hair:
-  front_hairline_t: 0.87      # v3: hoger; de pony wordt door de voorlokken gedragen
+  front_hairline_t: 0.88      # v3: hoger; de pony wordt door de voorlokken gedragen
+  width_in_range: 0.30        # v3.5: haarbreedte = 0.34 + 0.30 x (0.36 - 0.34) m (spec-range, hero leidend)
   side_hairline_t: 0.56        # ±15 mm boven de oortop: oren blijven vrij
   back_nape_t: 0.15
   edge_blend_t: 0.10

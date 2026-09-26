@@ -63,16 +63,27 @@ def main():
     out = Path(args[args.index("--out") + 1]) if "--out" in args else \
         BB.S.REPO_ROOT / "characters" / name / "model" / "blockout" / "renders"
     sets = ["body", "head"]
+    def arg_list(flag):
+        """Waarden na een vlag, tot de volgende vlag."""
+        out = []
+        for a in args[args.index(flag) + 1:]:
+            if a.startswith("--"):
+                break
+            out.append(a)
+        return out
+
     if "--sets" in args:
-        i = args.index("--sets") + 1
-        sets = [a for a in args[i:] if not a.startswith("--")]
+        sets = arg_list("--sets")
     setup_render(scene, spec["turnaround"]["background_hex"], 8 if preview else 16)
     for set_name in sets:
         g = BB.S.geometry(spec, set_name)
         W, Hc = g.canvas
         scene.render.resolution_x, scene.render.resolution_y = W, Hc
         scene.render.resolution_percentage = 25 if preview else 100
+        only = arg_list("--views") if "--views" in args else None
         for view, cam_key in VIEWS.items():
+            if only and view not in only:
+                continue
             cam = bpy.data.objects[("CAM_" if set_name == "body" else "CAM_HEAD_") + cam_key]
             scene.camera = cam
             if set_name == "body":

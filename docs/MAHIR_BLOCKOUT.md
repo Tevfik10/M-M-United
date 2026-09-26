@@ -1,6 +1,7 @@
 # Mahir: parametrisch 3D-blockout (Fase 2A)
 
-> **Status:** iteratie **v003** (likeness pass), zie §8.3. v001 en v002 zijn gearchiveerd (§8.1, §8.2).
+> **Status:** v003 = TECHNICAL BLOCKOUT BASE (§8.3). **v003.5** = technische check van face-spec v1.5.0 (§8.4).
+> Geen v004 met deze parametrische aanpak; de volgende fase is een echte sculpt/modeling pass.
 > Dit is **niet** het definitieve character model:
 > geen sculpt, kleding, textures of rig. Het blockout controleert de geometrie van `modeling_spec.yaml` in 3D.
 
@@ -44,7 +45,8 @@ characters/mahir/model/blockout/
 └── iterations/
     ├── v001/                             # eerste blockout (gearchiveerd, .blend in commit db9eaa9)
     ├── v002/                             # visual correction pass (.blend in commit eb20e0c)
-    └── v003/                             # likeness pass (hoofd)
+    ├── v003/                             # likeness pass (hoofd); technical blockout base
+    └── v003_5_face_recalibrated/         # face-spec v1.5.0, alleen head front/¾/left
         ├── renders/
         │   ├── mahir_blockout_{front,left,right,back,three_quarter}.png   # 2400×3200, 2,5 px/mm
         │   ├── head/mahir_blockout_head_{…}.png                           # 2400×2400, 6 px/mm
@@ -304,6 +306,14 @@ Spec v1.4.0 · style v3.0.0 · builder v3.0.0 · outputs in `iterations/v003/`. 
 | Overall Mahir-herkenbaarheid | FAIL | FAIL | Mahir-kenmerken aanwezig (oren, wenkbrauwen, donker warrig haar, rond gezicht), maar niet onmiskenbaar dezelfde Mahir |
 
 **Conclusie v003: BLOCKOUT NOT READY TO LOCK.**
+
+### 8.4 Iteratie v003.5: face-spec v1.5.0 (2026-09-26)
+
+Een technische tussenversie: v003 met uitsluitend de gerecalibreerde face-spec (style v3.5.0, alleen opnieuw getimed).
+- **Geometrie:** 86 PASS · 0 WARNING · 0 FAIL.
+- **Renders:** alleen head front, three_quarter en left.
+- **Resultaat en visuele vergelijking:** `docs/MAHIR_FACE_SPEC_RECALIBRATION.md` §8. Conclusie: **FACE SPEC READY FOR SCULPT**.
+- De turnaround-validator is niet gedraaid: er zijn bewust geen body-renders gemaakt voor deze tussenversie.
 
 ## 9. Schoudergewricht en A-pose: opgelost in spec v1.3.0 (optie A)
 

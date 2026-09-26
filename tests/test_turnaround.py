@@ -121,6 +121,68 @@ class SpecTests(unittest.TestCase):
             self.assertLess(fx, g.canvas[0])
 
 
+class FaceSpecConsistencyTests(unittest.TestCase):
+    """Spec v1.5.0 (Mahir): face-landmarks intern consistent."""
+
+    def setUp(self):
+        self.s = S.load_spec("mahir")
+        self.lm = self.s["body"]["landmarks_from_floor_m"]
+        self.E = self.s["units"]["E_m"]
+
+    def test_face_landmarks_match_above_chin_values(self):
+        chin = self.lm["chin"]
+        pairs = (("eye_line", self.s["eyes"]["eye_line_above_chin"]["m"]),
+                 ("nose_tip", self.s["nose"]["tip_above_chin"]["m"]),
+                 ("mouth_line", self.s["mouth"]["center_above_chin"]["m"]))
+        for key, above in pairs:
+            self.assertAlmostEqual(self.lm[key] - chin, above, places=6, msg=key)
+
+    def test_vertical_order(self):
+        lm, E = self.lm, self.E
+        eyes = self.s["eyes"]
+        eye_top = lm["eye_line"] + eyes["opening_height"]["E"] * E / 2
+        brow_bottom = eye_top + eyes["brows"]["gap_above_eye"]["E"] * E
+        brow_top = brow_bottom + eyes["brows"]["thickness"]["E"] * E
+        order = [lm["chin"], lm["mouth_line"], lm["nose_tip"], lm["eye_line"] - eyes["opening_height"]["E"] * E / 2,
+                 lm["eye_line"], eye_top, brow_bottom, brow_top, lm["skull_top"], lm["hair_top"]]
+        self.assertEqual(order, sorted(order))
+
+    def test_brow_center_relation_unchanged(self):
+        eyes, E = self.s["eyes"], self.E
+        center = (eyes["opening_height"]["E"] / 2 + eyes["brows"]["gap_above_eye"]["E"]
+                  + eyes["brows"]["thickness"]["E"] / 2)
+        self.assertAlmostEqual(center, eyes["brows"]["center_above_eye_line"]["E"], places=6)
+
+    def test_iris_fits_opening_with_lid_rules(self):
+        eyes, E = self.s["eyes"], self.E
+        slack_each = (eyes["opening_height"]["E"] - eyes["iris_diameter"]["E"]) * E / 2
+        lr = eyes["lids_rest"]
+        self.assertLessEqual(slack_each, lr["upper_gap_max_m"])
+        self.assertTrue(lr["lower_gap_range_m"][0] <= slack_each <= lr["lower_gap_range_m"][1])
+
+    def test_ear_range_keeps_height(self):
+        ears = self.s["ears"]
+        rng = ears["placement_provisional_range_m"]
+        h = ears["height"]["m"]
+        for lo, hi in zip(rng["bottom"], rng["top"]):
+            self.assertAlmostEqual(hi - lo, h, places=6)
+
+    def test_hair_range_wider_than_ears(self):
+        lo, hi = S.hair_width_m(self.s)
+        self.assertLess(lo, hi)
+        self.assertGreater(lo, self.s["head"]["width_with_ears"]["H"] * self.s["units"]["H_m"])
+
+    def test_unchanged_locked_values(self):
+        s = self.s
+        self.assertEqual((self.lm["chin"], self.lm["skull_top"], self.lm["hair_top"]), (0.858, 1.118, 1.175))
+        self.assertEqual((s["units"]["H_m"], s["units"]["E_m"]), (0.260, 0.060))
+        self.assertEqual(s["eyes"]["iris_diameter"]["E"], 0.68)
+        self.assertEqual(s["eyes"]["gap_between_eyes"]["E"], 1.00)
+        self.assertEqual(s["ears"]["height"]["m"], 0.078)
+        self.assertEqual(s["head"]["chin_width"]["m"], 0.091)
+        self.assertEqual(s["head"]["width_without_ears"]["m"], 0.226)
+
+
 class TemplateTests(unittest.TestCase):
     def test_templates_match_manifest(self):
         """De gecommitte templates zijn exact reproduceerbaar uit script + spec."""

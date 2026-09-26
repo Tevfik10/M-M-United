@@ -4,7 +4,7 @@
 > er is geen character op getekend. De definitieve views van Mahir en Malik worden er later op gemaakt en
 > daarna automatisch gevalideerd.
 >
-> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (Mahir v1.4.0, Malik v1.3.0).
+> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (Mahir v1.5.0, Malik v1.3.0).
 > Visuele identity source of truth: `characters/_reference/mm_character_sheet_v001.png`.
 > Bij een maatconflict wint de YAML; bij een identity-conflict wint de goedgekeurde character reference.
 
@@ -79,17 +79,17 @@ Beide body-views zijn ruim boven de gevraagde **2048 px**. Op de head-templates 
 Alle y-waarden in px op het canvas, gegenereerd uit de spec. De JSON in `template/` is leidend;
 deze tabel is een kopie ter inzage.
 
-**Body** (vloer y = 3050):
+**Body** (vloer y = 3050; Mahir spec v1.5.0, Malik v1.3.0):
 
 | Landmark | Mahir y | Malik y | Kleur |
 |---|---|---|---|
 | Hair top | 112,5 | 455,0 | bruin-grijs |
 | Skull top | 255,0 | 615,0 | blauw-grijs |
-| Eye line | 665,0 | 997,5 | blauw-grijs |
+| Eye line | 595,0 | 997,5 | blauw-grijs |
 | Chin | 905,0 | 1252,5 | blauw-grijs |
 | Shoulder | 1067,5 | 1360,0 | groen-grijs |
-| Elbow (A-pose) | 1371,6 | 1621,6 | rood-grijs |
-| Wrist (A-pose) | 1638,5 | 1856,7 | rood-grijs |
+| Elbow (A-pose) | 1462,6 | 1710,9 | rood-grijs |
+| Wrist (A-pose) | 1729,5 | 1946,0 | rood-grijs |
 | Crotch | 2107,5 | 2252,5 | groen-grijs |
 | Knee | 2582,5 | 2667,5 | groen-grijs |
 | Ankle | 2887,5 | 2902,5 | groen-grijs |
@@ -107,7 +107,7 @@ deze tabel is een kopie ter inzage.
 - **three_quarter:** dezelfde markers, lateraal × cos 45° (**indicatief**: diepte telt niet mee in een orthografische ¾).
 - **left / right:** de middellijn is de loodlijn (plumb line). De head-set toont de hoofddiepte
   (**maat exact, positie indicatief**: gecentreerd op de middellijn).
-- **head front / ¾:** oogkaders (E × openingshoogte), iriscirkels, neus- en mondbreedte, kinbreedte, nek;
+- **head front / ¾:** oogkaders (E × zichtbare opening), iriscirkels, neus- en mondbreedte, kinbreedte, nek;
   oren met hun **definitieve** hoogte en plaatsing (Mahir 78 mm, Malik 61 mm); in left/right als hoogtemarkering.
 
 Kleuren zijn gedempt, met lijnen van 2 px. Op de achtergrond `#C8C8C8` zijn ze duidelijk zichtbaar, maar ze domineren niet.

@@ -54,6 +54,7 @@ class SetGeometry:
     heights_mm: dict[str, float]       # landmark -> mm boven het anker
     lateral_mm: dict[str, float]       # halve breedtes / x-offsets vanaf de middellijn
     arm_points_mm: dict[str, tuple[float, float]] = field(default_factory=dict)  # (x, hoogte)
+    meta_ears: dict = field(default_factory=dict)                               # ears-blok uit de spec (head)
 
     def y(self, height_mm: float) -> float:
         return self.anchor_y - height_mm * self.px_per_mm
@@ -98,6 +99,25 @@ OPTIONAL_LANDMARKS = {
 }
 
 
+def hair_width_m(spec: dict) -> tuple[float, float]:
+    """(min, max) totale haarbreedte in m. Vanaf Mahir v1.5.0 een visuele range; daarvoor één waarde."""
+    hair = spec["hair"]
+    if "silhouet_width_range_m" in hair:
+        lo, hi = hair["silhouet_width_range_m"]
+        return float(lo), float(hi)
+    w = hair["silhouet_width"]["H"] * spec["units"]["H_m"]
+    return w, w
+
+
+def ear_placement_m(spec: dict) -> dict:
+    """Oorplaatsing boven de kin: standaard + (optioneel) voorlopige range {bottom: [lo, hi], top: [lo, hi]}."""
+    ears = spec["ears"]
+    std = ears["placement_above_chin_m"]
+    rng = ears.get("placement_provisional_range_m",
+                   {"bottom": [std["bottom"], std["bottom"]], "top": [std["top"], std["top"]]})
+    return {"bottom": std["bottom"], "top": std["top"], "range": rng}
+
+
 def body_geometry(spec: dict) -> SetGeometry:
     t = spec["turnaround"]["body"]
     H = spec["units"]["H_m"] * 1000.0
@@ -138,7 +158,8 @@ def body_geometry(spec: dict) -> SetGeometry:
         "hips_half": spec["shoulders"]["hips"]["m"] * 1000.0 / 2,
         "head_half": spec["head"]["width_without_ears"]["m"] * 1000.0 / 2,
         "head_ears_half": spec["head"]["width_with_ears"]["H"] * H / 2,
-        "hair_half": spec["hair"]["silhouet_width"]["H"] * H / 2,
+        "hair_half": hair_width_m(spec)[0] * 1000.0 / 2,
+        "hair_half_max": hair_width_m(spec)[1] * 1000.0 / 2,
     }
     return SetGeometry("body", tuple(t["canvas_px"]), t["px_per_mm"], t["floor_y_px"],
                        t["centerline_x_px"], heights, lateral, pts)
@@ -166,7 +187,7 @@ def head_geometry(spec: dict) -> SetGeometry:
         "shoulder_line": lm["shoulder_line"] * 1000.0 - chin,  # negatief: onder de kin
     }
     # Oren (spec v1.2.0): numerieke plaatsing; hoogte = top - bottom = ears.height
-    ear = spec["ears"]["placement_above_chin_m"]
+    ear = ear_placement_m(spec)
     heights["ear_bottom"] = ear["bottom"] * 1000.0
     heights["ear_top"] = ear["top"] * 1000.0
 
@@ -174,7 +195,8 @@ def head_geometry(spec: dict) -> SetGeometry:
     lateral = {
         "head_half": spec["head"]["width_without_ears"]["m"] * 1000.0 / 2,
         "head_ears_half": spec["head"]["width_with_ears"]["H"] * H / 2,
-        "hair_half": spec["hair"]["silhouet_width"]["H"] * H / 2,
+        "hair_half": hair_width_m(spec)[0] * 1000.0 / 2,
+        "hair_half_max": hair_width_m(spec)[1] * 1000.0 / 2,
         "chin_half": spec["head"]["chin_width"]["m"] * 1000.0 / 2,
         "eye_inner": eye_gap / 2,
         "eye_outer": eye_gap / 2 + E,
@@ -187,7 +209,7 @@ def head_geometry(spec: dict) -> SetGeometry:
         "neck_half": spec["head"]["neck"]["width_H"] * H / 2,
     }
     return SetGeometry("head", tuple(t["canvas_px"]), t["px_per_mm"], t["chin_y_px"],
-                       t["centerline_x_px"], heights, lateral)
+                       t["centerline_x_px"], heights, lateral, meta_ears=spec["ears"])
 
 
 def geometry(spec: dict, set_name: str) -> SetGeometry:

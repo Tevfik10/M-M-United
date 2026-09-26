@@ -17,7 +17,7 @@
 # =====================================================================
 
 character: mahir
-spec_version: 1.4.0
+spec_version: 1.5.0
 # changelog:
 #   1.0.0  2026-09-24  gelockt door eigenaar
 #   1.1.0  2026-09-24  ADDITIEF: ankle-landmark, sectie turnaround + tolerances.
@@ -33,6 +33,13 @@ spec_version: 1.4.0
 #                      met iris 0.68E + 10% bovenlid + onderlid net onder de iris). Wenkbrauw-afstand
 #                      herschreven van 0.25E naar 0.32E t.o.v. de nieuwe opening: absolute wenkbrauw-
 #                      positie ONGEWIJZIGD. Geen andere geometrische waarde gewijzigd.
+#   1.5.0  2026-09-26  FACE-RECALIBRATIE (besluit eigenaar, analyse docs/MAHIR_FACE_SPEC_RECALIBRATION.md):
+#                      ooglijn/neuspunt/mond +28/+29/+28 mm boven de kin (waren foutief afgeleid uit de
+#                      kleine turnaround); oogopening 0.74E; rustvorm oogleden; lower-face-constraint;
+#                      wenkbrauwen schuiven mee (relatie tot ooglijn gelijk), wenkbrauwlengte 1.30E;
+#                      oorpositie en haarbreedte als VOORLOPIGE artistieke range voor de sculpt-pass.
+#                      NIET gewijzigd: lengte, H, schedeltop, kin, haartop, lichaam, E/fw, iris, oogafstand,
+#                      oorhoogte, kinbreedte, gezichtsbreedte.
 age_look: 6
 role: oudere broer
 
@@ -65,9 +72,9 @@ body:
     crotch: 0.377
     shoulder_line: 0.793
     chin: 0.858
-    mouth_line: 0.889
-    nose_tip: 0.910
-    eye_line: 0.954
+    mouth_line: 0.917         # v1.5.0: 0.059 boven de kin (was 0.889)
+    nose_tip: 0.939           # v1.5.0: 0.081 boven de kin (was 0.910)
+    eye_line: 0.982           # v1.5.0: 0.124 boven de kin (was 0.954)
     skull_top: 1.118
     hair_top: 1.175
   build: slank, licht atletisch; geen buikje; rechte zelfverzekerde houding
@@ -88,9 +95,12 @@ head:
 # 3. GEZICHTSVORM
 # ---------------------------------------------------------------------
 face_shape:
-  outline_front: zacht ovaal, smaller onderaan; afgeronde kin met een lichte kaaklijn
+  outline_front: zacht, breed kindergezicht; vanaf de wangen zacht toelopend naar een ronde kin (U-vorm)
   vs_malik: langer en smaller; minder bolle wangen
-  cheeks: gevuld maar niet babyrond; volume zit hoog onder de ogen
+  cheeks: vol en zacht; het breedste zachte wangvolume ligt tussen neus- en ooghoogte
+  # v1.5.0: harde vormeis voor het onderste gezicht (hero: 0.95-0.99 fw)
+  lower_face_width_at_mouth_min_fw: 0.93      # breedte op mondhoogte >= 0.93 x head.width_without_ears
+  widest_cheek_between: [nose_tip, eye_line]  # zacht breedste wangvolume tussen deze landmarks
   forehead: breed en hoog; deels bedekt door lokken
   profile: vrijwel recht; licht bol voorhoofd, kleine teruglopende kin
   symmetry: symmetrisch modelleren (de smirk komt later als shape key)
@@ -99,15 +109,21 @@ face_shape:
 # 4. OGEN
 # ---------------------------------------------------------------------
 eyes:
-  eye_line_above_chin: {H: 0.37, m: 0.096}
+  eye_line_above_chin: {H: 0.477, m: 0.124}   # v1.5.0 (was 0.096)
   width_E: 1.00
-  opening_height: {E: 0.64}           # v1.4.0: ZICHTBARE opening, bovenlidrand -> onderlidrand (was 0.78E)
-  # afgeleid en consistent: iris 0.68E gecentreerd op de ooglijn; bovenlid bedekt 10% van de iris
-  # (rand op +0.272E); onderlidrand = bovenlidrand - 0.64E = -0.368E (0.028E ≈ 1.7 mm onder de iris)
+  opening_height: {E: 0.74}           # v1.5.0: ZICHTBARE opening, bovenlidrand -> onderlidrand (v1.4.0: 0.64E)
+  # afgeleid: iris 0.68E gecentreerd op de ooglijn -> speling (0.74 - 0.68) E = 3.6 mm, verdeeld als
+  # 1.8 mm boven en 1.8 mm onder de iris. Met E, iris en opening vast is "bovenlid raakt" + "onderlid 0-2 mm"
+  # niet tegelijk exact: bovenspleet + onderspleet = 3.6 mm (zie docs/MAHIR_FACE_SPEC_RECALIBRATION.md §7)
   gap_between_eyes: {E: 1.00}
   shape: groot, afgerond amandel-rond; buitenooghoek licht hoger dan binnenooghoek
-  upper_lid_rest: bedekt ±10% van de iris; lidrand volgt de ronding van het oog
-  lower_lid_rest: raakt de iris net niet (±1.7 mm eronder, volgt uit opening 0.64E)
+  upper_lid_rest: rustvorm - raakt de iris, maximaal ±5% overlap; lidrand volgt de ronding van het oog
+  # (de 10%-bedekking uit v1.0-v1.4 hoort bij de uitdrukking 'zelfvertrouwen', niet bij de rustvorm)
+  lids_rest:
+    upper_iris_overlap_max: 0.05      # fractie van de irisdiameter
+    upper_gap_max_m: 0.002            # 'raakt': spleet boven de iris hooguit 2 mm
+    lower_gap_range_m: [0.0, 0.002]   # onderlid 0-2 mm onder de iris
+  lower_lid_rest: 0-2 mm onder de iris (volgt uit opening 0.74E = 1.8 mm)
   iris_diameter: {E: 0.68}
   pupil_diameter: {iris: 0.45}
   catchlights: 2 (groot linksboven, klein rechtsonder) -> via cornea-shader, niet geschilderd
@@ -116,8 +132,9 @@ eyes:
   brows:
     color: "#1E0F0A"
     thickness: {E: 0.30}
-    length: {E: 1.20}
-    gap_above_eye: {E: 0.32}    # v1.4.0: t.o.v. de bovenkant van de 0.64E-opening (= oude 0.25E t.o.v. 0.78E; positie gelijk)
+    length: {E: 1.30}           # v1.5.0 (was 1.20E; hero 1.31E, expressie 1.35E)
+    gap_above_eye: {E: 0.27}    # v1.5.0: t.o.v. de bovenkant van de 0.74E-opening; wenkbrauwmidden blijft 0.79E boven de ooglijn
+    center_above_eye_line: {E: 0.79}   # invariant sinds v1.0 (hero: 0.79E); wenkbrauwen schuiven mee met de ooglijn
     shape: dik, vrij recht, binnenkant licht omlaag (≈8°), buitenkant taps
     note: het sterkste expressiemiddel (boos, zelfvertrouwen)
 
@@ -126,7 +143,7 @@ eyes:
 # ---------------------------------------------------------------------
 nose:
   width: {E: 0.65, m: 0.039}
-  tip_above_chin: {H: 0.20, m: 0.052}
+  tip_above_chin: {H: 0.312, m: 0.081}   # v1.5.0 (was 0.052)
   projection_from_face: {H: 0.10, m: 0.026}
   shape: klein, rond knopneusje, licht opgewipt; zachte neusvleugels; geen neusbrug-detail
 
@@ -135,7 +152,7 @@ nose:
 # ---------------------------------------------------------------------
 mouth:
   width_rest: {E: 1.50, m: 0.090}
-  center_above_chin: {H: 0.12, m: 0.031}
+  center_above_chin: {H: 0.227, m: 0.059}   # v1.5.0 (was 0.031)
   lips: dun, bovenlip nauwelijks zichtbaar, onderlip iets voller
   rest_pose_for_modeling: gesloten, ontspannen, neutraal (GEEN smirk in de turnaround)
   signature_expression: scheve smirk, rechtermondhoek hoger -> shape key smile_R + preset 'zelfvertrouwen'
@@ -148,8 +165,11 @@ ears:
   height: {H: 0.30, m: 0.078}
   # v1.2.0: de numerieke oorhoogte is definitief; er is geen tekstueel anker meer
   # dat voorschrijft dat het oor exact van ooglijn tot neuspunt loopt.
-  placement_above_chin_m: {bottom: 0.052, top: 0.13}   # onderkant op neuspunt-hoogte, top = onderkant + height
-  placement_note: onderkant oor op hoogte neuspunt; de bovenkant volgt uit de oorhoogte en valt ongeveer tussen bovenooglid en onderkant wenkbrauw
+  placement_above_chin_m: {bottom: 0.052, top: 0.13}   # standaard (blockout); hoogte 78 mm blijft definitief
+  # v1.5.0: VOORLOPIGE artistieke range voor de verticale oorpositie (confidence MEDIUM-LOW, hero suggereert
+  # ±20-25 mm lager). Tijdens de sculpt-pass visueel tegen de hero bepalen; de oorhoogte blijft 78 mm.
+  placement_provisional_range_m: {bottom: [0.028, 0.052], top: [0.106, 0.130]}
+  placement_note: positie voorlopig binnen placement_provisional_range_m; definitief na de sculpt-pass
   protrusion_from_skull: {H: 0.14, m: 0.036}
   angle_from_head: 30deg
   shape: groot, rond, duidelijk uitstekend; eenvoudige binnenvorm (helix + concha)
@@ -163,7 +183,9 @@ hair:
   version: hero
   color_albedo: {base: "#2A1710", highlight: "#5A3524", shadow_measured: "#190B07"}
   volume_beyond_skull_H: {top: 0.22, temples_each_side: 0.12, back: 0.10, above_ears: 0.03, nape: 0.02}
-  silhouet_width: {H: 1.20}           # breedste punt van het haar, front view
+  # v1.5.0: GEEN absolute haarbreedte meer; toegestane visuele range voor de sculpt-pass (hero leidend).
+  # Het haar moet duidelijk breder zijn dan de oren (head.width_with_ears).
+  silhouet_width_range_m: [0.34, 0.36]   # was silhouet_width 1.20 H (0.312 m)
   structure: warrig en golvend, GEEN krullen/ringlets
   clumps:
     main_clumps_top: 7-9 (dikke, taps toelopende plukken; omhoog en naar achteren)

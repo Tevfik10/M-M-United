@@ -9,6 +9,9 @@
 > elleboog en pols worden daarvan afgeleid. Geen v1.0-lichaamsmaat gewijzigd. Zie `MAHIR_BLOCKOUT.md` §9.
 > **v1.4.0** (2026-09-26, Mahir): zichtbare oogopening 0,64 E (iris 0,68 E gecentreerd, bovenlid 10% iris,
 > onderlid net onder de iris). Wenkbrauw-afstand herschreven naar 0,32 E: absolute positie ongewijzigd.
+> **v1.5.0** (2026-09-26, Mahir): **face-recalibratie** naar de hero (`MAHIR_FACE_SPEC_RECALIBRATION.md`):
+> ooglijn, neus en mond ±28 mm hoger boven de kin; opening 0,74 E; rustvorm-oogleden; onderste gezicht ≥ 0,93 fw;
+> wenkbrauwlengte 1,30 E; oorpositie en haarbreedte als voorlopige range. Lichaam, H, kin, schedel- en haartop ongewijzigd.
 > Templates en validator: [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md).
 >
 > **Source of truth:** `modeling_spec.yaml` voor alle maten (bij een maatconflict wint de YAML);
@@ -87,9 +90,9 @@ en met de hero-afbeelding.
 | Kruis | 0,377 | 0,319 |
 | Schouderlijn | 0,793 | 0,676 |
 | Kin | 0,858 | 0,719 |
-| Mondlijn | 0,889 | 0,760 |
-| Neuspunt | 0,910 | 0,785 |
-| Ooglijn | 0,954 | 0,821 |
+| Mondlijn | **0,917** (v1.5.0; was 0,889) | 0,760 |
+| Neuspunt | **0,939** (v1.5.0; was 0,910) | 0,785 |
+| Ooglijn | **0,982** (v1.5.0; was 0,954) | 0,821 |
 | Schedeltop | 1,118 | 0,974 |
 | Haartop | 1,175 | 1,038 |
 
@@ -112,14 +115,14 @@ en met de hero-afbeelding.
 
 | | Mahir | Malik |
 |---|---|---|
-| Ooglijn boven kin | 0,37 H | 0,40 H |
+| Ooglijn boven kin | **0,124 m = 0,477 H** (v1.5.0; was 0,37 H) | 0,40 H |
 | Oogbreedte E | 0,23 H (0,060 m) | 0,22 H (0,056 m) |
 | Zichtbare oogopening | **0,64 E** (v1.4.0; was 0,78 E), bovenlid bedekt 10% iris | 0,95 E, bijna rond, wijd open |
 | Afstand tussen de ogen | 1,00 E | 1,05 E |
 | Iris / pupil | 0,68 E / 0,45 iris | 0,72 E / 0,45 iris |
 | Iriskleur | **warmbruin** `#6B3A1E` | **amber** `#A0622A` |
 | Bovenlid in rust | bedekt ±10% van de iris | raakt de iris net |
-| Wenkbrauw | **dik** (0,30 E), vrij recht, binnenkant ±8° omlaag, `#1E0F0A`; afstand 0,32 E boven de opening (positie ongewijzigd) | **dun** (0,15 E), geboogd, hoog, `#6A3218` |
+| Wenkbrauw | **dik** (0,30 E), lengte **1,30 E** (v1.5.0), binnenkant ±8° omlaag, `#1E0F0A`; midden altijd **0,79 E** boven de ooglijn (schuift mee) | **dun** (0,15 E), geboogd, hoog, `#6A3218` |
 
 Maliks ogen ogen groter door hun **hoogte en ronde vorm**, niet door extra breedte.
 Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet geschilderd hoeven te worden.
@@ -129,7 +132,7 @@ Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet gesch
 | | Mahir | Malik |
 |---|---|---|
 | Breedte | 0,65 E | 0,70 E |
-| Neuspunt boven kin | 0,20 H | 0,26 H |
+| Neuspunt boven kin | **0,081 m = 0,312 H** (v1.5.0; was 0,20 H) | 0,26 H |
 | Projectie | 0,10 H | 0,07 H |
 | Vorm | klein, rond, licht opgewipt | klein, rond, breder en platter |
 
@@ -138,7 +141,7 @@ Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet gesch
 | | Mahir | Malik |
 |---|---|---|
 | Breedte in rust | 1,50 E | 1,60 E |
-| Midden boven kin | 0,12 H | 0,16 H |
+| Midden boven kin | **0,059 m = 0,227 H** (v1.5.0; was 0,12 H) | 0,16 H |
 | **In de turnaround** | **gesloten, neutraal** | **gesloten, neutraal** |
 | Signatuur (later als shape key) | scheve smirk, rechtermondhoek omhoog | brede open lach met boventanden |
 
@@ -147,7 +150,7 @@ Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet gesch
 | | Mahir | Malik |
 |---|---|---|
 | Hoogte (**definitief**, v1.2.0) | **78 mm** (0,30 H) | **61 mm** (0,24 H) |
-| Plaatsing boven de kin | onderkant 52 mm (neuspunt-hoogte), bovenkant 130 mm | onderkant 66 mm (neuspunt-hoogte), bovenkant 127 mm |
+| Plaatsing boven de kin | standaard 52–130 mm; **voorlopige range** onderkant 28–52 mm (v1.5.0, hoogte 78 mm blijft) | onderkant 66 mm (neuspunt-hoogte), bovenkant 127 mm |
 | Uitsteken | 0,14 H, **30°** | 0,07 H, 15° |
 | Zichtbaarheid | **altijd volledig vrij** | bovenkant onder de krullen, oorlel zichtbaar |
 | Identity | relatief groot en uitstekend: **belangrijk identity feature** | duidelijk **minder prominent** dan bij Mahir |
@@ -165,7 +168,7 @@ ooglijn tot neuspunt loopt. De onderkant ligt op neuspunt-hoogte en de bovenkant
 | Achterhoofd | 0,10 | 0,15 |
 | Boven de oren | 0,03 (kort) | 0,10 (over de oren) |
 | Nek | 0,02 (getaperd) | 0,08 (krullen) |
-| Breedste punt haar (front) | 1,20 H | 1,32 H |
+| Breedste punt haar (front) | **0,34–0,36 m** (v1.5.0, visuele range; hero leidend) | 1,32 H |
 
 - **Mahir, hero-versie:** 7–9 dikke taps toelopende plukken omhoog en naar achteren; 3–4 lokken schuin over het voorhoofd;
   3–5 flyaways. Golvend, **geen krullen**. Silhouet: **puntig en onregelmatig**. Kleur `#2A1710` / highlight `#5A3524`.

@@ -20,6 +20,7 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -27,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blockout_builder as BB  # noqa: E402
 
 S = BB.S
-VALIDATOR_VERSION = "2.0.0"
+VALIDATOR_VERSION = "2.1.0"
 
 
 class Geo:
@@ -83,6 +84,22 @@ def main():
         checks.append({"id": cid, "status": "INFO", "measured_m": round(value, 5), "expected_m": None,
                        "delta_mm": None, "tol_mm": None, "what": what, "note": note})
 
+    def slice_half_width(obj_name, z):
+        """Halve breedte (max |x|) van de doorsnede van een mesh op exacte hoogte z (bmesh bisect)."""
+        ob = bpy.data.objects[obj_name]
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = ob.evaluated_get(dg)
+        me = ev.to_mesh()
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        ev.to_mesh_clear()
+        bm.transform(ob.matrix_world)
+        res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+                                     plane_co=(0, 0, z), plane_no=(0, 0, 1))
+        xs = [abs(e.co.x) for e in res["geom_cut"] if isinstance(e, bmesh.types.BMVert)]
+        bm.free()
+        return max(xs) if xs else 0.0
+
     zmax = lambda ps: max(p.z for p in ps)
     zmin = lambda ps: min(p.z for p in ps)
     xabs = lambda ps: max(abs(p.x) for p in ps)
@@ -112,8 +129,15 @@ def main():
     for s in ("L", "R"):
         e = g.pts(f"ear_{s}")
         chk(f"ear_height_{s}", zmax(e) - zmin(e), spec["ears"]["height"]["m"], what="oorhoogte (78 mm gelockt)")
-        chk(f"ear_bottom_{s}", zmin(e), lm["chin"] + pl["bottom"], what="onderkant oor")
-        chk(f"ear_top_{s}", zmax(e), lm["chin"] + pl["top"], what="bovenkant oor")
+        rng = S.ear_placement_m(spec)["range"]
+        for key, zval in (("bottom", zmin(e)), ("top", zmax(e))):
+            lo_, hi_ = rng[key]
+            above = zval - lm["chin"]
+            ok = lo_ - tol_mm / 1000 <= above <= hi_ + tol_mm / 1000
+            checks.append({"id": f"ear_{key}_{s}", "status": "PASS" if ok else "FAIL", "measured_m": round(above, 5),
+                           "expected_m": f"{lo_}-{hi_}", "delta_mm": None, "tol_mm": tol_mm,
+                           "what": f"{'onder' if key == 'bottom' else 'boven'}kant oor boven de kin, binnen de "
+                                   f"(voorlopige) range", "note": "v1.5.0: oorpositie voorlopig, hoogte 78 mm definitief"})
         chk(f"ear_protrusion_{s}", xabs(e) - spec["head"]["width_without_ears"]["m"] / 2,
             spec["ears"]["protrusion_from_skull"]["m"], what="oor steekt uit t.o.v. schedelzijde")
         eye = g.pts(f"eye_{s}")
@@ -148,21 +172,53 @@ def main():
         up = mid_front(g.pts(f"lid_upper_{s}"))
         lo = mid_front(g.pts(f"lid_lower_{s}"))
         up_edge, lo_edge = zmin(up), zmax(lo)
-        cover = (cz + ir - up_edge) / (2 * ir)
-        checks.append({"id": f"upper_lid_iris_cover_{s}", "status": "PASS" if abs(cover - 0.10) <= 0.02 else "FAIL",
-                       "measured_m": round(cover, 4), "expected_m": 0.10, "delta_mm": None, "tol_mm": None,
-                       "what": "deel van de irishoogte bedekt door het bovenooglid (fractie, tol 0.02)", "note": ""})
+        lr = spec["eyes"]["lids_rest"]
+        top_gap = up_edge - (cz + ir)                 # > 0: spleet boven de iris; < 0: overlap
+        ok_up = -lr["upper_iris_overlap_max"] * 2 * ir - 1e-4 <= top_gap <= lr["upper_gap_max_m"] + 1e-4
+        checks.append({"id": f"upper_lid_rest_{s}", "status": "PASS" if ok_up else "FAIL",
+                       "measured_m": round(top_gap, 5), "expected_m": f"-{lr['upper_iris_overlap_max']} iris .. +{lr['upper_gap_max_m']} m",
+                       "delta_mm": round(top_gap * 1000, 2), "tol_mm": None,
+                       "what": "bovenlid t.o.v. iris-bovenkant (rustvorm: raakt, max 5% overlap, max 2 mm spleet)", "note": ""})
         gap = (cz - ir) - lo_edge
-        checks.append({"id": f"lower_lid_below_iris_{s}", "status": "PASS" if 0 < gap <= 0.004 else "FAIL",
-                       "measured_m": round(gap, 5), "expected_m": None, "delta_mm": round(gap * 1000, 2), "tol_mm": None,
-                       "what": "onderlid net onder de iris (0 < gat <= 4 mm)", "note": ""})
+        g0, g1 = lr["lower_gap_range_m"]
+        checks.append({"id": f"lower_lid_rest_{s}", "status": "PASS" if g0 - 1e-4 <= gap <= g1 + 1e-4 else "FAIL",
+                       "measured_m": round(gap, 5), "expected_m": f"{g0}-{g1}", "delta_mm": round(gap * 1000, 2),
+                       "tol_mm": None, "what": "onderlid 0-2 mm onder de iris", "note": ""})
         chk(f"eye_visible_opening_{s}", up_edge - lo_edge, spec["eyes"]["opening_height"]["E"] * E,
-            what="zichtbare oogopening tussen de oogleden (spec v1.4.0: 0.64E)")
+            what="zichtbare oogopening tussen de oogleden (spec v1.5.0: 0.74E)")
     # wenkbrauwen: lengte uit de spec
     for s in ("L", "R"):
         bw = g.pts(f"brow_{s}")
         chk(f"brow_length_{s}", max(p.x for p in bw) - min(p.x for p in bw), spec["eyes"]["brows"]["length"]["E"] * E,
             what="lengte wenkbrauw")
+    # wenkbrauwmidden t.o.v. de ooglijn (invariant sinds v1.0)
+    bcx = spec["eyes"]["brows"].get("center_above_eye_line")
+    if bcx:
+        for s in ("L", "R"):
+            bw = g.pts(f"brow_{s}")
+            chk(f"brow_center_above_eye_{s}", (zmax(bw) + zmin(bw)) / 2 - lm["eye_line"], bcx["E"] * E, tol=3.0,
+                what="wenkbrauwmidden boven de ooglijn (0.79E; met 8 graden kanteling en boog, tol 3 mm)")
+    # onderste gezicht (v1.5.0): breedte op mondhoogte en breedste wangvolume tussen neus en oog
+    fs = spec["face_shape"]
+    fw = spec["head"]["width_without_ears"]["m"]
+    if "lower_face_width_at_mouth_min_fw" in fs:
+        zm = lm["mouth_line"]
+        wm = 2 * slice_half_width(f"{P}_HEAD", zm)
+        mn = fs["lower_face_width_at_mouth_min_fw"]
+        checks.append({"id": "lower_face_width_at_mouth", "status": "PASS" if wm >= mn * fw - 1e-4 else "FAIL",
+                       "measured_m": round(wm / fw, 4), "expected_m": f">= {mn}", "delta_mm": None, "tol_mm": None,
+                       "what": "gezichtsbreedte op mondhoogte als fractie van fw", "note": ""})
+        zs = [lm["chin"] + i * 0.002 for i in range(int((lm["skull_top"] - lm["chin"]) / 0.002))]
+        widths = [(z, 2 * slice_half_width(f"{P}_HEAD", z)) for z in zs]
+        wmax = max(w for _, w in widths)
+        band = [z for z, w in widths if w >= wmax - 0.001]
+        zc = (min(band) + max(band)) / 2
+        ok = lm["nose_tip"] - 0.004 <= zc <= lm["eye_line"] + 0.004
+        checks.append({"id": "widest_cheek_between_nose_and_eye", "status": "PASS" if ok else "FAIL",
+                       "measured_m": round(zc - lm["chin"], 4),
+                       "expected_m": f"{round(lm['nose_tip'] - lm['chin'], 3)}-{round(lm['eye_line'] - lm['chin'], 3)}",
+                       "delta_mm": None, "tol_mm": None,
+                       "what": "midden van de breedste gezichtsband (boven de kin) tussen neus- en ooghoogte", "note": ""})
     # kinbreedte: harde grens, gemeten op t = 0.04 (knoop van de builder)
     zc = lm["chin"] + 0.04 * H
     band = [p for p in head if abs(p.z - zc) < 0.0015]
@@ -180,7 +236,15 @@ def main():
 
     # --- haar ------------------------------------------------------------------------------
     hv = spec["hair"]["volume_beyond_skull_H"]
-    chk("hair_width", 2 * xabs(hair), spec["hair"]["silhouet_width"]["H"] * H, what="breedste punt haar")
+    hw_lo, hw_hi = S.hair_width_m(spec)
+    hw = 2 * xabs(hair)
+    checks.append({"id": "hair_width", "status": "PASS" if hw_lo - 0.002 <= hw <= hw_hi + 0.002 else "FAIL",
+                   "measured_m": round(hw, 5), "expected_m": f"{hw_lo}-{hw_hi}", "delta_mm": None, "tol_mm": 2.0,
+                   "what": "breedste punt haar, binnen de visuele range (v1.5.0)", "note": ""})
+    ears_w = 2 * xabs(ears)
+    checks.append({"id": "hair_wider_than_ears", "status": "PASS" if hw > ears_w + 0.02 else "FAIL",
+                   "measured_m": round(hw - ears_w, 5), "expected_m": "> 0.02", "delta_mm": None, "tol_mm": None,
+                   "what": "haar duidelijk breder dan de oren (>= 20 mm)", "note": ""})
     chk("hair_volume_top", zmax(hair) - zmax(head), hv["top"] * H, what="haarvolume boven de schedel")
     chk("hair_volume_back", max(p.y for p in hair) - max(p.y for p in head), hv["back"] * H, tol=3.0,
         what="haarvolume achter")

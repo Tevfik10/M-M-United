@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE.parent / "turnaround"))
 import mm_spec as S  # noqa: E402
 import yaml  # noqa: E402
 
-BUILDER_VERSION = "3.0.0"
+BUILDER_VERSION = "3.5.0"
 RAD = math.radians
 
 
@@ -430,9 +430,10 @@ class Blockout:
             ir = eyes["iris_diameter"]["E"] * E / 2
             pr = ir * eyes["pupil_diameter"]["iris"]
             lid = st["lids"]
-            cover = lid["upper_iris_cover"]                             # spec: ±10% van de iris
-            up_edge = ir - cover * 2 * ir                               # bovenlidrand in het midden
-            lo_edge = up_edge - 2 * half_open                           # onderlidrand: opening 0.64E (spec v1.4.0)
+            # spec v1.5.0 (rustvorm): iris gecentreerd op de ooglijn; lidranden op +/- de halve zichtbare opening
+            # (0.74E). Speling boven en onder de iris = (opening - iris) / 2 = 1.8 mm.
+            up_edge = half_open
+            lo_edge = -half_open
             # gebogen lidranden (volgen de ronding van het oog): hoogste/laagste punt in het midden,
             # naar de ooghoeken toe; buitenooghoek iets hoger dan de binnenooghoek (spec: shape)
             c_in, c_out = lid["canthus_inner_H"] * H, lid["canthus_outer_H"] * H
@@ -588,7 +589,8 @@ class Blockout:
         st, H = self.style["hair"], self.H
         sp = self.spec
         hair_top = self.lm["hair_top"]
-        hair_half = sp["hair"]["silhouet_width"]["H"] * H / 2
+        hair_lo, hair_hi = S.hair_width_m(sp)                     # v1.5.0: visuele range
+        hair_half = (hair_lo + st.get("width_in_range", 0.0) * (hair_hi - hair_lo)) / 2
         vol = sp["hair"]["volume_beyond_skull_H"]
 
         def ang_interp(a_deg, front, side, back):

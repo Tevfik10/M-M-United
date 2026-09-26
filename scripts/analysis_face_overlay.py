@@ -5,15 +5,19 @@ Groen = gemeten op de reference; magenta (gestippeld) = waar modeling_spec.yaml 
 geschaald op dezelfde gemeten gezichtsbreedte (fw) en dezelfde kin. Meetwaarden zijn met de hand
 afgelezen op pixelrasters (zie docs/MAHIR_FACE_SPEC_RECALIBRATION.md) en hier vastgelegd.
 
-Gebruik: python3 scripts/analysis_face_overlay.py
-Schrijft: characters/mahir/analysis/mahir_face_recalibration_overlay.png
+Gebruik: python3 scripts/analysis_face_overlay.py [--blockout PNG] [--label TEKST] [--out PNG]
+Standaard: v003-blockout, uitvoer characters/mahir/analysis/mahir_face_recalibration_overlay.png
 """
 from pathlib import Path
+
+import sys
 
 import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts" / "turnaround"))
+import mm_spec as MS  # noqa: E402
 FONT = ROOT / "scripts" / "turnaround" / "fonts" / "DejaVuSans.ttf"
 SHEET = ROOT / "characters" / "_reference" / "mm_character_sheet_v001.png"
 V003 = ROOT / "characters" / "mahir" / "model" / "blockout" / "iterations" / "v003" / "renders" / "head" / "mahir_blockout_head_front.png"
@@ -35,7 +39,7 @@ SPEC_UP = {  # hoogte boven de kin in m
     "wenkbrauw": brow_c - chin, "schedeltop": lm["skull_top"] - chin, "haartop": lm["hair_top"] - chin,
     "oor boven": spec["ears"]["placement_above_chin_m"]["top"], "oor onder": spec["ears"]["placement_above_chin_m"]["bottom"],
 }
-SPEC_HALF = {"haar": spec["hair"]["silhouet_width"]["H"] * H / 2, "gezicht": FW / 2}
+SPEC_HALF = {"haar": MS.hair_width_m(spec)[0] / 2, "gezicht": FW / 2}
 
 # --- gemeten punten (pixels in de bronuitsnede) --------------------------------------------
 SOURCES = [
@@ -112,7 +116,7 @@ def panel(src, off, m, font, small):
 
 
 def v003_panel(font, small):
-    im = Image.open(V003).convert("RGB")
+    im = Image.open(BLOCKOUT).convert("RGB")
     ppm = 6000.0                                        # 6 px/mm
     fw_px = FW * ppm
     k = FW_DISP / fw_px
@@ -126,11 +130,19 @@ def v003_panel(font, small):
         y = oy + (2150 - up * ppm) * k
         dashed(d, (PANEL / 2 - 175, y), (PANEL / 2 + 175, y), M, 2)
         d.text((8, y - 8), lab, fill=M, font=small)
-    d.text((10, 8), "BLOCKOUT v003 (= huidige spec v1.4.0)", fill=T, font=font)
+    d.text((10, 8), LABEL, fill=T, font=font)
     return P
 
 
 def main():
+    global BLOCKOUT, LABEL, OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--blockout", type=Path, default=V003)
+    ap.add_argument("--label", default=f"BLOCKOUT v003 (spec v1.4.0)")
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    BLOCKOUT, LABEL, OUT = a.blockout, a.label, a.out
     font = ImageFont.truetype(str(FONT), 18)
     small = ImageFont.truetype(str(FONT), 14)
     h, ho = hero_img()
@@ -140,10 +152,10 @@ def main():
     for i, p in enumerate(panels):
         out.paste(p, (10 + i * (PANEL + 10), 60))
     d = ImageDraw.Draw(out)
-    d.text((10, 10), "MAHIR · FACE SPEC RECALIBRATION (fase 2B.0) · groen = gemeten · magenta = huidige spec, "
+    d.text((10, 10), f"MAHIR · FACE SPEC RECALIBRATION · groen = gemeten · magenta = spec v{spec['spec_version']}, "
                      "geschaald op dezelfde gezichtsbreedte (fw) en kin", fill=T, font=font)
     out.save(OUT)
-    print(f"OVERLAY {OUT.relative_to(ROOT)} {out.size}")
+    print(f"OVERLAY {OUT} {out.size}")
 
 
 if __name__ == "__main__":

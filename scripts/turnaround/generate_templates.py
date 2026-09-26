@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mm_spec as S  # noqa: E402
 
-GENERATOR_VERSION = "1.2.0"
+GENERATOR_VERSION = "1.3.0"
 FONT_PATH = Path(__file__).resolve().parent / "fonts" / "DejaVuSans.ttf"
 
 # Subtiele, gedempte kleuren (RGBA). Goed zichtbaar op #C8C8C8, zonder te schreeuwen.
@@ -228,7 +228,8 @@ def draw_head_view(d, g: S.SetGeometry, view: str, fnt_small):
             d.line([(x - 12, y0), (x + 12, y0)], fill=C_HEAD, width=2)
             d.line([(x - 12, y1), (x + 12, y1)], fill=C_HEAD, width=2)
         ear_mm = h["ear_top"] - h["ear_bottom"]
-        d.text((g.x(L["head_ears_half"] * ls) + 14, g.y(h["ear_top"]) - 4), f"EAR {ear_mm:.0f} mm",
+        d.text((g.x(L["head_ears_half"] * ls) + 14, g.y(h["ear_top"]) - 4),
+               f"EAR {ear_mm:.0f} mm" + (" (positie voorlopig)" if "placement_provisional_range_m" in g.meta_ears else ""),
                fill=C_TEXT, font=fnt_small)
     if view in ("front", "three_quarter"):
         ls = lat_scale
