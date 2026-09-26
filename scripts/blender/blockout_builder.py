@@ -264,10 +264,10 @@ def scale_about(bm, origin: Vector, k: float):
 # ----------------------------------------------------------------------------- geometrie
 
 class Blockout:
-    def __init__(self, name: str):
+    def __init__(self, name: str, style: dict | None = None):
         self.name = name
         self.spec = S.load_spec(name)
-        self.style = yaml.safe_load(style_path(name).read_text(encoding="utf-8"))
+        self.style = style if style is not None else yaml.safe_load(style_path(name).read_text(encoding="utf-8"))
         sp, st = self.spec, self.style
         self.H = sp["units"]["H_m"]
         self.E = sp["units"]["E_m"]

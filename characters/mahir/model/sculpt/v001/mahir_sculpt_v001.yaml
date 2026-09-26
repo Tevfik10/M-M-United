@@ -1,0 +1,144 @@
+# =====================================================================
+# MAHIR SCULPT V001: ARTISTIEKE SCULPT-PARAMETERS (hoofd, gezicht, oren, haar)
+#
+# Geometrische bron blijft characters/mahir/modeling_spec.yaml v1.5.0 (GELOCKT).
+# Dit bestand bevat alleen vormkeuzes voor de sculpt-pass, bovenop de technische base mesh
+# v003.5 (mahir_blockout_style.yaml v3.5.0). Het script past de passes cumulatief toe:
+#   PASS 1  grote volumes: hoofd, wangen, kaak, oogkassen (skin-union + remesh + oogopening)
+#   PASS 2  identiteit: ogen/leden/wimperlijn, neus, mond, oren
+#   PASS 3  haarsilhouet: massa, voorlokken, zij- en achterprofiel
+# style_override = diepe merge op de blockout-stijl (alleen stijlwaarden, nooit spec-waarden).
+# Waarden in H worden vermenigvuldigd met units.H_m (0.260 m).
+# =====================================================================
+
+sculpt_version: 1.0.0
+character: mahir
+base_mesh: characters/mahir/model/blockout/iterations/v003_5_face_recalibrated/mahir_blockout_v003_5.blend
+base_style_version: 3.5.0
+
+pass1:
+  style_override:
+    head:
+      # rondere kinderkaak: breder tussen kin en mond (kinbreedte op t=0.04 blijft spec)
+      width_knots: [[0.0, 0.10], [0.015, 0.28], [0.04, "chin"], [0.08, 0.665], [0.13, 0.86], [0.18, 0.935], [0.227, 0.965], [0.31, 0.995], [0.39, 1.0], [0.47, 0.99], [0.58, 0.965], [0.72, 0.95]]
+      face_volumes:
+        - {name: cheeks,      x_H: 0.22,  t: 0.34, sx_H: 0.17, st: 0.12, amount_H: 0.078}   # volle kinderwangen
+        - {name: cheek_low,   x_H: 0.25,  t: 0.21, sx_H: 0.14, st: 0.08, amount_H: 0.045}   # vol op mondhoogte
+        - {name: chin_pad,    x_H: 0.0,   t: 0.10, sx_H: 0.09, st: 0.05, amount_H: 0.010}   # zacht rond kinnetje
+        - {name: eye_socket,  x_H: eye,   t: eye,  sx_H: 0.080, st: 0.050, amount_H: -0.020}
+        - {name: brow_ridge,  x_H: 0.20,  t: 0.67, sx_H: 0.16, st: 0.035, amount_H: 0.008}
+  skin:
+    pre_subdiv: 2               # loft (64 segmenten) eerst gladmaken: geen facetstrepen in de remesh
+    voxel_mm: 0.8
+    smooth: {factor: 0.5, iterations: 6}
+    post_cut_voxel_mm: 0.7        # tweede remesh na het uitsnijden van de oogopening: zachte lidrand
+    post_cut_smooth: {factor: 0.5, iterations: 4}
+  aperture:
+    # uitsnede per oog in het eigen oogframe; de smalste doorsnede = de spec-opening (0.74E)
+
+    # correctie voor het verzachten van de rand (gemeten in pass 1: bovenrand -0.1 mm, onderrand +1.4 mm dicht)
+    inset_upper_mm: -0.05
+    inset_lower_mm: 0.0
+    loops:                        # [diepte t.o.v. oogmidden in ed (neg = voor), schaal]
+      - [0.2, 1.0]
+      - [-0.62, 1.0]
+      - [-1.45, 1.06]
+      - [-2.60, 1.10]               # ver genoeg naar voren: ook de wang/onderlid vóór de oogbol wordt gesneden
+
+pass2:
+  style_override:
+    head:
+      lids:
+        upper_scale: [1.07, 1.21, 1.08]   # bovenlid met volume (overhang)
+        lower_scale: [1.03, 1.06, 1.03]   # dun, subtiel onderlid
+      nose:
+        tip_radii_H: [0.064, 0.060, 0.058]
+        upturn_deg: 20
+        wing_radii_H: [0.050, 0.042, 0.038]   # zachte neusvleugels (totale breedte blijft spec)
+        wing_back_H: 0.042
+        wing_drop_H: 0.020
+        bridge_radii_H: [0.055, 0.060, 0.090]  # zachte, lage brug
+        bridge_tilt_deg: -18
+        bridge_back_H: 0.092
+        bridge_rise_H: 0.050
+      mouth_radius_H: 0.0042                  # dunne mondlijn in de plooi tussen de lippen
+      mouth_corner_lift_H: 0.005
+  lips:
+    upper: {width_mw: 0.80, height_mm: 3.8, depth_mm: 4.5, above_mm: 3.2, forward_mm: 3.0}
+    lower: {width_mw: 0.62, height_mm: 4.2, depth_mm: 4.5, below_mm: 4.0, forward_mm: 2.6}
+  lash_line:
+    color: "#1E0F0A"
+    radius_mid_mm: 1.55           # hero: dikke, donkere bovenwimperlijn
+    radius_end_mm: 0.50
+    drop_mm: 0.25                 # buismidden onder de huidrand: bedekt de 1.8 mm speling boven de iris
+    rim_probe_mm: 0.8             # zoekt de voorkant van de lidrand net boven de rand
+    rim_back_mm: 0.4              # buis ligt net achter de voorkant van de rand (hangt eronder uit)
+    span: 0.96                    # fractie van de oogbreedte
+    outer_flick_mm: [1.6, 1.1]    # buitenooghoek: klein wimper-accent naar buiten/boven
+  iris:
+    iris_offset_mm: 0.25          # iris volgt de bolling van de oogbol (geen platte schijf)
+    pupil_offset_mm: 0.40
+    limbus_start: 0.86            # donkere limbusring aan de irisrand (hero)
+    limbus_color: "#3A1D0E"
+  brows:
+    depth_scale: 0.55             # platter tegen het voorhoofd (geen rubberen buis); lengte/positie blijven spec
+  ears:
+    # verticale positie gekozen binnen spec placement_provisional_range_m (hero: onderkant ±0.030,
+    # bovenkant ±0.105 m boven de kin); hoogte blijft exact 78 mm
+    bottom_above_chin_m: 0.033
+    y_H: 0.02
+    voxel_mm: 0.5
+    smooth: {factor: 0.5, iterations: 3}
+    # oorschelp: dunne plaat met een dikke opgerolde helix, antihelix, tragus, lel en twee kommen (concha, cymba)
+    # lokaal frame: u = naar achteren (langs het oor), v = omhoog, w = buitenkant van de oorschelp (mm)
+    plate: {half_width_mm: 23.0, half_height_mm: 39.0, half_thick_mm: 3.0, top_widen: 1.10, bottom_narrow: 0.80}
+    helix: {a_u_mm: 20.0, a_v_mm: 35.5, radius_mm: 4.8, lift_mm: 4.2, theta: [118, -80], front_radius_mm: 2.6}
+    antihelix: {a_u_mm: 12.0, a_v_mm: 21.0, radius_mm: 2.9, lift_mm: 3.4, theta: [75, -50], center_u_mm: 3.0, center_v_mm: 0.0}
+    lobe: {u_mm: 2.5, v_mm: -29.0, radii_mm: [9.5, 8.5, 4.2]}
+    tragus: {u_mm: -15.5, v_mm: -9.0, radii_mm: [3.4, 5.0, 3.2], lift_mm: 3.0}
+    concha: {u_mm: -4.0, v_mm: -8.0, lift_mm: 3.6, radii_mm: [10.0, 11.5, 6.0]}
+    cymba: {u_mm: -1.0, v_mm: 9.5, lift_mm: 4.0, radii_mm: [8.5, 6.5, 6.0]}
+    root: {u_mm: -15.0, v_mm: -3.0, w_mm: -4.0, inward_mm: 9.0, radii_mm: [11.0, 9.0, 29.0]}
+
+pass3:
+  style_override:
+    hair:
+      width_in_range: 0.50        # haarbreedte 0.34 + 0.50 x 0.02 = 0.350 m (gekozen, zie docs)
+      side_hairline_t: 0.50       # korte zijkant; oren (top 0.111 m) blijven vrij
+      front_hairline_t: 0.93      # kaprand verdwijnt onder de voorlokken (geen horizontale rand over het voorhoofd)
+      front_thickness_H: 0.045      # dunne voorrand: geen helm-/petrand; volume komt uit de lokken
+      edge_thickness_front_H: 0.004
+      flow:
+        seed: 7
+        up: 0.60
+        outward: 0.30
+        rows:   # minder, dikkere, bredere clumps; golvend, geen punten
+          - {t: 0.62, n: 7, len: 0.34, w: 0.46, th: 0.11, lift_H: 0.040, tip_lift_H: 0.030, wave_H: 0.035, waves: 0.7, width_shape: 0.55}
+          - {t: 0.76, n: 6, len: 0.40, w: 0.50, th: 0.12, lift_H: 0.055, tip_lift_H: 0.045, wave_H: 0.040, waves: 0.7, width_shape: 0.55}
+          - {t: 0.89, n: 4, a_range: [140, 400], len: 0.40, w: 0.50, th: 0.12, lift_H: 0.065, tip_lift_H: 0.055, wave_H: 0.040, waves: 0.7, width_shape: 0.55}
+          - {t: 0.97, n: 2, a_range: [150, 390], len: 0.34, w: 0.44, th: 0.12, lift_H: 0.065, tip_lift_H: 0.055, wave_H: 0.030, waves: 0.7, width_shape: 0.55}
+          - {t: 0.44, n: 4, len: 0.22, w: 0.40, th: 0.085, lift_H: 0.020, tip_lift_H: 0.008, a_range: [215, 325], wave_H: 0.025, width_shape: 0.55}
+      locks:
+        - {id: crown,     a: 100, t: 0.90, dir: [0.10, 0.85, 1.0],   len: 0.42, w: 0.46, th: 0.12, lift_H: 0.07, wave_H: 0.03, width_shape: 0.5, pin: hair_top}
+        - {id: swoop,     a: 92,  t: 0.95, dir: [-0.80, 0.30, 0.70], len: 0.40, w: 0.44, th: 0.12, lift_H: 0.08, wave_H: 0.03, width_shape: 0.5}   # hero: grote golf omhoog naar Mahirs rechterkant
+        - {id: crown_l,   a: 58,  t: 0.84, dir: [0.70, 0.65, 0.75],  len: 0.36, w: 0.42, th: 0.11, lift_H: 0.06, wave_H: 0.03, width_shape: 0.5}
+        - {id: crown_r,   a: 134, t: 0.86, dir: [-0.60, 0.80, 0.85], len: 0.36, w: 0.40, th: 0.11, lift_H: 0.06, wave_H: 0.03, width_shape: 0.5}
+        - {id: temple_l,  a: 12,  t: 0.60, dir: [1.0, 0.30, -0.10],  len: 0.25, w: 0.32, th: 0.10, lift_H: 0.03, wave_H: 0.02, width_shape: 0.5, pin: hair_width}   # zijclump boven het oor, naar buiten
+        - {id: temple_r,  a: 168, t: 0.62, dir: [-1.0, 0.30, 0.00],  len: 0.25, w: 0.32, th: 0.10, lift_H: 0.03, wave_H: 0.02, width_shape: 0.5, pin: hair_width}
+        - {id: side_l,    a: 350, t: 0.60, dir: [0.55, 0.80, -0.12], len: 0.22, w: 0.28, th: 0.08, lift_H: 0.02, width_shape: 0.5}
+        - {id: side_r,    a: 190, t: 0.60, dir: [-0.55, 0.80, -0.10],len: 0.22, w: 0.28, th: 0.08, lift_H: 0.02, width_shape: 0.5}
+        - {id: back_l,    a: 300, t: 0.60, dir: [0.35, 0.55, -0.60], len: 0.20, w: 0.30, th: 0.08, lift_H: 0.025, width_shape: 0.5}
+        - {id: back_r,    a: 245, t: 0.62, dir: [-0.40, 0.55, -0.55],len: 0.20, w: 0.30, th: 0.08, lift_H: 0.025, width_shape: 0.5}
+      forelocks:   # drie brede, platte diagonale lokken over het voorhoofd naar Mahirs rechterkant (-X), met duidelijke punt
+        - {id: lock_1, a: 58,  t: 0.96, tip_x_H: -0.02, tip_above_brow_H: 0.14, w: 0.44, th: 0.075, lift_H: 0.055, wave_H: 0.03, waves: 0.6, width_shape: 0.40}
+        - {id: lock_2, a: 78,  t: 0.99, tip_x_H: -0.19, tip_above_brow_H: 0.10, w: 0.48, th: 0.080, lift_H: 0.060, wave_H: 0.03, waves: 0.6, width_shape: 0.40}
+        - {id: lock_3, a: 104, t: 0.96, tip_x_H: -0.37, tip_above_brow_H: 0.15, w: 0.40, th: 0.075, lift_H: 0.055, wave_H: 0.03, waves: 0.6, width_shape: 0.40}
+  mass:
+    voxel_mm: 1.0
+    smooth: {factor: 0.5, iterations: 3}   # licht: clumps blijven leesbaar (geen gladde helm)
+    forelock_subdiv: 1
+
+storage:
+  # collapse-decimate van de dichte remesh-meshes (alleen opslaggrootte; de vorm blijft).
+  # Validatie en renders gebeuren op de verlichte mesh.
+  decimate: {skin: 0.12, hair: 0.15, ears: 0.25}   # ratio op driehoeken (quads tellen dubbel)

@@ -1,0 +1,505 @@
+{
+  "validator_version": "1.0.0",
+  "spec_version": "1.5.0",
+  "sculpt_version": "1.0.0",
+  "sculpt_pass": 2,
+  "tolerance_mm": 2.0,
+  "summary": {
+    "PASS": 45,
+    "WARNING": 0,
+    "FAIL": 0,
+    "INFO": 4
+  },
+  "checks": [
+    {
+      "id": "chin",
+      "status": "PASS",
+      "measured": 0.858,
+      "expected": 0.858,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "laagste punt van de kin (voorkant, zonder nek)",
+      "note": ""
+    },
+    {
+      "id": "skull_top",
+      "status": "PASS",
+      "measured": 1.11784,
+      "expected": 1.118,
+      "delta_mm": -0.16,
+      "tol_mm": 2.0,
+      "what": "hoogste punt schedel (zonder haar)",
+      "note": ""
+    },
+    {
+      "id": "head_height_H",
+      "status": "PASS",
+      "measured": 0.25984,
+      "expected": 0.26,
+      "delta_mm": -0.16,
+      "tol_mm": 2.0,
+      "what": "hoofdhoogte H",
+      "note": ""
+    },
+    {
+      "id": "head_width",
+      "status": "PASS",
+      "measured": 0.22584,
+      "expected": 0.226,
+      "delta_mm": -0.16,
+      "tol_mm": 2.0,
+      "what": "hoofdbreedte zonder oren (breedste doorsnede huid)",
+      "note": ""
+    },
+    {
+      "id": "widest_cheek_between_nose_and_eye",
+      "status": "PASS",
+      "measured": 0.09,
+      "expected": "0.077 .. 0.128",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "midden van de breedste gezichtsband boven de kin (m)",
+      "note": ""
+    },
+    {
+      "id": "lower_face_width_at_mouth",
+      "status": "PASS",
+      "measured": 0.9974,
+      "expected": ">= 0.93",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "gezichtsbreedte op mondhoogte / fw",
+      "note": ""
+    },
+    {
+      "id": "chin_width",
+      "status": "PASS",
+      "measured": 0.09212,
+      "expected": 0.091,
+      "delta_mm": 1.12,
+      "tol_mm": 2.0,
+      "what": "kinbreedte (doorsnede op t = 0.04, vóór de nek)",
+      "note": ""
+    },
+    {
+      "id": "nose_tip",
+      "status": "PASS",
+      "measured": 0.93835,
+      "expected": 0.939,
+      "delta_mm": -0.65,
+      "tol_mm": 2.0,
+      "what": "hoogte neuspunt (meest voorwaartse punt van de huid)",
+      "note": ""
+    },
+    {
+      "id": "nose_tip_centered",
+      "status": "PASS",
+      "measured": -0.0,
+      "expected": 0.0,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "neuspunt op de middellijn",
+      "note": ""
+    },
+    {
+      "id": "nose_projection",
+      "status": "PASS",
+      "measured": 0.02545,
+      "expected": 0.026,
+      "delta_mm": -0.55,
+      "tol_mm": 2.0,
+      "what": "neusprojectie t.o.v. het gezichtsvlak",
+      "note": "gezichtsvlak gemeten vlak vóór het samensmelten (neus + hoofd zijn daarna één huid)"
+    },
+    {
+      "id": "nose_width",
+      "status": "PASS",
+      "measured": 0.039,
+      "expected": 0.039,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "neusbreedte",
+      "note": "gemeten op de neusvorm vlak vóór het samensmelten; daarna vloeit de neus in de wangen"
+    },
+    {
+      "id": "head_depth",
+      "status": "PASS",
+      "measured": 0.26467,
+      "expected": 0.265,
+      "delta_mm": -0.33,
+      "tol_mm": 2.0,
+      "what": "diepte neuspunt -> achterhoofd",
+      "note": ""
+    },
+    {
+      "id": "eye_gap",
+      "status": "PASS",
+      "measured": 0.06,
+      "expected": 0.06,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "afstand tussen de ogen",
+      "note": ""
+    },
+    {
+      "id": "eye_line_L",
+      "status": "PASS",
+      "measured": 0.982,
+      "expected": 0.982,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden oog = ooglijn",
+      "note": ""
+    },
+    {
+      "id": "eye_width_L",
+      "status": "PASS",
+      "measured": 0.06,
+      "expected": 0.06,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "oogbreedte E",
+      "note": ""
+    },
+    {
+      "id": "eye_visible_opening_L",
+      "status": "PASS",
+      "measured": 0.04433,
+      "expected": 0.0444,
+      "delta_mm": -0.07,
+      "tol_mm": 2.0,
+      "what": "zichtbare oogopening tussen de huidranden (0.74E)",
+      "note": ""
+    },
+    {
+      "id": "upper_lid_rest_L",
+      "status": "PASS",
+      "measured": 0.00179,
+      "expected": "-0.05 iris .. +0.002 m",
+      "delta_mm": 1.79,
+      "tol_mm": null,
+      "what": "bovenlid-huidrand t.o.v. iris-bovenkant (rustvorm)",
+      "note": ""
+    },
+    {
+      "id": "lower_lid_rest_L",
+      "status": "PASS",
+      "measured": 0.00174,
+      "expected": "0.0-0.002",
+      "delta_mm": 1.74,
+      "tol_mm": null,
+      "what": "onderlid-huidrand 0-2 mm onder de iris",
+      "note": ""
+    },
+    {
+      "id": "visible_sclera_above_iris_L",
+      "status": "INFO",
+      "measured": -4e-05,
+      "expected": null,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "zichtbaar wit boven de iris ná de wimperlijn (m)",
+      "note": "wimperlijn is een apart object; de gemeten lidrand (huid) blijft spec"
+    },
+    {
+      "id": "brow_length_L",
+      "status": "PASS",
+      "measured": 0.078,
+      "expected": 0.078,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "lengte wenkbrauw",
+      "note": ""
+    },
+    {
+      "id": "brow_center_above_eye_L",
+      "status": "PASS",
+      "measured": 0.04763,
+      "expected": 0.0474,
+      "delta_mm": 0.23,
+      "tol_mm": 3.0,
+      "what": "wenkbrauwmidden boven de ooglijn",
+      "note": ""
+    },
+    {
+      "id": "eye_line_R",
+      "status": "PASS",
+      "measured": 0.982,
+      "expected": 0.982,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden oog = ooglijn",
+      "note": ""
+    },
+    {
+      "id": "eye_width_R",
+      "status": "PASS",
+      "measured": 0.06,
+      "expected": 0.06,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "oogbreedte E",
+      "note": ""
+    },
+    {
+      "id": "eye_visible_opening_R",
+      "status": "PASS",
+      "measured": 0.04432,
+      "expected": 0.0444,
+      "delta_mm": -0.08,
+      "tol_mm": 2.0,
+      "what": "zichtbare oogopening tussen de huidranden (0.74E)",
+      "note": ""
+    },
+    {
+      "id": "upper_lid_rest_R",
+      "status": "PASS",
+      "measured": 0.00177,
+      "expected": "-0.05 iris .. +0.002 m",
+      "delta_mm": 1.77,
+      "tol_mm": null,
+      "what": "bovenlid-huidrand t.o.v. iris-bovenkant (rustvorm)",
+      "note": ""
+    },
+    {
+      "id": "lower_lid_rest_R",
+      "status": "PASS",
+      "measured": 0.00174,
+      "expected": "0.0-0.002",
+      "delta_mm": 1.74,
+      "tol_mm": null,
+      "what": "onderlid-huidrand 0-2 mm onder de iris",
+      "note": ""
+    },
+    {
+      "id": "visible_sclera_above_iris_R",
+      "status": "INFO",
+      "measured": -4e-05,
+      "expected": null,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "zichtbaar wit boven de iris ná de wimperlijn (m)",
+      "note": "wimperlijn is een apart object; de gemeten lidrand (huid) blijft spec"
+    },
+    {
+      "id": "brow_length_R",
+      "status": "PASS",
+      "measured": 0.078,
+      "expected": 0.078,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "lengte wenkbrauw",
+      "note": ""
+    },
+    {
+      "id": "brow_center_above_eye_R",
+      "status": "PASS",
+      "measured": 0.04763,
+      "expected": 0.0474,
+      "delta_mm": 0.23,
+      "tol_mm": 3.0,
+      "what": "wenkbrauwmidden boven de ooglijn",
+      "note": ""
+    },
+    {
+      "id": "mouth_line",
+      "status": "PASS",
+      "measured": 0.9174,
+      "expected": 0.917,
+      "delta_mm": 0.4,
+      "tol_mm": 2.0,
+      "what": "midden mondlijn",
+      "note": ""
+    },
+    {
+      "id": "mouth_width",
+      "status": "PASS",
+      "measured": 0.09,
+      "expected": 0.09,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "mondbreedte in rust",
+      "note": ""
+    },
+    {
+      "id": "head_width_with_ears",
+      "status": "PASS",
+      "measured": 0.299,
+      "expected": 0.299,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hoofdbreedte met oren",
+      "note": ""
+    },
+    {
+      "id": "ear_height_L",
+      "status": "PASS",
+      "measured": 0.078,
+      "expected": 0.078,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "oorhoogte (78 mm, gelockt)",
+      "note": ""
+    },
+    {
+      "id": "ear_bottom_L",
+      "status": "PASS",
+      "measured": 0.033,
+      "expected": "0.028 .. 0.052",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "onderkant oor boven de kin (voorlopige range)",
+      "note": ""
+    },
+    {
+      "id": "ear_top_L",
+      "status": "PASS",
+      "measured": 0.111,
+      "expected": "0.106 .. 0.13",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "bovenkant oor boven de kin (voorlopige range)",
+      "note": ""
+    },
+    {
+      "id": "ear_protrusion_L",
+      "status": "PASS",
+      "measured": 0.0365,
+      "expected": 0.036,
+      "delta_mm": 0.5,
+      "tol_mm": 2.0,
+      "what": "oor steekt uit t.o.v. de schedelzijde",
+      "note": ""
+    },
+    {
+      "id": "ear_height_R",
+      "status": "PASS",
+      "measured": 0.078,
+      "expected": 0.078,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "oorhoogte (78 mm, gelockt)",
+      "note": ""
+    },
+    {
+      "id": "ear_bottom_R",
+      "status": "PASS",
+      "measured": 0.033,
+      "expected": "0.028 .. 0.052",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "onderkant oor boven de kin (voorlopige range)",
+      "note": ""
+    },
+    {
+      "id": "ear_top_R",
+      "status": "PASS",
+      "measured": 0.111,
+      "expected": "0.106 .. 0.13",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "bovenkant oor boven de kin (voorlopige range)",
+      "note": ""
+    },
+    {
+      "id": "ear_protrusion_R",
+      "status": "PASS",
+      "measured": 0.0365,
+      "expected": 0.036,
+      "delta_mm": 0.5,
+      "tol_mm": 2.0,
+      "what": "oor steekt uit t.o.v. de schedelzijde",
+      "note": ""
+    },
+    {
+      "id": "ear_bottom_chosen",
+      "status": "INFO",
+      "measured": 0.033,
+      "expected": null,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "gekozen onderkant oor boven de kin (m)",
+      "note": ""
+    },
+    {
+      "id": "hair_width",
+      "status": "PASS",
+      "measured": 0.346,
+      "expected": "0.338 .. 0.362",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "haarbreedte binnen de visuele range (m)",
+      "note": ""
+    },
+    {
+      "id": "hair_width_chosen",
+      "status": "INFO",
+      "measured": 0.346,
+      "expected": null,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "gekozen haarbreedte (m)",
+      "note": ""
+    },
+    {
+      "id": "hair_wider_than_ears",
+      "status": "PASS",
+      "measured": 0.047,
+      "expected": "> 0.02",
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "haar duidelijk breder dan de oren (m)",
+      "note": ""
+    },
+    {
+      "id": "hair_top",
+      "status": "PASS",
+      "measured": 1.175,
+      "expected": 1.175,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "hoogste punt haar",
+      "note": ""
+    },
+    {
+      "id": "hair_volume_top",
+      "status": "PASS",
+      "measured": 0.05716,
+      "expected": 0.0572,
+      "delta_mm": -0.04,
+      "tol_mm": 2.0,
+      "what": "haarvolume boven de schedel",
+      "note": ""
+    },
+    {
+      "id": "hair_volume_back",
+      "status": "PASS",
+      "measured": 0.02621,
+      "expected": 0.026,
+      "delta_mm": 0.21,
+      "tol_mm": 3.0,
+      "what": "haarvolume achter",
+      "note": ""
+    },
+    {
+      "id": "forelock_lowest_tip",
+      "status": "PASS",
+      "measured": 1.0644,
+      "expected": 1.0644,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "laagste voorlok = wenkbrauw-bovenkant + 0.10 H",
+      "note": ""
+    },
+    {
+      "id": "ears_free_of_hair",
+      "status": "PASS",
+      "measured": 0,
+      "expected": 0,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "haar-vertices binnen het oorvolume",
+      "note": ""
+    }
+  ]
+}

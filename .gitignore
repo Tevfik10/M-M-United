@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 *.blend1
 *.blend2
+
+# sculpt: werkbestanden per pass zijn reproduceerbaar (scripts/blender/sculpt/run_mahir_sculpt.sh)
+characters/*/model/sculpt/*/passes/*/*.blend
+*.blend1
