@@ -105,13 +105,24 @@ def body_geometry(spec: dict) -> SetGeometry:
     heights = {k: v * 1000.0 for k, v in lm.items()}
     heights["floor"] = 0.0
 
-    # A-pose-armconstructie: gestrekte arm vanaf het acromion, 45° onder de horizontaal.
-    ang = math.radians(spec["turnaround"]["arm_pose"]["angle_below_horizontal_deg"])
+    # A-pose-armconstructie (spec v1.3.0, optie A): gestrekte arm vanaf het SCHOUDERGEWRICHT,
+    # 45° onder de horizontaal. Het gewricht ligt één armstraal r onder de schouderlijn en zo, dat de
+    # bovencontour van de bovenarm door het acromion loopt: dx = r (1 - cos a) / sin a.
+    ap = spec["turnaround"]["arm_pose"]
+    ang = math.radians(ap["angle_below_horizontal_deg"])
     limbs = spec["limbs"]
     shoulder_half = spec["shoulders"]["body_acromion_to_acromion"]["m"] * 1000.0 / 2
     sy = heights["shoulder_line"]
     pts = {"acromion": (shoulder_half, sy)}
-    x, yh = shoulder_half, sy
+    sj = ap.get("shoulder_joint")
+    if sj:
+        r = sj["arm_radius_at_shoulder"]["m"] * 1000.0
+        jx, jz = shoulder_half - r * (1 - math.cos(ang)) / math.sin(ang), sy - r
+    else:                                   # oude constructie (spec < 1.3.0): pivot op het acromion
+        jx, jz = shoulder_half, sy
+    pts["shoulder_joint"] = (jx, jz)
+    heights["shoulder_joint"] = jz
+    x, yh = jx, jz
     for seg, name in (("upper_arm", "elbow"), ("forearm", "wrist"), ("hand", "fingertip")):
         L = limbs[seg]["m"] * 1000.0
         x += L * math.cos(ang)

@@ -1,6 +1,6 @@
 {
   "character": "malik",
-  "spec_version": "1.2.0",
+  "spec_version": "1.3.0",
   "note": "Verwachte landmark-y (px) per view. Kopieer naar final/<naam>_landmarks.json en vul de GEMETEN y-waarden van de definitieve render in.",
   "sets": {
     "body": {
@@ -11,8 +11,8 @@
           "ankle": 2902.5,
           "knee": 2667.5,
           "crotch": 2252.5,
-          "wrist": 1856.7,
-          "elbow": 1621.6,
+          "wrist": 1946.0,
+          "elbow": 1710.9,
           "shoulder_line": 1360.0,
           "chin": 1252.5,
           "eye_line": 997.5,
@@ -55,8 +55,8 @@
           "ankle": 2902.5,
           "knee": 2667.5,
           "crotch": 2252.5,
-          "wrist": 1856.7,
-          "elbow": 1621.6,
+          "wrist": 1946.0,
+          "elbow": 1710.9,
           "shoulder_line": 1360.0,
           "skull_top": 615.0,
           "hair_top": 455.0

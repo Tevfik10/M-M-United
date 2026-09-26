@@ -17,7 +17,7 @@
 # =====================================================================
 
 character: malik
-spec_version: 1.2.0
+spec_version: 1.3.0
 # changelog:
 #   1.0.0  2026-09-24  gelockt door eigenaar
 #   1.1.0  2026-09-24  ADDITIEF: ankle-landmark, sectie turnaround + tolerances.
@@ -26,6 +26,9 @@ spec_version: 1.2.0
 #                      oor-ankers vervangen door numerieke plaatsing; enkelhoogte bevestigd;
 #                      gestrekte-arm-vereenvoudiging en voorlopige items vastgelegd.
 #                      Geen andere proportie gewijzigd.
+#   1.3.0  2026-09-26  Besluit eigenaar (optie A): schoudergewricht = gewrichtscentrum, één
+#                      armstraal onder de gelockte schouderlijn; elleboog/pols/vingertop worden
+#                      daarvan afgeleid. Geen enkele v1.0-lichaamsmaat gewijzigd.
 age_look: 4
 role: jongere broer
 
@@ -297,7 +300,15 @@ turnaround:
   background_hex: "#C8C8C8"
   arm_pose:
     angle_below_horizontal_deg: 45
-    pivot: acromion             # op schouderlijn-hoogte, x = +/- shoulders.body_acromion_to_acromion / 2
+    pivot: shoulder_joint       # v1.3.0 (optie A); was: acromion
+    shoulder_joint:
+      definition: >-
+        gewrichtscentrum van de schouder; ligt één armstraal (arm_radius_at_shoulder) onder de
+        gelockte schouderlijn, zodat de bovencontour van de bovenarm precies door het acromion loopt
+      arm_radius_at_shoulder: {H: 0.14, m: 0.0357}
+        # Malik: voorlopige waarde (0.14 H, zelfde verhouding als Mahir); bevestigen bij Malik-blockout
+      derived: "z = shoulder_line - r ; |x| = acromion_x - (sqrt(2) - 1) * r  (bij 45 graden)"
+    # elleboog = gewricht + upper_arm langs 45 graden; pols = elleboog + forearm; vingertop = pols + hand
     elbow_bend_deg_ignored: 10  # BEWUSTE VEREENVOUDIGING (goedgekeurd 2026-09-25): elleboog/pols
                                 # worden berekend met een gestrekte arm; afwijking door 10deg buiging < 1 cm
   provisional:                  # voorlopig indicatief; visueel gelockt bij goedkeuring van de character turnaround

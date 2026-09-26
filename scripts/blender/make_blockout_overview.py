@@ -21,8 +21,9 @@ LABELS = {"front": "FRONT 0°", "left": "LEFT 90°", "right": "RIGHT 270°", "ba
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="mahir")
+    ap.add_argument("--dir", type=Path, default=None, help="iteratiemap met renders/ en validation/")
     a = ap.parse_args()
-    d = ROOT / "characters" / a.name / "model" / "blockout"
+    d = a.dir or ROOT / "characters" / a.name / "model" / "blockout"
     r = d / "renders"
     body = [Image.open(r / f"{a.name}_blockout_{v}.png").convert("RGB") for v in VIEWS]
     head = [Image.open(r / "head" / f"{a.name}_blockout_head_{v}.png").convert("RGB") for v in VIEWS]
@@ -38,9 +39,11 @@ def main():
     status = ""
     if rep.exists():
         j = json.loads(rep.read_text())
-        status = (f"geometrie: {j['result']} (PASS {j['counts']['PASS']} / FAIL {j['counts']['FAIL']})  ·  "
+        status = (f"geometrie: {j['result']} (PASS {j['counts']['PASS']} / WARNING {j['counts'].get('WARNING', 0)} / "
+                  f"FAIL {j['counts']['FAIL']})  ·  "
                   f"spec v{j['spec_version']}  ·  style v{j['style_version']}")
-    dr.text((pad, 20), f"{a.name.upper()} · PARAMETRISCH BLOCKOUT (geen definitief model)", fill=(30, 30, 30), font=f_big)
+    dr.text((pad, 20), f"{a.name.upper()} · PARAMETRISCH BLOCKOUT {d.name if d.name.startswith('v') else ''} (geen definitief model)",
+            fill=(30, 30, 30), font=f_big)
     dr.text((pad, 72), status + "  ·  orthografisch, 2,5 px/mm (body), 6 px/mm (head), hier op 25%",
             fill=(70, 70, 70), font=f)
     for i, (b, hd, v) in enumerate(zip(body, head, VIEWS)):

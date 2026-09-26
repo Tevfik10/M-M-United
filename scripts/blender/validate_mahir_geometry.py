@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blockout_builder as BB  # noqa: E402
 
 S = BB.S
-VALIDATOR_VERSION = "1.0.0"
+VALIDATOR_VERSION = "2.0.0"
 
 
 class Geo:
@@ -72,9 +72,10 @@ def main():
     g = Geo()
     checks = []
 
-    def chk(cid, measured, expected, tol=tol_mm, what="", note=""):
+    def chk(cid, measured, expected, tol=tol_mm, what="", note="", warn_only=False):
         d = (measured - expected) * 1000.0
-        checks.append({"id": cid, "status": "PASS" if abs(d) <= tol else "FAIL", "measured_m": round(measured, 5),
+        bad = "WARNING" if warn_only else "FAIL"
+        checks.append({"id": cid, "status": "PASS" if abs(d) <= tol else bad, "measured_m": round(measured, 5),
                        "expected_m": round(expected, 5), "delta_mm": round(d, 2), "tol_mm": tol,
                        "what": what, "note": note})
 
@@ -123,7 +124,38 @@ def main():
     eL, eR = g.pts("eye_L"), g.pts("eye_R")
     chk("eye_gap", min(p.x for p in eL) - max(p.x for p in eR), spec["eyes"]["gap_between_eyes"]["E"] * E,
         what="afstand tussen de ogen (binnenhoeken)")
+    # oogleden (spec: bovenlid bedekt ±10% van de iris; onderlid raakt de iris net niet)
+    for s in ("L", "R"):
+        eo = bpy.data.objects[f"{P}_EYE_{s}"]
+        ir, cz = eo["mm_iris_radius"], eo.matrix_world.translation.z
+        up = [p for p in g.pts(f"lid_upper_{s}")]
+        lo = [p for p in g.pts(f"lid_lower_{s}")]
+        up_edge, lo_edge = zmin(up), zmax(lo)
+        cover = (cz + ir - up_edge) / (2 * ir)
+        checks.append({"id": f"upper_lid_iris_cover_{s}", "status": "PASS" if abs(cover - 0.10) <= 0.02 else "FAIL",
+                       "measured_m": round(cover, 4), "expected_m": 0.10, "delta_mm": None, "tol_mm": None,
+                       "what": "deel van de irishoogte bedekt door het bovenooglid (fractie, tol 0.02)", "note": ""})
+        gap = (cz - ir) - lo_edge
+        checks.append({"id": f"lower_lid_below_iris_{s}", "status": "PASS" if 0 < gap <= 0.004 else "FAIL",
+                       "measured_m": round(gap, 5), "expected_m": None, "delta_mm": round(gap * 1000, 2), "tol_mm": None,
+                       "what": "onderlid net onder de iris (0 < gat <= 4 mm)", "note": ""})
+        chk(f"eye_visible_opening_{s}", up_edge - lo_edge, spec["eyes"]["opening_height"]["E"] * E, warn_only=True,
+            what="zichtbare oogopening tussen de oogleden",
+            note="SPEC-CONTRADICTIE: opening 0.78E is niet te combineren met iris 0.68E (gecentreerd), "
+                 "bovenlid 10% iris en onderlid net onder de iris (max. ±0.64E). Beslissing nodig; zie docs.")
+    # wenkbrauwen: lengte uit de spec
+    for s in ("L", "R"):
+        bw = g.pts(f"brow_{s}")
+        chk(f"brow_length_{s}", max(p.x for p in bw) - min(p.x for p in bw), spec["eyes"]["brows"]["length"]["E"] * E,
+            what="lengte wenkbrauw")
+    # kinbreedte: harde grens, gemeten op t = 0.04 (knoop van de builder)
+    zc = lm["chin"] + 0.04 * H
+    band = [p for p in head if abs(p.z - zc) < 0.0015]
+    chk("chin_width", 2 * xabs(band), spec["head"]["chin_width"]["m"], what="kinbreedte (vlak boven de kin)")
     tip = min(nose, key=lambda p: p.y)
+    face_front = min((p.y for p in head if abs(p.x) < 0.004 and abs(p.z - tip.z) < 0.006), default=tip.y)
+    chk("nose_projection", face_front - tip.y, spec["nose"]["projection_from_face"]["m"],
+        what="neusprojectie t.o.v. het gezicht")
     chk("nose_tip", tip.z, lm["nose_tip"], what="hoogte neuspunt (meest voorwaartse punt)")
     chk("nose_width", max(p.x for p in nose) - min(p.x for p in nose), spec["nose"]["width"]["m"], what="neusbreedte")
     mouth = g.pts("mouth")
@@ -165,6 +197,9 @@ def main():
          "stijlkeuze: iets boven de schouderlijn, niet in de spec")
     chk("neck_length", zmin(head) - zmax(delt), spec["head"]["neck"]["length_visible_H"] * H,
         what="kin -> schouderlijn")
+    neck = g.pts("neck")
+    chk("neck_width", max(p.x for p in neck) - min(p.x for p in neck), spec["head"]["neck"]["width_H"] * H,
+        what="nekbreedte")
     chk("crotch", zmin(torso), lm["crotch"], what="laagste punt romp = kruis")
     crotch = lm["crotch"]
     band = [p for p in torso if crotch + 0.02 <= p.z <= crotch + 0.12]
@@ -187,13 +222,12 @@ def main():
         checks.append({"id": f"arm_angle_{s}", "status": "PASS" if abs(ang - 45) <= 0.5 else "FAIL",
                        "measured_m": round(ang, 2), "expected_m": 45.0, "delta_mm": None, "tol_mm": None,
                        "what": "bovenarm, graden onder de horizontaal", "note": "eenheid: graden"})
-        note = ("Spec-conflict: de A-pose-constructie (v1.1.0) laat de armas door het acromion lopen; "
-                "met armvolume zou de arm dan boven de gelockte schouderlijn uitsteken. Het gewricht "
-                "ligt daarom een armstraal lager/binnen (zie docs/MAHIR_BLOCKOUT.md).")
-        chk(f"elbow_{s}", El.z, gb.arm_points_mm["elbow"][1] / 1000, what="elleboog-hoogte t.o.v. template-constructie",
-            note=note)
-        chk(f"wrist_{s}", W.z, gb.arm_points_mm["wrist"][1] / 1000, what="pols-hoogte t.o.v. template-constructie",
-            note=note)
+        jx, jz = gb.arm_points_mm["shoulder_joint"]
+        chk(f"shoulder_joint_{s}_z", J.z, jz / 1000, what="schoudergewricht: één armstraal onder de schouderlijn (v1.3.0)")
+        chk(f"shoulder_joint_{s}_x", abs(J.x), jx / 1000, what="schoudergewricht: bovencontour arm door het acromion")
+        chk(f"elbow_{s}", El.z, gb.arm_points_mm["elbow"][1] / 1000, what="elleboog-hoogte (spec-constructie v1.3.0)")
+        chk(f"wrist_{s}", W.z, gb.arm_points_mm["wrist"][1] / 1000, what="pols-hoogte (spec-constructie v1.3.0)",
+            note="model heeft 10 graden elleboogbuiging (spec), constructie is gestrekt: verschil < 2 mm")
         wrist = bpy.data.objects[f"{P}_WRIST_{s}"]
         f = Vector(wrist["mm_hand_dir"])
         wv = Vector(wrist["mm_hand_width_axis"])
@@ -233,7 +267,7 @@ def main():
 
     # --- rapport ---------------------------------------------------------------------------
     out.mkdir(parents=True, exist_ok=True)
-    counts = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "FAIL", "INFO")}
+    counts = {s: sum(c["status"] == s for c in checks) for s in ("PASS", "WARNING", "FAIL", "INFO")}
     report = {"character": name, "validator_version": VALIDATOR_VERSION, "tolerance_mm_default": tol_mm,
               "spec_version": spec["spec_version"], "spec_sha256": S.spec_sha256(name),
               "style_version": scene.get("mm_style_version"), "builder_version": scene.get("mm_builder_version"),
@@ -241,11 +275,11 @@ def main():
     (out / f"{name}_geometry_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                                                       encoding="utf-8")
     lines = [f"# Geometrie-validatie blockout: {name}", "",
-             f"- Resultaat: **{report['result']}** · PASS {counts['PASS']} · FAIL {counts['FAIL']} · INFO {counts['INFO']}",
+             f"- Resultaat: **{report['result']}** · PASS {counts['PASS']} · WARNING {counts['WARNING']} · FAIL {counts['FAIL']} · INFO {counts['INFO']}",
              f"- Spec v{spec['spec_version']} · style v{report['style_version']} · builder v{report['builder_version']} "
              f"· standaardtolerantie {tol_mm} mm", "",
              "| Status | Check | Gemeten | Spec | Δ mm | Tol mm | Omschrijving |", "|---|---|---|---|---|---|---|"]
-    order = {"FAIL": 0, "INFO": 1, "PASS": 2}
+    order = {"FAIL": 0, "WARNING": 1, "INFO": 2, "PASS": 3}
     for c in sorted(checks, key=lambda c: order[c["status"]]):
         lines.append(f"| {c['status']} | `{c['id']}` | {c['measured_m']} | {'' if c['expected_m'] is None else c['expected_m']} "
                      f"| {'' if c['delta_mm'] is None else c['delta_mm']} | {'' if c['tol_mm'] is None else c['tol_mm']} "
@@ -276,8 +310,8 @@ def main():
     (out / f"{name}_landmarks_measured.json").write_text(json.dumps(lmj, indent=2) + "\n", encoding="utf-8")
     print(f"GEOMETRY_RESULT {report['result']} {counts}")
     for c in checks:
-        if c["status"] == "FAIL":
-            print(f"  FAIL {c['id']}: gemeten {c['measured_m']} spec {c['expected_m']} delta {c['delta_mm']} mm")
+        if c["status"] in ("FAIL", "WARNING"):
+            print(f"  {c['status']} {c['id']}: gemeten {c['measured_m']} spec {c['expected_m']} delta {c['delta_mm']} mm")
     sys.exit(1 if counts["FAIL"] else 0)
 
 

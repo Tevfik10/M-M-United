@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE.parent / "turnaround"))
 import mm_spec as S  # noqa: E402
 import yaml  # noqa: E402
 
-BUILDER_VERSION = "1.0.0"
+BUILDER_VERSION = "2.0.0"
 RAD = math.radians
 
 
@@ -203,6 +203,20 @@ def bm_tube(points, radius, seg=12):
     return bm_loft(rings, bottom=pts[0], top=pts[-1])
 
 
+def bm_tube_var(points, radii, seg=16):
+    """Buis langs een polyline met per punt een eigen straal; afgeronde uiteinden."""
+    pts = [Vector(p) for p in points]
+    rings = []
+    for i, (p, r) in enumerate(zip(pts, radii)):
+        tan = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        u, v, _ = frame_for(tan)
+        rings.append([p + (u * math.cos(2 * math.pi * j / seg) + v * math.sin(2 * math.pi * j / seg)) * r
+                      for j in range(seg)])
+    t0 = (pts[1] - pts[0]).normalized()
+    t1 = (pts[-1] - pts[-2]).normalized()
+    return bm_loft(rings, bottom=pts[0] - t0 * radii[0] * 0.6, top=pts[-1] + t1 * radii[-1] * 0.6)
+
+
 def bm_cone_curve(base, ctrl, tip, r0, seg=8, steps=10):
     """Haarpluk: kegel langs een kwadratische Bézier, tip is één punt (exact)."""
     B, C, T = Vector(base), Vector(ctrl), Vector(tip)
@@ -214,6 +228,28 @@ def bm_cone_curve(base, ctrl, tip, r0, seg=8, steps=10):
         u, v, _ = frame_for(D)
         r = r0 * (1 - s) ** 0.85
         rings.append([P + (u * math.cos(2 * math.pi * j / seg) + v * math.sin(2 * math.pi * j / seg)) * r
+                      for j in range(seg)])
+    return bm_loft(rings, bottom=B, top=T)
+
+
+def bm_lock(base, ctrl, tip, width, thick, nref, seg=14, steps=14, width_shape=0.55):
+    """Brede, platte haarlok langs een kwadratische Bézier. De brede kant ligt loodrecht op nref
+    (meestal de hoofdnormaal); de lok loopt taps uit naar één punt (tip exact)."""
+    B, C, T = Vector(base), Vector(ctrl), Vector(tip)
+    nref = Vector(nref).normalized()
+    rings = []
+    for k in range(steps):
+        s = k / steps
+        P = (1 - s) ** 2 * B + 2 * s * (1 - s) * C + s * s * T
+        D = (2 * (1 - s) * (C - B) + 2 * s * (T - C)).normalized()
+        side = D.cross(nref)
+        if side.length < 1e-6:
+            side = frame_for(D)[0]
+        side.normalize()
+        up = side.cross(D).normalized()
+        w = width / 2 * (1 - s ** 2.2) ** width_shape * (0.80 + 0.20 * math.sin(math.pi * min(1.0, s * 1.3)))
+        th = thick / 2 * (1 - s ** 1.5) ** 0.6
+        rings.append([P + side * (w * math.cos(2 * math.pi * j / seg)) + up * (th * math.sin(2 * math.pi * j / seg))
                       for j in range(seg)])
     return bm_loft(rings, bottom=B, top=T)
 
@@ -273,6 +309,18 @@ class Blockout:
         self._yb = pchip([k[0] for k in bk], [k[1] * back_max for k in bk])
         self.dome = st["dome_start_t"]
         self.front_n = st.get("front_superellipse_n", 2.0)
+        E = self.spec["units"]["E_m"]
+        ex = self.spec["eyes"]["gap_between_eyes"]["E"] * E / 2 + E / 2
+        t_eye = (self.spec["body"]["landmarks_from_floor_m"]["eye_line"] - self.spec["body"]["landmarks_from_floor_m"]["chin"]) / H
+        self.bumps = []
+        for b in st.get("face_volumes", []):          # x/t mogen 'eye' zijn: exact op de spec-oogpositie
+            self.bumps.append({"x": ex if b["x_H"] == "eye" else b["x_H"] * H,
+                               "t": t_eye if b["t"] == "eye" else b["t"],
+                               "sx": b["sx_H"] * H, "st": b["st"], "amount": b["amount_H"] * H})
+        # achterkant opnieuw schalen mét de gezichtsvolumes, zodat neus -> achterhoofd exact de spec is
+        face0 = self.face_y(0, t_nose) - self.axis_y
+        back_max = depth + face0 - self.spec["nose"]["projection_from_face"]["m"]
+        self._yb = pchip([k[0] for k in bk], [k[1] * back_max for k in bk])
         self.t_nose = t_nose
 
     def dome_k(self, t):
@@ -286,8 +334,11 @@ class Blockout:
         tt = min(t, self.dome)
         return self._w(tt) * k, self._yf(tt) * k, self._yb(tt) * k
 
-    def head_point(self, t, a):
-        """Punt op het hoofdoppervlak; a in radialen (0 = +X, pi/2 = voor, 3pi/2 = achter)."""
+    def head_point(self, t, a, bumps=True):
+        """Punt op het hoofdoppervlak; a in radialen (0 = +X, pi/2 = voor, 3pi/2 = achter).
+
+        bumps=True voegt de stijl-volumes van het gezicht toe (wangen, oogkassen, kaak). Die zijn
+        begrensd: nooit breder dan de spec-hoofdbreedte en niet onder t=0.07 (kinbreedte blijft exact)."""
         w, yf, yb = self.head_ring_params(t)
         mid = (yf + yb) / 2
         s, c = math.sin(a), math.cos(a)
@@ -298,14 +349,39 @@ class Blockout:
         else:
             x = w * c
             y = mid - (yb - mid) * s
+        if bumps and s > 0 and self.bumps:
+            gate = min(1.0, max(0.0, (t - 0.07) / 0.05))
+            gate = gate * gate * (3 - 2 * gate)
+            amt = 0.0
+            for b in self.bumps:
+                for sx in ((1, -1) if b["x"] > 0 else (1,)):
+                    dx = (x - sx * b["x"]) / b["sx"]
+                    dt = (t - b["t"]) / b["st"]
+                    amt += b["amount"] * math.exp(-(dx * dx + dt * dt))
+            if amt:
+                d = Vector((x, y - mid, 0.0))
+                if d.length > 1e-9:
+                    d.normalize()
+                    x += d.x * amt * gate
+                    y += d.y * amt * gate
+                x = max(-self.head_half * 0.999, min(self.head_half * 0.999, x))
         return Vector((x, self.axis_y + y, self.chin + t * self.H))
 
-    def face_y(self, x, t):
-        """Y van de voorkant van het gezicht op breedte x en hoogte t."""
-        w, yf, yb = self.head_ring_params(t)
-        mid = (yf + yb) / 2
-        q = max(0.0, 1 - abs(x / w) ** self.front_n) if w > 0 else 0.0
-        return self.axis_y + mid + (yf - mid) * q ** (1.0 / self.front_n)
+    def _a_of_x(self, x, t):
+        w = self.head_ring_params(t)[0]
+        q = min(1.0, abs(x) / w) if w > 0 else 1.0
+        c = q ** (self.front_n / 2.0)                # inverse van x = w * |cos a|^(2/n)
+        a = math.acos(min(1.0, c))
+        return a if x >= 0 else math.pi - a
+
+    def face_y(self, x, t, bumps=True):
+        """Y van de voorkant van het gezicht op breedte x en hoogte t (met of zonder stijl-volumes)."""
+        if not bumps:
+            w, yf, yb = self.head_ring_params(t)
+            mid = (yf + yb) / 2
+            q = max(0.0, 1 - abs(x / w) ** self.front_n) if w > 0 else 0.0
+            return self.axis_y + mid + (yf - mid) * q ** (1.0 / self.front_n)
+        return self.head_point(t, self._a_of_x(x, t)).y
 
     def head_normal(self, t, a):
         if t >= 0.995:
@@ -343,22 +419,38 @@ class Blockout:
         for side, sgn in (("L", 1), ("R", -1)):
             x = sgn * ex
             h = 1e-4
-            slope = (self.face_y(abs(x) + h, t_eye) - self.face_y(abs(x) - h, t_eye)) / (2 * h)
+            slope = (self.face_y(abs(x) + h, t_eye, False) - self.face_y(abs(x) - h, t_eye, False)) / (2 * h)
             n = Vector((sgn * slope, -1.0, 0.0)).normalized()         # naar buiten gerichte normaal (XY)
             rot = Matrix.Rotation(math.atan2(n.x, -n.y), 3, "Z")
-            Sp = Vector((x, self.face_y(abs(x), t_eye), z_eye))
+            Sp = Vector((x, self.face_y(abs(x), t_eye, False), z_eye))   # oppervlak zónder oogkas
             C = Sp - n * (ed - st["eye_protrude_H"] * H)
             ir = eyes["iris_diameter"]["E"] * E / 2
             pr = ir * eyes["pupil_diameter"]["iris"]
+            lid = st["lids"]
+            cover = lid["upper_iris_cover"]                             # spec: ±10% van de iris
+            up_edge = ir - cover * 2 * ir
+            lo_edge = -(ir + lid["lower_gap_H"] * H)
+
+            def lid_bm(scale, clamp_min=None, clamp_max=None):
+                bm = bm_ellipsoid((0, 0, 0), (E / 2 * scale[0], ed * scale[1], half_open * scale[2]), None, 48, 24)
+                for vv in bm.verts:
+                    if clamp_min is not None:
+                        vv.co.z = max(vv.co.z, clamp_min)
+                    if clamp_max is not None:
+                        vv.co.z = min(vv.co.z, clamp_max)
+                bmesh.ops.transform(bm, matrix=rot.to_4x4(), verts=bm.verts)
+                return bm
+
             parts = {
                 "EYE": (bm_ellipsoid((0, 0, 0), (E / 2, ed, half_open), rot), C, "sclera", f"eye_{side}"),
                 "IRIS": (bm_ellipsoid((0, 0, 0), (ir, 0.002, ir), rot), C + n * (ed - 0.0012), "iris", f"iris_{side}"),
                 "PUPIL": (bm_ellipsoid((0, 0, 0), (pr, 0.0012, pr), rot), C + n * (ed + 0.0004), "pupil", f"pupil_{side}"),
+                "LID_UPPER": (lid_bm(lid["upper_scale"], clamp_min=up_edge), C, "skin", f"lid_upper_{side}"),
+                "LID_LOWER": (lid_bm(lid["lower_scale"], clamp_max=lo_edge), C, "skin", f"lid_lower_{side}"),
             }
-            # geprojecteerde (front-view) oogbreedte exact E: schaal in X rond het oogmidden
+            # geprojecteerde (front-view) oogbreedte exact E, gecentreerd op x = +/- ex (spec)
             exs = [v.co.x for v in parts["EYE"][0].verts]
             k = E / (max(exs) - min(exs))
-            # daarna het geprojecteerde oog exact centreren op x = +/- ex (oogafstand uit de spec)
             dx = x - (C.x + k * (max(exs) + min(exs)) / 2)
             C = C + Vector((dx, 0, 0))
             for key, (bm, pos, mat, part) in parts.items():
@@ -368,18 +460,32 @@ class Blockout:
                 ob = self.sc.obj_from_bm(f"{key}_{side}", bm, self.m[mat], "FACE", part,
                                          location=(C.x, C.y, C.z) if key == "EYE" else None)
                 self.objs[f"{key}_{side}"] = ob
+            eyeob = self.objs[f"EYE_{side}"]
+            eyeob["mm_iris_radius"] = ir
+            eyeob["mm_upper_lid_edge_z"] = C.z + up_edge
+            eyeob["mm_lower_lid_edge_z"] = C.z + lo_edge
             # wenkbrauw: dikte/lengte/afstand uit de spec, binnenkant 8 graden omlaag
             b = eyes["brows"]
             thick, length = b["thickness"]["E"] * E, b["length"]["E"] * E
             zc = z_eye + half_open + b["gap_above_eye"]["E"] * E + thick / 2
             tilt = math.tan(RAD(8)) * length / 2
-            pts = []
-            for i in range(9):
-                u = -0.5 + i / 8
+            bs = st["brow_shape"]
+            pts, radii = [], []
+            N = 17
+            for i in range(N):
+                u = -0.5 + i / (N - 1)                   # -0.5 = binnenkant, +0.5 = buitenkant
                 px = x + sgn * u * length
-                pz = zc + u * 2 * tilt
-                pts.append((px, self.face_y(abs(px), self.t_of_z(pz)) - thick / 2 + 0.002, pz))
-            self.sc.obj_from_bm(f"BROW_{side}", bm_tube(pts, thick / 2), self.m["brow"], "FACE", f"brow_{side}")
+                pz = zc + u * 2 * tilt + bs["arch_H"] * H * (1 - (2 * u) ** 2)
+                # dikte: maximaal (spec) aan de binnenkant, taps naar buiten
+                rr = thick / 2 * (1.0 - (1.0 - bs["outer_ratio"]) * max(0.0, (u + 0.5 - bs["full_until"])
+                                                                       / (1.0 - bs["full_until"])) ** 1.3)
+                pts.append((px, self.face_y(abs(px), self.t_of_z(pz)) - rr + 0.002, pz))
+                radii.append(rr)
+            bm = bm_tube_var(pts, radii)
+            k = length / (max(v.co.x for v in bm.verts) - min(v.co.x for v in bm.verts))
+            for vv in bm.verts:                          # lengte exact de spec-lengte
+                vv.co.x = x + (vv.co.x - x) * k
+            self.sc.obj_from_bm(f"BROW_{side}", bm, self.m["brow"], "FACE", f"brow_{side}")
             # wangen (stijl, optioneel)
             ch = st.get("cheeks")
             if not ch:
@@ -389,14 +495,47 @@ class Blockout:
             cyy = self.face_y(abs(cx), ct) + ch["radii_H"][1] * H - ch["protrude_H"] * H
             self.sc.obj_from_bm(f"CHEEK_{side}", bm_ellipsoid((cx, cyy, self.chin + ct * H),
                                 [r * H for r in ch["radii_H"]]), self.m["skin"], "FACE", f"cheek_{side}")
-        # neus: breedte, hoogte en projectie uit de spec
+        # neus: breedte, hoogte neuspunt en projectie exact uit de spec; vorm (knop, brug, vleugels) = stijl
         n = sp["nose"]
+        ns = st["nose"]
         z_n = self.lm["nose_tip"]
-        tip_y = self.face_y(0, self.t_nose) - n["projection_from_face"]["m"]
-        nd = st["nose_depth_H"] * H
-        self.objs["NOSE"] = self.sc.obj_from_bm(
-            "NOSE", bm_ellipsoid((0, tip_y + nd, z_n), (n["width"]["m"] / 2, nd, st["nose_height_H"] * H)),
-            self.m["skin"], "FACE", "nose")
+        face0 = self.face_y(0, self.t_nose)
+        tip_y = face0 - n["projection_from_face"]["m"]
+        nw = n["width"]["m"] / 2
+        up = Matrix.Rotation(RAD(-ns["upturn_deg"]), 3, "X")
+        tip = bm_ellipsoid((0, 0, 0), [r * H for r in ns["tip_radii_H"]], up, 40, 20)
+        wings = [] if not ns.get("wing_radii_H") else \
+            [bm_ellipsoid((sg * (nw - ns["wing_radii_H"][0] * H), 0, 0), [r * H for r in ns["wing_radii_H"]],
+                          None, 24, 12) for sg in (1, -1)]
+        bridge = bm_ellipsoid((0, 0, 0), [r * H for r in ns["bridge_radii_H"]], Matrix.Rotation(RAD(ns["bridge_tilt_deg"]), 3, "X"), 32, 16)
+        # plaatsing: tip-voorkant exact op (0, tip_y, z_n); vleugels iets lager/achter; brug erboven, ingebed
+        def place(bm, target_front_y, target_z, ref="front"):
+            vfront = min(bm.verts, key=lambda v: v.co.y)
+            bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((0, target_front_y - vfront.co.y, target_z - vfront.co.z)))
+        place(tip, tip_y, z_n)
+        for wb in wings:
+            vfront = min(wb.verts, key=lambda v: v.co.y)
+            dy = (tip_y + ns["wing_back_H"] * H) - vfront.co.y
+            bmesh.ops.translate(wb, verts=wb.verts, vec=Vector((0, dy, z_n - ns["wing_drop_H"] * H)))
+        vb = min(bridge.verts, key=lambda v: v.co.y)
+        bmesh.ops.translate(bridge, verts=bridge.verts,
+                            vec=Vector((0, (tip_y + ns["bridge_back_H"] * H) - vb.co.y, z_n + ns["bridge_rise_H"] * H - vb.co.z)))
+        merged = bmesh.new()
+        me_tmp = bpy.data.meshes.new("tmp_nose")
+        for part_bm in [tip] + wings + [bridge]:
+            part_bm.to_mesh(me_tmp)
+            merged.from_mesh(me_tmp)
+            part_bm.free()
+        bpy.data.meshes.remove(me_tmp)
+        # breedte exact de spec-breedte
+        xs = [v.co.x for v in merged.verts]
+        kx = (2 * nw) / (max(xs) - min(xs))
+        for vv in merged.verts:
+            vv.co.x *= kx
+        # neuspunt = meest voorwaartse punt: exact op hoogte z_n en projectie tip_y
+        vf = min(merged.verts, key=lambda v: v.co.y)
+        bmesh.ops.translate(merged, verts=merged.verts, vec=Vector((0, tip_y - vf.co.y, z_n - vf.co.z)))
+        self.objs["NOSE"] = self.sc.obj_from_bm("NOSE", merged, self.m["skin"], "FACE", "nose")
         # mond: gesloten neutrale lijn, breedte uit de spec
         mw = sp["mouth"]["width_rest"]["m"]
         z_m = self.lm["mouth_line"]
@@ -442,7 +581,7 @@ class Blockout:
             if 0 <= a <= 180:
                 k = math.sin(RAD(a))              # 0 zij -> 1 voor
                 return side + (front - side) * k
-            k = -math.sin(RAD(a))                 # 0 zij -> 1 achter
+            k = (-math.sin(RAD(a))) ** 2.5        # 0 zij -> 1 achter; pas ná het oor naar de nek zakken
             return side + (back - side) * k
 
         def t_min(a_deg):
@@ -483,13 +622,9 @@ class Blockout:
             return P + N * thick(a_deg, t, t0) * (1 - sink), N
 
         self.head_back_y = max(v.co.y for v in self.objs["HEAD"].data.vertices)
-        for tf in st["tufts"]:
-            B, N = surf(tf["a"], tf["t"])
-            d = Vector(tf["dir"]).normalized()
-            T = B + d * tf["len"] * H
-            Cc = (B + T) / 2 + Vector(tf["bend"])
-            bm = bm_cone_curve(B, Cc, T, tf["r"] * H)
-            pin = tf.get("pin")
+        def fit(bm, B, pin, d):
+            """Pins en grenzen: haartop, haarbreedte en haarvolume achter uit de spec."""
+            back_lim = self.head_back_y + vol["back"] * H
             if pin == "hair_top":
                 mz = max(v.co.z for v in bm.verts)
                 scale_about(bm, B, (hair_top - B.z) / (mz - B.z))
@@ -497,36 +632,76 @@ class Blockout:
                 sgn = 1 if d.x > 0 else -1
                 mx = max(v.co.x * sgn for v in bm.verts)
                 scale_about(bm, B, (hair_half - B.x * sgn) / (mx - B.x * sgn))
-            # nooit verder naar achteren dan het spec-haarvolume achter
-            back_lim = self.head_back_y + vol["back"] * H
-            my = max(v.co.y for v in bm.verts)
-            if my > back_lim and B.y < back_lim:
-                scale_about(bm, B, (back_lim - B.y) / (my - B.y))
-            if pin in ("hair_top", "hair_width"):
-                pass
-            else:   # nooit boven de haartop of buiten de haarbreedte
-                mz = max(v.co.z for v in bm.verts)
-                if mz > hair_top - 0.002:
-                    scale_about(bm, B, (hair_top - 0.002 - B.z) / (mz - B.z))
-                mx = max(abs(v.co.x) for v in bm.verts)
-                if mx > hair_half - 0.002:
-                    scale_about(bm, B, (hair_half - 0.002 - abs(B.x)) / (mx - abs(B.x)))
-            self.sc.obj_from_bm(f"HAIR_TUFT_{tf['id']}", bm, self.m["hair"], "HAIR", "hair_tuft")
+            for _ in range(3):
+                my = max(v.co.y for v in bm.verts)
+                if my > back_lim and B.y < back_lim:
+                    scale_about(bm, B, (back_lim - B.y) / (my - B.y))
+                if pin != "hair_top":
+                    mz = max(v.co.z for v in bm.verts)
+                    if mz > hair_top - 0.002:
+                        scale_about(bm, B, (hair_top - 0.002 - B.z) / (mz - B.z))
+                if pin != "hair_width":
+                    mx = max(abs(v.co.x) for v in bm.verts)
+                    if mx > hair_half - 0.002:
+                        scale_about(bm, B, (hair_half - 0.002 - abs(B.x)) / (mx - abs(B.x)))
 
-        # voorlokken: laagste tip exact op wenkbrauw-bovenkant + 0.10 H (spec-anker)
+        # haarstroming (v2): rijen overlappende brede lokken die samen het buitenoppervlak vormen.
+        # Richting per positie: voorkant omhoog/naar achteren, zijkant naar achteren, achterkant omlaag.
+        import random
+        fl_st = st["flow"]
+        rng = random.Random(fl_st["seed"])
+        for ri, row in enumerate(fl_st["rows"]):
+            a0, a1 = row.get("a_range", [0, 360])
+            n = row["n"]
+            for k in range(n):
+                span = (a1 - a0) % 360 or 360
+                a_deg = (a0 + span * (k + 0.5 + rng.uniform(-0.25, 0.25)) / n) % 360
+                tt = row["t"] + rng.uniform(-0.02, 0.02)
+                if tt < t_min(a_deg) + 0.03:
+                    continue
+                B, N = surf(a_deg, tt, sink=0.5)
+                # stromingsrichting: gewogen tussen "naar achteren/omhoog" en "naar beneden" (achterkant)
+                back = -math.sin(RAD(a_deg))                    # 1 = achterkant, -1 = voorkant
+                g = max(0.0, back) ** 1.5
+                flow = Vector((0, 1.0, fl_st["up"])) * (1 - g) + Vector((0, 0.45, -1.0)) * g
+                flow = flow + Vector((math.cos(RAD(a_deg)) * fl_st["outward"], 0, 0))
+                flow = (flow - N * flow.dot(N)).normalized()      # langs het oppervlak
+                flow.rotate(Matrix.Rotation(RAD(rng.uniform(-18, 18)), 3, N))
+                L = row["len"] * H * rng.uniform(0.85, 1.15)
+                T = B + flow * L + N * row.get("tip_lift_H", 0.03) * H
+                Cc = B + flow * L * 0.5 + N * row.get("lift_H", 0.045) * H
+                bm = bm_lock(B, Cc, T, row["w"] * H * rng.uniform(0.9, 1.1), row["th"] * H, N)
+                fit(bm, B, None, flow)
+                self.sc.obj_from_bm(f"HAIR_FLOW_{ri}_{k:02d}", bm, self.m["hair"], "HAIR", "hair_lock")
+
+        # accentlokken: enkele duidelijk opstaande plukken (hero) en de pins op haartop/haarbreedte
+        for lk in st["locks"]:
+            B, N = surf(lk["a"], lk["t"], sink=0.55)
+            d = Vector(lk["dir"]).normalized()
+            T = B + d * lk["len"] * H
+            Cc = B + d * lk["len"] * H * 0.5 + N * lk.get("lift_H", 0.03) * H + Vector(lk.get("bend", (0, 0, 0)))
+            bm = bm_lock(B, Cc, T, lk["w"] * H, lk["th"] * H, N)
+            fit(bm, B, lk.get("pin"), d)
+            self.sc.obj_from_bm(f"HAIR_LOCK_{lk['id']}", bm, self.m["hair"], "HAIR", "hair_lock")
+
+        # voorlokken: breed, over het voorhoofd naar Mahirs rechterkant (-X);
+        # laagste tip exact op wenkbrauw-bovenkant + 0.10 H (spec-anker)
         eyes = sp["eyes"]
         E = self.E
         brow_top = (self.lm["eye_line"] + eyes["opening_height"]["E"] * E / 2
                     + eyes["brows"]["gap_above_eye"]["E"] * E + eyes["brows"]["thickness"]["E"] * E)
         for fl in st["forelocks"]:
-            B, N = surf(fl["a"], fl["t"], sink=0.2)
+            B, N = surf(fl["a"], fl["t"], sink=0.3)
             tz = brow_top + fl["tip_above_brow_H"] * H
             tx = fl["tip_x_H"] * H
-            ty = self.face_y(abs(tx), self.t_of_z(tz)) - 0.006
+            ty = self.face_y(abs(tx), self.t_of_z(tz)) - 0.005
             T = Vector((tx, ty, tz))
-            Cc = (B + T) / 2 + N * 0.018 + Vector((0, -0.01, 0.01))
-            self.sc.obj_from_bm(f"HAIR_LOCK_{fl['id']}", bm_cone_curve(B, Cc, T, fl["r"] * H),
-                                self.m["hair"], "HAIR", "hair_forelock")
+            mid = (B + T) / 2
+            my_ = self.face_y(abs(mid.x), self.t_of_z(mid.z)) - fl.get("lift_H", 0.06) * H
+            Cc = Vector((mid.x, min(mid.y, my_), mid.z))
+            nref = Vector((0, -1, 0.35))
+            bm = bm_lock(B, Cc, T, fl["w"] * H, fl["th"] * H, nref)
+            self.sc.obj_from_bm(f"HAIR_FORELOCK_{fl['id']}", bm, self.m["hair"], "HAIR", "hair_forelock")
         self.brow_top = brow_top
 
     def build_neck_torso(self):
@@ -582,17 +757,14 @@ class Blockout:
         limbs = sp["limbs"]
         ang = RAD(sp["turnaround"]["arm_pose"]["angle_below_horizontal_deg"])
         bend = RAD(sp["turnaround"]["arm_pose"]["elbow_bend_deg_ignored"])
-        sh = self.lm["shoulder_line"]
-        ax = sp["shoulders"]["body_acromion_to_acromion"]["m"] / 2
-        r_root = st["root_radius_H"] * H
+        # Schoudergewricht (spec v1.3.0, optie A): gewrichtscentrum en armstraal komen uit de spec,
+        # via dezelfde afleiding als de templates (mm_spec.body_geometry).
+        r_root = sp["turnaround"]["arm_pose"]["shoulder_joint"]["arm_radius_at_shoulder"]["m"]
+        jx_mm, jz_mm = S.body_geometry(sp).arm_points_mm["shoulder_joint"]
         self.arm_joints = {}
         for side, sgn in (("L", 1), ("R", -1)):
             d = Vector((sgn * math.cos(ang), 0, -math.sin(ang)))
-            # Schoudergewricht J: de bovencontour van de bovenarm raakt het acromion, en de
-            # gewrichtsbol (straal r_root) komt niet boven de schouderlijn uit. Zie docs/MAHIR_BLOCKOUT.md.
-            jz = sh - r_root
-            c_axis = (ax + sh) - r_root * math.sqrt(2)          # |x| + z langs de armas
-            J = Vector((sgn * (c_axis - jz), 0, jz))
+            J = Vector((sgn * jx_mm / 1000.0, 0, jz_mm / 1000.0))
             E_ = J + d * limbs["upper_arm"]["m"]
             f = (d * math.cos(bend) + Vector((0, -1, 0)) * math.sin(bend)).normalized()
             W = E_ + f * limbs["forearm"]["m"]

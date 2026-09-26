@@ -1,8 +1,8 @@
 {
   "generator": "scripts/turnaround/generate_templates.py",
-  "generator_version": "1.1.0",
-  "spec_version": "1.2.0",
-  "spec_sha256": "cbeae1685ba47ee98340a948f6470e940e3339132ed5b801c14caaef8760f350",
+  "generator_version": "1.2.0",
+  "spec_version": "1.3.0",
+  "spec_sha256": "55c3ddbf174fe005482bd5ce88c0dea30d616a7b0a256121d8ed07e12fa9b6c8",
   "hash_type": "sha256 over mode + afmetingen + ruwe pixeldata (onafhankelijk van PNG-compressie)",
   "files": {
     "mahir_body_back_guides.png": {
@@ -11,7 +11,7 @@
         3200
       ],
       "mode": "RGBA",
-      "pixel_sha256": "4c6257d8baf2ccdb128149461d1ec4a2498c257f723c204de2c6db8f2531abb6"
+      "pixel_sha256": "47d14a9b83863bf11dc9ae271d99d7c04e43ddc5eb50b6abe129565e8a1937dc"
     },
     "mahir_body_back_template.png": {
       "size_px": [
@@ -19,7 +19,7 @@
         3200
       ],
       "mode": "RGB",
-      "pixel_sha256": "62ed506e0e206ea87f6c7d6946a31d11c8ab459351b6170c44ed67fa2fc00e44"
+      "pixel_sha256": "9100664cf6b4bec12b5c0472edfb747ab876064d78477c88d575f0d95bcf7c6e"
     },
     "mahir_body_front_guides.png": {
       "size_px": [
@@ -27,7 +27,7 @@
         3200
       ],
       "mode": "RGBA",
-      "pixel_sha256": "44c4d69eb689b5454236addc73c32353f5c5f72a62e5135d9e08926090076851"
+      "pixel_sha256": "c2647882bf156f996b2a22016115350ce4b1510c5fb0f31e72d803e606798fd5"
     },
     "mahir_body_front_template.png": {
       "size_px": [
@@ -35,7 +35,7 @@
         3200
       ],
       "mode": "RGB",
-      "pixel_sha256": "de3544843934269b5b6205a87a2645e81ce646710d3445d964dc426cde7bbe4f"
+      "pixel_sha256": "6f6c2b1281727037012504c6d23baacf55cfefc37be27822d0b40d3de70f94c2"
     },
     "mahir_body_left_guides.png": {
       "size_px": [
@@ -43,7 +43,7 @@
         3200
       ],
       "mode": "RGBA",
-      "pixel_sha256": "0ec063f0911968c6fe1ec5ac03bab8f2c0fe7e28aaa8e9bdaaebd4f32b41dfac"
+      "pixel_sha256": "ffcce631fed48ffc052b075a16bc1ee923e0bef7077b640353cbb97212cf9f42"
     },
     "mahir_body_left_template.png": {
       "size_px": [
@@ -51,7 +51,7 @@
         3200
       ],
       "mode": "RGB",
-      "pixel_sha256": "e37fade5c340411e9cd28af18edb37f4eb82747a7cf9195d9028a71bc00ee558"
+      "pixel_sha256": "4f3a58dca6340dee0fe34ba9832b6e2cbcfe72e462991b8560dbb8ac3ee271e2"
     },
     "mahir_body_overview.png": {
       "size_px": [
@@ -59,7 +59,7 @@
         880
       ],
       "mode": "RGB",
-      "pixel_sha256": "2fe1eade3bffd7309e3d1c8d5ed14f676b1c91a93a3c5e31fe0f6e8591ec0d7a"
+      "pixel_sha256": "20af0132a440b1ce842e5d9c0a7d23529a86edbdb775b2229497e525b9d865c4"
     },
     "mahir_body_right_guides.png": {
       "size_px": [
@@ -67,7 +67,7 @@
         3200
       ],
       "mode": "RGBA",
-      "pixel_sha256": "c0530db20a4afca74d9e23d03b2261b2f3f47c2cc1d774457c4bc97dc0aac3bd"
+      "pixel_sha256": "dad74f629d15a09fe5559e3512d3dc284756c9c4861b343f8833a97cecc6bfe2"
     },
     "mahir_body_right_template.png": {
       "size_px": [
@@ -75,7 +75,7 @@
         3200
       ],
       "mode": "RGB",
-      "pixel_sha256": "ec17bfab44d4c413df6795bc6a548e27a5ef6bc7b8b677a83b611c1494655c28"
+      "pixel_sha256": "b37007255e02b8ae1b2f28eed6826dbe0b68621af121ab4ae9c089aa5572ee65"
     },
     "mahir_body_three_quarter_guides.png": {
       "size_px": [
@@ -83,7 +83,7 @@
         3200
       ],
       "mode": "RGBA",
-      "pixel_sha256": "74e600c0363c0075835d564f3367c4292e0443ee8871fdaefab19a2bf86c1c20"
+      "pixel_sha256": "397a3cacf9394638463afb76675c6afbbf0cde16e34a31bb71e6a1195303bf06"
     },
     "mahir_body_three_quarter_template.png": {
       "size_px": [
@@ -91,7 +91,7 @@
         3200
       ],
       "mode": "RGB",
-      "pixel_sha256": "b9670a59c7717df582247d6f87dec29ff4e1367ed0d25c1220e67763f71aebb9"
+      "pixel_sha256": "580c4b7cd9067b1c5dd9741a5925a861c14879053d37ce4268c6fdf9e7768b0a"
     },
     "mahir_head_back_guides.png": {
       "size_px": [
@@ -99,7 +99,7 @@
         2400
       ],
       "mode": "RGBA",
-      "pixel_sha256": "1a71cc44b432ef2a5379567992c38e29d7925e86b7597af5ed15a26cc48d268b"
+      "pixel_sha256": "1556b88be5f9f5cb21021356ddaf98bb75e6b97e0d32fd190ecefb0026095cb3"
     },
     "mahir_head_back_template.png": {
       "size_px": [
@@ -107,7 +107,7 @@
         2400
       ],
       "mode": "RGB",
-      "pixel_sha256": "60db160033463a11c91faef29008ffcec126db69907d2b4800f3d3607ceecd4d"
+      "pixel_sha256": "5af5af0cbc4a57ea85e5ff07b35216c95a705f89ac274944097f8d25ee8e1f35"
     },
     "mahir_head_front_guides.png": {
       "size_px": [
@@ -115,7 +115,7 @@
         2400
       ],
       "mode": "RGBA",
-      "pixel_sha256": "f31098f0c48baca9575ac06363ed3931ad901536d2c209076dcf5ca6f1d6a686"
+      "pixel_sha256": "3f66578be3ba431eb8a0291db1ac0f61f9f1e5addd8cab82940894dd305db515"
     },
     "mahir_head_front_template.png": {
       "size_px": [
@@ -123,7 +123,7 @@
         2400
       ],
       "mode": "RGB",
-      "pixel_sha256": "2820413227e473925ef5358b07d0e5e7618c956b3ecdc2a3626f19a7109fee44"
+      "pixel_sha256": "240e5b41fff9bb85677f9f0169060ef76d52354e3c21c7dfb5c73766f1e12844"
     },
     "mahir_head_left_guides.png": {
       "size_px": [
@@ -131,7 +131,7 @@
         2400
       ],
       "mode": "RGBA",
-      "pixel_sha256": "bef0c7ab54f4906041aaf381e6c91325d36e202a4942555a8364d0835d49eb45"
+      "pixel_sha256": "a9cf50f2ba1ec6e277d84915d8982e878ebea1a2bad2b3ea3087739c3c216ead"
     },
     "mahir_head_left_template.png": {
       "size_px": [
@@ -139,7 +139,7 @@
         2400
       ],
       "mode": "RGB",
-      "pixel_sha256": "38d57959a99fa19a2a86fbc648c1118f88d556ff0071f017fde10d36e23e3384"
+      "pixel_sha256": "ecf2665edd0db681fe131def205962204be0b4c8a87996c71f66d9e894c795f8"
     },
     "mahir_head_overview.png": {
       "size_px": [
@@ -147,7 +147,7 @@
         680
       ],
       "mode": "RGB",
-      "pixel_sha256": "c1f16aede97d39b9e9e9d2e2090147ea48f20a37d33ebab76544f7c18b396577"
+      "pixel_sha256": "d83af2d2a4ea62afb2fceca8528a8cdf72556336fed7153ddf5096a12e52cb85"
     },
     "mahir_head_right_guides.png": {
       "size_px": [
@@ -155,7 +155,7 @@
         2400
       ],
       "mode": "RGBA",
-      "pixel_sha256": "444f9f16ea330640c53e786162d010a635f2aefde6a3c49971c8e842b9ec8602"
+      "pixel_sha256": "a65e51bae9d8230bc61ad1e511f71e7df6a67d3eb37b4d2683a79f568cfc82e7"
     },
     "mahir_head_right_template.png": {
       "size_px": [
@@ -163,7 +163,7 @@
         2400
       ],
       "mode": "RGB",
-      "pixel_sha256": "a7bc65ea15f4e2b3b95d6d0f08968a01802a741079490ba8b17a1cdb14c2a21c"
+      "pixel_sha256": "eb9619ed7ab12f23df63a99a1dbb8c64855816cc12c5ce53d0be5de2914414e2"
     },
     "mahir_head_three_quarter_guides.png": {
       "size_px": [
@@ -171,7 +171,7 @@
         2400
       ],
       "mode": "RGBA",
-      "pixel_sha256": "9cc25b5bad83d4897ef846b1d789307dbfba1145a47c8022d54289d571000ba5"
+      "pixel_sha256": "7f4a883df592c079656ba4af2af0fa58dbf083a50f5844ff582e3d1a1a46cdef"
     },
     "mahir_head_three_quarter_template.png": {
       "size_px": [
@@ -179,7 +179,7 @@
         2400
       ],
       "mode": "RGB",
-      "pixel_sha256": "62620374c5f937d8dd794cf4e19025773c16fd98c2aad7ef5fcc3fca4c801a0e"
+      "pixel_sha256": "fa686f230eb8adbb086dcb8aedbf95cdcfaf4bfdb394969828696e547e799d6e"
     }
   }
 }

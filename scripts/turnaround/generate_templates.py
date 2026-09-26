@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mm_spec as S  # noqa: E402
 
-GENERATOR_VERSION = "1.1.0"
+GENERATOR_VERSION = "1.2.0"
 FONT_PATH = Path(__file__).resolve().parent / "fonts" / "DejaVuSans.ttf"
 
 # Subtiele, gedempte kleuren (RGBA). Goed zichtbaar op #C8C8C8, zonder te schreeuwen.
@@ -179,9 +179,10 @@ def draw_body_view(d, g: S.SetGeometry, view: str, fnt_small):
         vmark(d, g, g.lateral_mm["hair_half"] * ls, h["eye_line"], h["hair_top"], C_HAIR)
         vmark(d, g, g.lateral_mm["shoulder_half"] * ls, h["shoulder_line"] - 40, h["shoulder_line"] + 25, C_BODY)
         vmark(d, g, g.lateral_mm["hips_half"] * ls, h["crotch"] - 20, h["crotch"] + 90, C_WIDTH)
-        # A-pose armconstructie (gestrekt, 45°)
+        # A-pose armconstructie (gestrekt, 45°) vanaf het schoudergewricht (spec v1.3.0, optie A);
+        # het acromion is apart gemarkeerd (vierkantje) met de bovencontour van de bovenarm (stippel)
         pts = g.arm_points_mm
-        order = ["acromion", "elbow", "wrist", "fingertip"]
+        order = ["shoulder_joint", "elbow", "wrist", "fingertip"]
         for sgn in (-1, 1):
             poly = [(g.x(sgn * pts[k][0] * ls), g.y(pts[k][1])) for k in order]
             for a, b in zip(poly, poly[1:]):
@@ -189,6 +190,16 @@ def draw_body_view(d, g: S.SetGeometry, view: str, fnt_small):
             for (x, y), k in zip(poly, order):
                 r = 11 if k != "fingertip" else 7
                 d.ellipse([x - r, y - r, x + r, y + r], outline=C_JOINT, width=3)
+            ax, ay = g.x(sgn * pts["acromion"][0] * ls), g.y(pts["acromion"][1])
+            d.rectangle([ax - 7, ay - 7, ax + 7, ay + 7], outline=C_BODY, width=2)
+            ex, ey = poly[1]
+            jx, jy = poly[0]
+            # bovencontour: evenwijdig aan de armas, door het acromion, tot boven de elleboog
+            steps = 24
+            for i in range(0, steps, 2):
+                p0 = (ax + (ex - jx) * i / steps, ay + (ey - jy) * i / steps)
+                p1 = (ax + (ex - jx) * (i + 1) / steps, ay + (ey - jy) * (i + 1) / steps)
+                d.line([p0, p1], fill=C_BODY, width=2)
         # label rechts bij het eerste gewricht
         x, y = g.x(pts["elbow"][0] * ls), g.y(pts["elbow"][1])
         d.text((x + 16, y - 10), "A-pose 45°", fill=C_TEXT, font=fnt_small)

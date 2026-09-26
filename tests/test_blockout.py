@@ -13,8 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BLENDER = os.environ.get("BLENDER")
-# Bekend spec-conflict (docs/MAHIR_BLOCKOUT.md §9): alleen deze checks mogen falen.
-KNOWN_SPEC_CONFLICT = {"elbow_L", "elbow_R", "wrist_L", "wrist_R"}
+# Sinds spec v1.3.0 (optie A) is het armconflict opgelost: er mag niets falen.
+# WARNINGs (bekende spec-contradicties, zie docs/MAHIR_BLOCKOUT.md) zijn toegestaan.
+KNOWN_SPEC_CONFLICT: set[str] = set()
 
 
 @unittest.skipUnless(BLENDER, "BLENDER niet gezet")
