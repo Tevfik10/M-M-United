@@ -228,6 +228,38 @@ Resultaten: zie §8.
 (`mahir_blockout_style.yaml` en de vormfuncties in de builder) moet worden verbeterd. `modeling_spec.yaml`
 hoeft daarvoor niet te veranderen. Daarnaast is een beslissing nodig over het armconflict (§9).
 
+### 8.2 Iteratie v002: visual correction pass (2026-09-26)
+
+Spec v1.3.0 · style v2.0.0 · builder v2.0.0 · outputs in `iterations/v002/`.
+
+**Geometrie:** **81 PASS · 2 WARNING · 0 FAIL** (+1 INFO).
+- Het armconflict is weg (optie A): elleboog, pols en schoudergewricht zijn PASS.
+- De 2 WARNINGs zijn `eye_visible_opening_L/R`: 38,28 mm tegen 46,8 mm (−8,52 mm). Dat is de spec-contradictie uit §9b.
+- Nieuwe checks, allemaal PASS: bovenlid 10% iris, onderlid net onder de iris, kinbreedte 91 mm, nekbreedte 104 mm,
+  wenkbrauwlengte, neusprojectie 26 mm.
+
+**Turnaround-validator:** **178 PASS · 0 WARN · 0 FAIL.**
+
+**Visuele review t.o.v. de hero-reference:**
+
+| Onderdeel | v001 | v002 | Toelichting v002 |
+|---|---|---|---|
+| Gezicht | FAIL | WARNING | Zware leden en dikke wenkbrauwen geven karakter, maar de blik leest streng/ouder in plaats van zelfverzekerd-vriendelijk |
+| Hoofdvorm | WARNING | WARNING | Ronder en voller, maar nog smaller en langer dan het brede, ronde hero-gezicht; breedste punt ligt te hoog |
+| Ogen | WARNING | WARNING | Ze zitten nu in oogkassen met leden (goed), maar ogen klein t.o.v. hero; vlakke lidrand maakt ze slaperig/nors; zichtbare opening is een spec-contradictie |
+| Wenkbrauwen | WARNING | PASS | Dik, donker, taps, binnenkant zwaarder, lichte boog |
+| Oren | PASS | PASS | Groot, uitstekend, vrij |
+| Neus | WARNING | WARNING | Één knop op een zachte basis, maar leest in front nog als lange neus met bolletje |
+| Mond | PASS | PASS | Neutraal, gesloten, 90 mm |
+| Kaak/kin | WARNING | PASS | Zachte U-vorm, ronde kin, geen harde hoeken |
+| Haar | FAIL | WARNING | Geen helm of doornen meer; warrige lokken naar achteren, asymmetrisch, oren vrij. Maar de lokken zijn kort en "veerachtig" en de pony is een rij kleine puntjes in plaats van brede lokken die schuin over het voorhoofd vallen |
+| Nek | WARNING | WARNING | Vollere nekbasis helpt, maar de nek leest nog lang en smal (65 × 104 mm gelockt) |
+| Lichaam | WARNING | WARNING | Voller en minder slungelig, maar nog mannequin-achtig slank |
+| Kinderuitstraling | FAIL | WARNING | Duidelijk beter, maar het gezicht leest ouder dan 6 jaar |
+| Overall Mahir-herkenbaarheid | FAIL | FAIL | Oren, wenkbrauwen en haarrichting wijzen naar Mahir, maar zonder naam of kleur herken je hem nog niet |
+
+**Conclusie v002: BLOCKOUT NEEDS ANOTHER VISUAL PASS.**
+
 ## 9. Schoudergewricht en A-pose: opgelost in spec v1.3.0 (optie A)
 
 **Het probleem (v001):** de A-pose-constructie (v1.1.0) liet de armas door het **acromion** lopen. Een arm met volume

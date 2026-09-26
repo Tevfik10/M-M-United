@@ -33,7 +33,7 @@ class BlockoutGeometryTest(unittest.TestCase):
             failed = {c["id"] for c in rep["checks"] if c["status"] == "FAIL"}
             self.assertEqual(failed - KNOWN_SPEC_CONFLICT, set(), f"onverwachte FAILs: {failed}")
             for c in rep["checks"]:
-                if c["status"] == "PASS" and c["delta_mm"] is not None:
+                if c["status"] == "PASS" and c["delta_mm"] is not None and c["tol_mm"] is not None:
                     self.assertLessEqual(abs(c["delta_mm"]), c["tol_mm"])
 
 
