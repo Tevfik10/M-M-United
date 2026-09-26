@@ -1,6 +1,6 @@
 # Mahir: parametrisch 3D-blockout (Fase 2A)
 
-> **Status:** iteratie **v002** (visual correction pass), zie §8.2. v001 is gearchiveerd (§8.1).
+> **Status:** iteratie **v003** (likeness pass), zie §8.3. v001 en v002 zijn gearchiveerd (§8.1, §8.2).
 > Dit is **niet** het definitieve character model:
 > geen sculpt, kleding, textures of rig. Het blockout controleert de geometrie van `modeling_spec.yaml` in 3D.
 
@@ -43,7 +43,8 @@ characters/mahir/model/blockout/
 ├── mahir_blockout_style.yaml             # artistieke interpretatie (handmatig beheerd)
 └── iterations/
     ├── v001/                             # eerste blockout (gearchiveerd, .blend in commit db9eaa9)
-    └── v002/                             # visual correction pass
+    ├── v002/                             # visual correction pass (.blend in commit eb20e0c)
+    └── v003/                             # likeness pass (hoofd)
         ├── renders/
         │   ├── mahir_blockout_{front,left,right,back,three_quarter}.png   # 2400×3200, 2,5 px/mm
         │   ├── head/mahir_blockout_head_{…}.png                           # 2400×2400, 6 px/mm
@@ -271,6 +272,38 @@ Spec v1.3.0 · style v2.0.0 · builder v2.0.0 · outputs in `iterations/v002/`.
 | Overall Mahir-herkenbaarheid | FAIL | FAIL | Oren, wenkbrauwen en haarrichting wijzen naar Mahir, maar zonder naam of kleur herken je hem nog niet |
 
 **Conclusie v002: BLOCKOUT NEEDS ANOTHER VISUAL PASS.**
+
+### 8.3 Iteratie v003: likeness pass, alleen het hoofd (2026-09-26)
+
+Spec v1.4.0 · style v3.0.0 · builder v3.0.0 · outputs in `iterations/v003/`. Het lichaam is niet gewijzigd.
+
+**Werkwijze:** 3 interne correctierondes op het hoofd, telkens met front, ¾ en left naast de hero-reference.
+1. **Ronde 1:** gezicht breed op de wangen, gebogen oogleden, compacte neus, grote golvende lokken.
+2. **Ronde 2:** rondere ogen (ooghoeken hoger), minimale mondhoek-lift, diagonale voorlokken.
+3. **Ronde 3:** de "pet-rand" van de haarkap verwijderd, hogere haarlijn, voorste lok meer naar achteren.
+
+**Geometrie:** **81 PASS · 0 WARNING · 0 FAIL** (+3 INFO). De oogopening is nu een gewone check (spec v1.4.0): PASS.
+
+**Turnaround-validator:** **178 PASS · 0 WARN · 0 FAIL.**
+
+**Visuele review t.o.v. de hero-reference (alleen hoofd):**
+
+| Onderdeel | v002 | v003 | Toelichting v003 |
+|---|---|---|---|
+| Gezicht | WARNING | WARNING | Duidelijk ronder, zachter en jonger; de charme van het hero-gezicht (grote heldere ogen, bolle wangen) is er nog niet |
+| Hoofdvorm | WARNING | PASS | Breed op de wangen, zacht toelopend naar een ronde kin; schedel erboven smaller |
+| Ogen | WARNING | WARNING | Gebogen leden, niet meer slaperig; maar ogen lezen klein en smal t.o.v. de grote ronde hero-ogen |
+| Blik | n.v.t. | WARNING | Neutraal en rustig, niet meer streng; "vriendelijk-zelfverzekerd" komt nog maar beperkt over |
+| Wenkbrauwen | PASS | PASS | Dik, donker, taps, lichte boog |
+| Oren | PASS | PASS | Groot, uitstekend, vrij |
+| Neus | WARNING | PASS | Compact rond knopneusje, projectie in de punt, geen lange neus meer |
+| Mond | PASS | PASS | Neutraal-vriendelijk |
+| Kaak/kin | PASS | PASS | Zachte U-vorm |
+| Haar | WARNING | WARNING | Geen helm of stekels; grote golvende asymmetrische lokken omhoog en naar achteren. Maar de pony leest als een golvende rand in plaats van 2-3 duidelijke diagonale lokken, en het volume blijft kleiner dan in de hero |
+| Kinderuitstraling | WARNING | PASS | Hoofd leest als een jong kind |
+| Overall Mahir-herkenbaarheid | FAIL | FAIL | Mahir-kenmerken aanwezig (oren, wenkbrauwen, donker warrig haar, rond gezicht), maar niet onmiskenbaar dezelfde Mahir |
+
+**Conclusie v003: BLOCKOUT NOT READY TO LOCK.**
 
 ## 9. Schoudergewricht en A-pose: opgelost in spec v1.3.0 (optie A)
 

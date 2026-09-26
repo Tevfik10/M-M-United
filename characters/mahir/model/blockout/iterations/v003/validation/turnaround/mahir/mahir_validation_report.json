@@ -1,0 +1,1440 @@
+{
+  "subject": "mahir",
+  "validator_version": "1.1.0",
+  "timestamp_utc": "2026-09-26T20:55:06Z",
+  "result": "PASS",
+  "counts": {
+    "PASS": 178,
+    "FAIL": 0,
+    "WARN": 0,
+    "SKIP": 0
+  },
+  "checks": [
+    {
+      "id": "body.front.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x3200",
+      "expected": "2400x3200",
+      "tolerance": "exact"
+    },
+    {
+      "id": "body.front.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "body.front.floor",
+      "status": "PASS",
+      "detail": "laagste pixel op de vloerlijn",
+      "measured": 3049.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.total_height",
+      "status": "PASS",
+      "detail": "totale lengte vloer -> haartop (px)",
+      "measured": 2937.0,
+      "expected": 2937.5,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.front.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 112.0,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.centerline",
+      "status": "PASS",
+      "detail": "silhouet gecentreerd op de middellijn",
+      "measured": 1199.5,
+      "expected": 1200.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.crotch_auto",
+      "status": "PASS",
+      "detail": "kruis via middellijn-gat (ruime broeken kunnen afwijken)",
+      "measured": 2107.0,
+      "expected": 2107.5,
+      "tolerance": 30.0
+    },
+    {
+      "id": "body.left.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x3200",
+      "expected": "2400x3200",
+      "tolerance": "exact"
+    },
+    {
+      "id": "body.left.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "body.left.floor",
+      "status": "PASS",
+      "detail": "laagste pixel op de vloerlijn",
+      "measured": 3049.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.total_height",
+      "status": "PASS",
+      "detail": "totale lengte vloer -> haartop (px)",
+      "measured": 2937.0,
+      "expected": 2937.5,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.left.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 112.0,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x3200",
+      "expected": "2400x3200",
+      "tolerance": "exact"
+    },
+    {
+      "id": "body.right.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "body.right.floor",
+      "status": "PASS",
+      "detail": "laagste pixel op de vloerlijn",
+      "measured": 3049.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.total_height",
+      "status": "PASS",
+      "detail": "totale lengte vloer -> haartop (px)",
+      "measured": 2937.0,
+      "expected": 2937.5,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.right.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 112.0,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x3200",
+      "expected": "2400x3200",
+      "tolerance": "exact"
+    },
+    {
+      "id": "body.back.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "body.back.floor",
+      "status": "PASS",
+      "detail": "laagste pixel op de vloerlijn",
+      "measured": 3049.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.total_height",
+      "status": "PASS",
+      "detail": "totale lengte vloer -> haartop (px)",
+      "measured": 2937.0,
+      "expected": 2937.5,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.back.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 112.0,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.centerline",
+      "status": "PASS",
+      "detail": "silhouet gecentreerd op de middellijn",
+      "measured": 1199.5,
+      "expected": 1200.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.crotch_auto",
+      "status": "PASS",
+      "detail": "kruis via middellijn-gat (ruime broeken kunnen afwijken)",
+      "measured": 2107.0,
+      "expected": 2107.5,
+      "tolerance": 30.0
+    },
+    {
+      "id": "body.three_quarter.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x3200",
+      "expected": "2400x3200",
+      "tolerance": "exact"
+    },
+    {
+      "id": "body.three_quarter.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "body.three_quarter.floor",
+      "status": "PASS",
+      "detail": "laagste pixel op de vloerlijn",
+      "measured": 3049.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.total_height",
+      "status": "PASS",
+      "detail": "totale lengte vloer -> haartop (px)",
+      "measured": 2937.0,
+      "expected": 2937.5,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.three_quarter.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 112.0,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left_right.height",
+      "status": "PASS",
+      "detail": "left en right even hoog",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "body.left_right.top",
+      "status": "PASS",
+      "detail": "left en right: zelfde haartop",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left_right.mirror_iou",
+      "status": "PASS",
+      "detail": "right gespiegeld om de middellijn valt samen met left (IoU)",
+      "measured": 0.98,
+      "expected": ">= 0.85",
+      "tolerance": null
+    },
+    {
+      "id": "body.cross_view.hair_top",
+      "status": "PASS",
+      "detail": "haartop gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.floor",
+      "status": "PASS",
+      "detail": "vloer gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.floor",
+      "status": "PASS",
+      "detail": "floor volgens spec",
+      "measured": 3050.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle volgens spec",
+      "measured": 2887.5,
+      "expected": 2887.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.knee",
+      "status": "PASS",
+      "detail": "knee volgens spec",
+      "measured": 2582.5,
+      "expected": 2582.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch volgens spec",
+      "measured": 2107.5,
+      "expected": 2107.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.wrist",
+      "status": "PASS",
+      "detail": "wrist volgens spec",
+      "measured": 1725.4,
+      "expected": 1729.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.elbow",
+      "status": "PASS",
+      "detail": "elbow volgens spec",
+      "measured": 1462.6,
+      "expected": 1462.6,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line volgens spec",
+      "measured": 1067.5,
+      "expected": 1067.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 905.0,
+      "expected": 905.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 665.0,
+      "expected": 665.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 255.0,
+      "expected": 255.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 112.5,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 650.0,
+      "expected": 650.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "body.front.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 112.5,
+      "expected": 112.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.front.lm_vs_silhouette.floor",
+      "status": "PASS",
+      "detail": "geannoteerde vloer = laagste pixel",
+      "measured": 3050.0,
+      "expected": 3049.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.floor",
+      "status": "PASS",
+      "detail": "floor volgens spec",
+      "measured": 3050.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle volgens spec",
+      "measured": 2887.5,
+      "expected": 2887.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.knee",
+      "status": "PASS",
+      "detail": "knee volgens spec",
+      "measured": 2582.5,
+      "expected": 2582.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch volgens spec",
+      "measured": 2107.5,
+      "expected": 2107.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line volgens spec",
+      "measured": 1067.5,
+      "expected": 1067.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 905.0,
+      "expected": 905.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 665.0,
+      "expected": 665.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 255.0,
+      "expected": 255.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 112.5,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 650.0,
+      "expected": 650.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "body.left.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 112.5,
+      "expected": 112.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.left.lm_vs_silhouette.floor",
+      "status": "PASS",
+      "detail": "geannoteerde vloer = laagste pixel",
+      "measured": 3050.0,
+      "expected": 3049.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.floor",
+      "status": "PASS",
+      "detail": "floor volgens spec",
+      "measured": 3050.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle volgens spec",
+      "measured": 2887.5,
+      "expected": 2887.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.knee",
+      "status": "PASS",
+      "detail": "knee volgens spec",
+      "measured": 2582.5,
+      "expected": 2582.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch volgens spec",
+      "measured": 2107.5,
+      "expected": 2107.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line volgens spec",
+      "measured": 1067.5,
+      "expected": 1067.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 905.0,
+      "expected": 905.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 665.0,
+      "expected": 665.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 255.0,
+      "expected": 255.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 112.5,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 650.0,
+      "expected": 650.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "body.right.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 112.5,
+      "expected": 112.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.right.lm_vs_silhouette.floor",
+      "status": "PASS",
+      "detail": "geannoteerde vloer = laagste pixel",
+      "measured": 3050.0,
+      "expected": 3049.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.floor",
+      "status": "PASS",
+      "detail": "floor volgens spec",
+      "measured": 3050.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle volgens spec",
+      "measured": 2887.5,
+      "expected": 2887.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.knee",
+      "status": "PASS",
+      "detail": "knee volgens spec",
+      "measured": 2582.5,
+      "expected": 2582.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch volgens spec",
+      "measured": 2107.5,
+      "expected": 2107.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.wrist",
+      "status": "PASS",
+      "detail": "wrist volgens spec",
+      "measured": 1725.4,
+      "expected": 1729.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.elbow",
+      "status": "PASS",
+      "detail": "elbow volgens spec",
+      "measured": 1462.6,
+      "expected": 1462.6,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line volgens spec",
+      "measured": 1067.5,
+      "expected": 1067.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 255.0,
+      "expected": 255.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 112.5,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 112.5,
+      "expected": 112.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.back.lm_vs_silhouette.floor",
+      "status": "PASS",
+      "detail": "geannoteerde vloer = laagste pixel",
+      "measured": 3050.0,
+      "expected": 3049.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.floor",
+      "status": "PASS",
+      "detail": "floor volgens spec",
+      "measured": 3050.0,
+      "expected": 3050.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle volgens spec",
+      "measured": 2887.5,
+      "expected": 2887.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.knee",
+      "status": "PASS",
+      "detail": "knee volgens spec",
+      "measured": 2582.5,
+      "expected": 2582.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch volgens spec",
+      "measured": 2107.5,
+      "expected": 2107.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line volgens spec",
+      "measured": 1067.5,
+      "expected": 1067.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 905.0,
+      "expected": 905.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 665.0,
+      "expected": 665.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 255.0,
+      "expected": 255.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 112.5,
+      "expected": 112.5,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 650.0,
+      "expected": 650.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "body.three_quarter.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 112.5,
+      "expected": 112.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.three_quarter.lm_vs_silhouette.floor",
+      "status": "PASS",
+      "detail": "geannoteerde vloer = laagste pixel",
+      "measured": 3050.0,
+      "expected": 3049.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.ankle",
+      "status": "PASS",
+      "detail": "ankle gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.chin",
+      "status": "PASS",
+      "detail": "chin gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.crotch",
+      "status": "PASS",
+      "detail": "crotch gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.elbow",
+      "status": "PASS",
+      "detail": "elbow gelijk in 2 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.floor",
+      "status": "PASS",
+      "detail": "floor gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.knee",
+      "status": "PASS",
+      "detail": "knee gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.shoulder_line",
+      "status": "PASS",
+      "detail": "shoulder_line gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "body.cross_view.lm.wrist",
+      "status": "PASS",
+      "detail": "wrist gelijk in 2 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 15.0
+    },
+    {
+      "id": "head.front.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x2400",
+      "expected": "2400x2400",
+      "tolerance": "exact"
+    },
+    {
+      "id": "head.front.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "head.front.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.centerline",
+      "status": "PASS",
+      "detail": "silhouet gecentreerd op de middellijn",
+      "measured": 1199.5,
+      "expected": 1200.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.left.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x2400",
+      "expected": "2400x2400",
+      "tolerance": "exact"
+    },
+    {
+      "id": "head.left.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "head.left.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x2400",
+      "expected": "2400x2400",
+      "tolerance": "exact"
+    },
+    {
+      "id": "head.right.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "head.right.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x2400",
+      "expected": "2400x2400",
+      "tolerance": "exact"
+    },
+    {
+      "id": "head.back.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "head.back.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.centerline",
+      "status": "PASS",
+      "detail": "silhouet gecentreerd op de middellijn",
+      "measured": 1199.5,
+      "expected": 1200.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.three_quarter.canvas",
+      "status": "PASS",
+      "detail": "canvasafmetingen",
+      "measured": "2400x2400",
+      "expected": "2400x2400",
+      "tolerance": "exact"
+    },
+    {
+      "id": "head.three_quarter.background",
+      "status": "PASS",
+      "detail": "hoeken = #C8C8C8",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 3.0
+    },
+    {
+      "id": "head.three_quarter.hair_top",
+      "status": "PASS",
+      "detail": "hoogste pixel = haartop",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left_right.height",
+      "status": "PASS",
+      "detail": "left en right even hoog",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": "0.5%"
+    },
+    {
+      "id": "head.left_right.top",
+      "status": "PASS",
+      "detail": "left en right: zelfde haartop",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left_right.mirror_iou",
+      "status": "PASS",
+      "detail": "right gespiegeld om de middellijn valt samen met left (IoU)",
+      "measured": 1.0,
+      "expected": ">= 0.85",
+      "tolerance": null
+    },
+    {
+      "id": "head.cross_view.hair_top",
+      "status": "PASS",
+      "detail": "haartop gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.front.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 590.0,
+      "expected": 590.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 1574.0,
+      "expected": 1574.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.nose_tip",
+      "status": "PASS",
+      "detail": "nose_tip volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.mouth_line",
+      "status": "PASS",
+      "detail": "mouth_line volgens spec",
+      "measured": 1959.4,
+      "expected": 1964.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 2150.0,
+      "expected": 2150.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.ear_top",
+      "status": "PASS",
+      "detail": "ear_top volgens spec",
+      "measured": 1370.0,
+      "expected": 1370.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.lm.ear_bottom",
+      "status": "PASS",
+      "detail": "ear_bottom volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.front.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 1560.0,
+      "expected": 1560.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "head.front.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 590.0,
+      "expected": 590.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 1574.0,
+      "expected": 1574.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.nose_tip",
+      "status": "PASS",
+      "detail": "nose_tip volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.mouth_line",
+      "status": "PASS",
+      "detail": "mouth_line volgens spec",
+      "measured": 1959.4,
+      "expected": 1964.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 2150.0,
+      "expected": 2150.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.ear_top",
+      "status": "PASS",
+      "detail": "ear_top volgens spec",
+      "measured": 1370.0,
+      "expected": 1370.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.lm.ear_bottom",
+      "status": "PASS",
+      "detail": "ear_bottom volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.left.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 1560.0,
+      "expected": 1560.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "head.left.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 590.0,
+      "expected": 590.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 1574.0,
+      "expected": 1574.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.nose_tip",
+      "status": "PASS",
+      "detail": "nose_tip volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.mouth_line",
+      "status": "PASS",
+      "detail": "mouth_line volgens spec",
+      "measured": 1959.4,
+      "expected": 1964.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 2150.0,
+      "expected": 2150.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.ear_top",
+      "status": "PASS",
+      "detail": "ear_top volgens spec",
+      "measured": 1370.0,
+      "expected": 1370.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.lm.ear_bottom",
+      "status": "PASS",
+      "detail": "ear_bottom volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.right.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 1560.0,
+      "expected": 1560.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "head.right.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 590.0,
+      "expected": 590.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.lm.ear_top",
+      "status": "PASS",
+      "detail": "ear_top volgens spec",
+      "measured": 1370.0,
+      "expected": 1370.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.lm.ear_bottom",
+      "status": "PASS",
+      "detail": "ear_bottom volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.back.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top volgens spec",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top volgens spec",
+      "measured": 590.0,
+      "expected": 590.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line volgens spec",
+      "measured": 1574.0,
+      "expected": 1574.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.nose_tip",
+      "status": "PASS",
+      "detail": "nose_tip volgens spec",
+      "measured": 1838.0,
+      "expected": 1838.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.mouth_line",
+      "status": "PASS",
+      "detail": "mouth_line volgens spec",
+      "measured": 1959.4,
+      "expected": 1964.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.lm.chin",
+      "status": "PASS",
+      "detail": "chin volgens spec",
+      "measured": 2150.0,
+      "expected": 2150.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.three_quarter.head_height",
+      "status": "PASS",
+      "detail": "hoofdhoogte H (kin - schedeltop)",
+      "measured": 1560.0,
+      "expected": 1560.0,
+      "tolerance": "1.5%"
+    },
+    {
+      "id": "head.three_quarter.lm_vs_silhouette.hair_top",
+      "status": "PASS",
+      "detail": "geannoteerde haartop = hoogste pixel",
+      "measured": 248.0,
+      "expected": 248.0,
+      "tolerance": 12.0
+    },
+    {
+      "id": "head.cross_view.lm.chin",
+      "status": "PASS",
+      "detail": "chin gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.ear_bottom",
+      "status": "PASS",
+      "detail": "ear_bottom gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.ear_top",
+      "status": "PASS",
+      "detail": "ear_top gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.eye_line",
+      "status": "PASS",
+      "detail": "eye_line gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.hair_top",
+      "status": "PASS",
+      "detail": "hair_top gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.mouth_line",
+      "status": "PASS",
+      "detail": "mouth_line gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.nose_tip",
+      "status": "PASS",
+      "detail": "nose_tip gelijk in 4 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    },
+    {
+      "id": "head.cross_view.lm.skull_top",
+      "status": "PASS",
+      "detail": "skull_top gelijk in 5 views",
+      "measured": 0.0,
+      "expected": 0.0,
+      "tolerance": 36.0
+    }
+  ],
+  "final_dir": "/tmp/tmp.Ti8c6CcbYZ/mahir",
+  "spec_version": "1.4.0"
+}
