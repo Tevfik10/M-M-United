@@ -1,0 +1,201 @@
+# Mahir: parametrisch 3D-blockout (Fase 2A)
+
+> **Status:** blockout v1 klaar voor **visual review**. Dit is **niet** het definitieve character model:
+> geen sculpt, kleding, textures of rig. Het blockout controleert de geometrie van `modeling_spec.yaml` in 3D.
+
+## 1. Rollen: strikt gescheiden
+
+| Rol | Bron | Mag bepalen |
+|---|---|---|
+| **GEOMETRIC TRUTH** | `characters/mahir/modeling_spec.yaml` (v1.2.0) | alle maten, hoogtes, breedtes, oren, handen, schoenen, kleuren |
+| **VISUAL IDENTITY TRUTH** | `characters/_reference/mm_character_sheet_v001.png` + goedgekeurde delen van `turnaround/candidates/mahir_turnaround_candidate_v001.webp` (front-gezicht) | uitstraling, haarrichting, karakter |
+| **ARTISTIEKE INTERPRETATIE** | `characters/mahir/model/blockout/mahir_blockout_style.yaml` | **alleen** wat de spec niet vastlegt: diepteprofielen, ledemaatdiktes, haarplukken, schoenvorm |
+| **3D IMPLEMENTATION** | `characters/mahir/model/blockout/mahir_blockout.blend` (gegenereerd) | niets: het is de uitkomst van spec + style |
+
+Het .blend-bestand wordt **nooit met de hand** bewerkt in deze fase. Elke wijziging loopt via spec of style,
+en daarna opnieuw via het script. De spec is niet aangepast om het model passend te maken.
+
+## 2. Coördinatensysteem (vast voor alle characters)
+
+| As | Betekenis |
+|---|---|
+| **+Z** | omhoog; **vloer = Z 0** |
+| **X** | links/rechts; **middellijn X = 0**; **+X = linkerkant van het character** (Blender `.L`-conventie) |
+| **Y** | voor/achter; **−Y = voorkant** (het gezicht kijkt naar −Y) |
+| **Y = 0** | loodlijn (plumb line) door schoudergewricht, heup en enkel |
+| Eenheid | 1 Blender unit = 1 m, metric |
+
+Camera-azimut θ, gemeten vanaf de voorkant richting +X:
+- `CAM_FRONT` 0° staat op −Y;
+- `CAM_THREE_QUARTER` 45°;
+- `CAM_LEFT` 90° staat op +X (ziet de linkerkant; neus naar links in beeld);
+- `CAM_BACK` 180°;
+- `CAM_RIGHT` 270°.
+
+Dat komt overeen met de view-definities in `modeling_spec.yaml → turnaround`.
+
+## 3. Bestanden
+
+```
+characters/mahir/model/blockout/
+├── mahir_blockout.blend                  # gegenereerd (compressed)
+├── mahir_blockout_style.yaml             # artistieke interpretatie (handmatig beheerd)
+├── renders/
+│   ├── mahir_blockout_{front,left,right,back,three_quarter}.png   # 2400×3200, 2,5 px/mm
+│   ├── head/mahir_blockout_head_{…}.png                           # 2400×2400, 6 px/mm
+│   └── mahir_blockout_overview.png                                # sheet voor menselijke review
+└── validation/
+    ├── mahir_geometry_report.{json,md}   # mesh vs spec, afwijkingen in mm
+    ├── mahir_landmarks_measured.json     # gemeten landmarks in template-pixels
+    └── turnaround/mahir/…                # rapport van scripts/turnaround/validate_turnaround.py
+scripts/blender/
+├── blockout_builder.py        # generieke parametrische builder (herbruikbaar voor Malik)
+├── build_mahir_blockout.py    # bouwt + bewaart Mahir
+├── render_blockout.py         # orthografische renders (Cycles CPU)
+├── validate_mahir_geometry.py # geometrie-validatie in Blender
+├── make_blockout_overview.py  # overview-sheet (PIL)
+└── run_mahir_blockout.sh      # hele pijplijn
+```
+
+## 4. Opnieuw bouwen en valideren
+
+**Vereisten**
+- **Blender 4.2 LTS** (getest met 4.2.3).
+- PyYAML in Blenders eigen Python:
+  ```bash
+  <blender>/4.2/python/bin/python3.11 -m ensurepip
+  <blender>/4.2/python/bin/python3.11 -m pip install pyyaml==6.0.1
+  ```
+- Voor overview en turnaround-validator: `pip install -r scripts/turnaround/requirements.txt`.
+
+**Alles in één keer**
+```bash
+BLENDER=/pad/naar/blender scripts/blender/run_mahir_blockout.sh      # volledige resolutie (~10-15 min CPU)
+BLENDER=/pad/naar/blender scripts/blender/run_mahir_blockout.sh --preview   # snelle 25%-renders (validator faalt dan op canvas)
+```
+
+**Of per stap**
+```bash
+blender -b --factory-startup -P scripts/blender/build_mahir_blockout.py
+blender -b characters/mahir/model/blockout/mahir_blockout.blend -P scripts/blender/validate_mahir_geometry.py
+blender -b characters/mahir/model/blockout/mahir_blockout.blend -P scripts/blender/render_blockout.py
+python3 scripts/blender/make_blockout_overview.py --name mahir
+```
+
+**Renderinstellingen**
+- Cycles CPU, 16 samples + denoiser, vaste seed.
+- Standard view transform, geen DoF, geen motion blur.
+- Film transparant; via de compositor over exact `#C8C8C8`.
+
+EEVEE en Workbench hebben een GPU/EGL nodig en zijn in een headless omgeving niet beschikbaar; Cycles CPU werkt overal.
+
+## 5. Wat komt waarvandaan
+
+### 5.1 Rechtstreeks uit `modeling_spec.yaml` (niets hard-coded)
+
+| Onderdeel | Spec-velden |
+|---|---|
+| Totale lengte, vloer, kruis, knie, enkel, schouderlijn, kin, mond, neus, ooglijn, schedeltop, haartop | `body.landmarks_from_floor_m` |
+| Hoofdhoogte H, oogbreedte E | `units.H_m`, `units.E_m` |
+| Hoofdbreedte (met/zonder oren), kinbreedte, hoofddiepte neus → achterhoofd | `head.*` (achterprofiel wordt geschaald tot de exacte diepte) |
+| Ogen: positie, breedte, opening, afstand, iris, pupil | `eyes.*` |
+| Wenkbrauwen: dikte, lengte, afstand, 8° kanteling | `eyes.brows.*` |
+| Neus: breedte, hoogte neuspunt, projectie | `nose.*` |
+| Mond: breedte, hoogte (gesloten, neutraal) | `mouth.*` |
+| Oren: hoogte 78 mm, plaatsing, uitsteekhoek 30°, buitenkant op `width_with_ears` | `ears.*`, `head.width_with_ears` |
+| Haar: haartop, silhouetbreedte, volume slapen/achter/boven oren/nek, voorlok-tip | `hair.*`, `eyes.brows` |
+| Nekbreedte | `head.neck.width_H` |
+| Schouderbreedte (acromion), heupen, taille | `shoulders.*` |
+| Armen: bovenarm, onderarm, hand, 45°, 10° elleboogbuiging | `limbs.*`, `turnaround.arm_pose` |
+| Hand: lengte 94 mm, palmbreedte, palm/vinger-verhouding | `hands.*` |
+| Schoen: lengte, breedte, hoogte, zooldikte | `shoes.*` |
+| Kleuren: huid, haar, wenkbrauwen, lippen, sclera, iris, pupil, schoen, zool | `colors.*` |
+| Canvas, schaal, camera-framing, achtergrond | `turnaround.*` |
+| Landmark-empties `LM_*` | spec (+ templateconstructie voor schouder, elleboog, pols, vingertop) |
+
+### 5.2 Artistieke interpretatie (`mahir_blockout_style.yaml`)
+
+- **Hoofd:** vorm van het diepteprofiel voor en achter, het breedteverloop tussen kin en jukbeen, en het
+  begin van de schedelkoepel. De absolute maten (H, breedte, kinbreedte, diepte) blijven exact spec.
+- **Wangen:** volume en positie. De ogen steken iets uit; de neus-ellipsoïde heeft een diepte; de mond heeft een dikte.
+- **Oren:** vorm (breedte en dikte van de schelp) en een verbindingsstuk naar de schedel. De hoogte, plaatsing,
+  hoek en uitsteekmaat komen uit de spec.
+- **Romp:** de dieptes, en de vorm tussen de spec-punten (heup, taille, schouder). De nekbasis
+  (trapezius) ligt ±12 mm boven de schouderlijn; anders oogt de nek onnatuurlijk lang.
+- **Ledematen:** alle straal- en diktewaarden van armen, benen, gewrichten, palm en vingers.
+- **Beenpositie:** voetmiddens op ±60 mm van de middellijn (heupgewrichtsafstand).
+  **Interpretatie:** de spec-tekst zegt "afstand tussen de voetmiddens = heupbreedte". Letterlijk
+  (221 mm) zouden de benen buiten het bekken staan. **Bevestigen of corrigeren.**
+- **Schoenvorm:** bovenwerk en kraag. Lengte, breedte, hoogte en zool zijn spec.
+- **Haar:** een haarkap met dikteverloop tussen de spec-volumes, 12 plukken en 3 voorlokken.
+  - De vorm volgt de goedgekeurde hero-richting: warrig, plukken omhoog, geen krullen, korte zijkanten,
+    korte getaperde nek.
+  - Eén pluk is exact vastgepind op de haartop, twee op de haarbreedte. De rest wordt automatisch
+    begrensd binnen haartop, haarbreedte en haarvolume achter.
+- **Mannequinkleur** `#9AA3AD` voor romp en ledematen: een neutrale bodysuit, nog geen kleding.
+
+## 6. Landmarks en objecten
+
+**Landmark-empties** (collectie `LANDMARKS`, niet zichtbaar in renders, `mm_source = modeling_spec.yaml`):
+- `LM_FLOOR`, `LM_CROTCH`, `LM_CHIN`, `LM_MOUTH`, `LM_NOSE_TIP`, `LM_EYE_LINE`, `LM_SKULL_TOP`, `LM_HAIR_TOP`;
+- per kant (`_L` / `_R`): `LM_ANKLE`, `LM_KNEE`, `LM_SHOULDER` (acromion), `LM_ELBOW`, `LM_WRIST`,
+  `LM_FINGERTIP`, `LM_EYE`, `LM_EAR_TOP`, `LM_EAR_BOTTOM`.
+
+**Objecten** heten `MAHIR_<ONDERDEEL>[_L|_R]`, met custom property `mm_part` voor de validator.
+- Gewrichtsbollen (`SHOULDER_JOINT`, `ELBOW`, `WRIST`, `KNEE`, `ANKLE`) hebben hun origin exact in het
+  gewrichtscentrum.
+- Collecties: `MAHIR_BLOCKOUT` → `HEAD`, `FACE`, `HAIR`, `BODY`, `ARMS`, `LEGS`, `SHOES`; plus `LANDMARKS`,
+  `CAMERAS` en `LIGHTS`.
+
+**Camera's:**
+- Body: `CAM_FRONT`, `CAM_THREE_QUARTER`, `CAM_LEFT`, `CAM_BACK`, `CAM_RIGHT`.
+  Orthografisch, ortho scale 1,28 m verticaal, hoogte 0,58 m.
+- Head: `CAM_HEAD_*`. Ortho 0,40 m, midden 1,0163 m.
+- Alle camera's staan horizontaal (geen tilt), op dezelfde hoogte en met hetzelfde doel. De framing is
+  pixel-identiek aan de turnaround-templates.
+
+## 7. Validatie
+
+1. **`validate_mahir_geometry.py`** meet de **geëvalueerde mesh** (inclusief modifiers) en vergelijkt met de spec.
+   - Standaardtolerantie **2 mm**; haarvolume achter/slapen en taille 3 mm; symmetrie 0,5 mm.
+   - De `LM_*`-empties worden bewust niet gebruikt, zodat de meting niet circulair is.
+   - De gemeten landmarks worden omgerekend naar template-pixels.
+2. **`validate_turnaround.py`** (bestaand) controleert de renders met die gemeten landmarks:
+   canvas, achtergrond, vloer, lengte, middellijn, links/rechts, verhouding en landmarks.
+
+Resultaten: zie §8.
+
+## 8. Resultaat blockout v1
+
+*(wordt ingevuld na de volledige run)*
+
+## 9. Spec-conflict: schoudergewricht en A-pose (beslissing nodig)
+
+In spec **v1.1.0** heb ik de A-pose-constructie gedefinieerd als een **lijn vanaf het acromion**
+(de bovenkant van de schouder, op de schouderlijn), met elleboog en pols óp die lijn.
+
+Een arm met echte dikte kan niet om die lijn heen liggen zonder **boven de gelockte schouderlijn (0,793 m)
+uit te steken**: ±21 mm bij een armstraal van 32 mm. Het blockout houdt daarom de **gelockte v1.0-waarden** aan:
+- schouderlijn en schouderbreedte;
+- armsegment-lengtes;
+- de hoek van 45°.
+
+Het schoudergewricht ligt één armstraal lager en binnenwaarts, zodat de **bovencontour** van de arm door het
+acromion loopt. Gevolg: elleboog en pols liggen **±32 / ±30 mm lager** dan de templateconstructie.
+De validator rapporteert dat eerlijk als FAIL.
+
+**Opties:**
+- **A (advies):** spec v1.3 definieert het schoudergewricht als gewrichtscentrum (acromion − armstraal) en leidt
+  elleboog en pols daarvan af. Daarna templates regenereren. Er verandert geen gelockte v1.0-waarde.
+- **B:** de constructielijn blijft, maar wordt geherdefinieerd als *bovencontour* van de arm. De elleboog- en
+  pols-landmarks worden dan de gewrichtscentra eronder. Dit is numeriek hetzelfde als A.
+- **C:** het gewricht op het acromion houden en een verhoogde schouder accepteren. Dat breekt de gelockte schouderlijn;
+  **afgeraden**.
+
+## 10. Beperkingen
+
+- Primitive/loft-geometrie zonder rig-topologie: geschikt als maat- en silhouetreferentie, **niet** als basis voor
+  riggen. Het definitieve model wordt later hierop gesculpt of geretopologiseerd.
+- Het haar is een volume-benadering (kap + plukken), geen definitief kapsel.
+- De oogopening wordt voorgesteld door een afgeplatte oogbol, zonder oogleden.
+- `.blend` en PNG's staan zonder Git LFS in de repo (klein, compressed); LFS komt bij het master model.

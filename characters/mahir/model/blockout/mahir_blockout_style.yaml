@@ -1,0 +1,118 @@
+# =====================================================================
+# MAHIR BLOCKOUT: ARTISTIEKE INTERPRETATIE (geen geometrische bron!)
+#
+# Dit bestand bevat UITSLUITEND vormkeuzes die NIET in modeling_spec.yaml staan:
+# diepteprofielen, ledemaatdiktes, haarplukken, schoenvorm, materiaalkleur van de mannequin.
+#
+# - Alle MATEN die wel in de spec staan (lengtes, hoogtes, breedtes, oren, handen, schoenen...)
+#   komen rechtstreeks uit characters/mahir/modeling_spec.yaml en staan hier NIET.
+# - Waarden in "H" worden vermenigvuldigd met units.H_m uit de spec (schaalt mee).
+# - Visuele referentie voor deze keuzes: character sheet (hero) + candidate v001 (front),
+#   alleen voor het algemene silhouet.
+# =====================================================================
+
+style_version: 1.0.0
+character: mahir
+
+# Coördinatensysteem (vast): +Z omhoog, vloer Z=0, middellijn X=0, +X = LINKERkant van het
+# character (Blender .L-conventie), -Y = voorkant (gezicht kijkt naar -Y).
+# Y=0 = loodlijn (plumb line) door oor, schoudergewricht, heup en enkel.
+
+mannequin_color: "#9AA3AD"     # neutrale grijsblauwe "bodysuit" voor romp/armen/benen
+
+head:
+  axis_y_H: -0.058             # hoofdas t.o.v. de loodlijn (oor ligt achter het midden van het hoofd)
+  dome_start_t: 0.62           # vanaf hier rondt de schedel af naar de schedeltop
+  front_superellipse_n: 2.6    # >2 = vlakkere voorkant over ogen/wangen (kindergezicht)
+  # breedteprofiel onder de koepel, als fractie van head.width_without_ears/2
+  # (t=0 kin, t=1 schedeltop). Knoop t=0.04 wordt door de builder op chin_width gezet (spec).
+  width_knots: [[0.0, 0.10], [0.015, 0.30], [0.04, "chin"], [0.10, 0.66], [0.18, 0.82], [0.28, 0.92], [0.38, 0.975], [0.50, 1.0], [0.62, 1.0]]
+  # voorkant van het gezicht t.o.v. de hoofdas (H, negatief = naar voren)
+  front_knots: [[0.0, -0.30], [0.04, -0.34], [0.12, -0.38], [0.20, -0.40], [0.30, -0.41], [0.37, -0.415], [0.45, -0.44], [0.55, -0.46], [0.62, -0.47]]
+  # achterkant, genormaliseerd (max = 1); de builder schaalt dit zodat
+  # neuspunt -> achterhoofd exact head.depth_nose_to_back_of_skull (spec) is
+  back_knots: [[0.0, -0.36], [0.04, -0.20], [0.12, 0.10], [0.20, 0.42], [0.30, 0.70], [0.40, 0.88], [0.50, 0.98], [0.55, 1.0], [0.62, 1.0]]
+  cheeks: null                 # losse wangmassa's gaven harde bulten; volume zit nu in het hoofdprofiel
+  eye_depth_H: 0.07            # oogbol-diepte (halve as)
+  eye_protrude_H: 0.012        # hoeveel de oogbol voor het gezichtsoppervlak uitsteekt
+  nose_depth_H: 0.090          # halve diepte neus-ellipsoïde
+  nose_height_H: 0.070         # halve hoogte neus-ellipsoïde
+  mouth_radius_H: 0.010        # dikte van de (gesloten, neutrale) mondlijn
+  ear: {width_H: 0.19, thickness_H: 0.045, y_H: 0.02, root_radii_H: [0.045, 0.07, 0.11]}
+
+neck: {depth_ratio: 0.87, y_H: 0.04, top_t: 0.18}
+
+torso:
+  # [z-fractie crotch->shoulder_line, halve breedte (H), voorkant (H, neg), achterkant (H)]
+  # rijen met "hips"/"waist" krijgen de halve breedte exact uit de spec
+  knots:
+    - [0.000, 0.06, -0.06, 0.06]
+    - [0.030, 0.27, -0.19, 0.19]
+    - [0.105, 0.40, -0.25, 0.27]
+    - [0.175, "hips", -0.27, 0.29]
+    - [0.345, 0.405, -0.26, 0.25]
+    - [0.490, "waist", -0.255, 0.225]
+    - [0.680, 0.43, -0.27, 0.23]
+    - [0.825, 0.455, -0.28, 0.24]
+    - [0.920, 0.44, -0.255, 0.23]
+    - [0.965, 0.40, -0.23, 0.215]
+    - [1.000, 0.30, -0.18, 0.18]
+    - [1.030, 0.19, -0.12, 0.14]    # trapezius/nekbasis iets boven de schouderlijn
+  deltoid_radius_H: 0.16
+
+arm:
+  root_radius_H: 0.123         # bovenarm bij de schouder; bepaalt het schoudergewricht (zie docs)
+  elbow_radius_H: 0.104
+  forearm_wrist_radius_H: 0.081
+  wrist_radius_H: 0.077
+  palm_thickness_H: 0.077
+  finger_radius_H: 0.025
+  finger_lengths_rel: {index: 0.90, middle: 1.0, ring: 0.90, pinky: 0.74}   # t.o.v. middelvinger
+  thumb: {start_rel: 0.19, length_H: 0.115, radius_H: 0.029, spread_deg: 40}
+  # handpalm naar de dij, duim naar voren (-Y)
+
+leg:
+  center_x_H: 0.23             # interpretatie: voetmiddens op heupgewrichtsafstand (zie docs)
+  thigh_top_z_frac: 0.19       # bovenkant dij boven het kruis, als fractie van het binnenbeen
+  thigh_radius_H: 0.19
+  knee_radius_H: 0.146
+  shin_radius_H: 0.138
+  ankle_radius_H: 0.10
+
+shoe:
+  heel_behind_ankle_H: 0.19    # hiel achter de loodlijn; de rest van de schoenlengte ligt ervoor
+  upper_radii_rel: [0.47, 0.47, 0.76]   # t.o.v. [breedte, lengte, hoogte] van de schoen
+  collar_radii_H: [0.13, 0.13]
+  sole_bevel_H: 0.023
+
+hair:
+  front_hairline_t: 0.72
+  side_hairline_t: 0.535       # ±9 mm boven de oortop: oren blijven vrij
+  back_nape_t: 0.15
+  edge_blend_t: 0.10
+  top_thickness_H: 0.045       # dikte van de haarkap op de kruin (plukken erbovenop)
+  front_thickness_H: 0.06
+  edge_thickness_front_H: 0.045
+  shell_thickness_H: 0.015
+  # plukken: a = hoek rond het hoofd (0 = +X/links, 90 = voor, 180 = rechts, 270 = achter)
+  #          t = hoogte van de voet op het hoofd, dir = richting (x, y, z), len/r in H
+  #          pin: "hair_top" -> tip exact op spec haartop; "hair_width" -> tip exact op halve haarbreedte
+  tufts:
+    - {id: crown,      a: 100, t: 0.90, dir: [0.10, 0.45, 1.0],  len: 0.34, r: 0.16, bend: [0.0, -0.02, 0.03], pin: hair_top}
+    - {id: top_l,      a: 60,  t: 0.86, dir: [0.55, 0.35, 1.0],  len: 0.30, r: 0.15, bend: [0.02, 0.0, 0.02]}
+    - {id: top_r,      a: 135, t: 0.87, dir: [-0.50, 0.40, 1.0], len: 0.30, r: 0.15, bend: [-0.02, 0.0, 0.02]}
+    - {id: front_up,   a: 90,  t: 0.80, dir: [-0.15, -0.10, 1.0], len: 0.28, r: 0.14, bend: [0.0, -0.02, 0.02]}
+    - {id: top_back,   a: 260, t: 0.93, dir: [-0.10, 0.80, 0.90], len: 0.30, r: 0.15, bend: [0.0, 0.02, 0.02]}
+    - {id: back_top,   a: 280, t: 0.80, dir: [0.10, 1.0, 0.55],  len: 0.26, r: 0.15, bend: [0.0, 0.0, 0.025]}
+    - {id: back_l,     a: 320, t: 0.72, dir: [0.60, 0.90, 0.35], len: 0.22, r: 0.13, bend: [0.0, 0.0, 0.02]}
+    - {id: back_r,     a: 225, t: 0.72, dir: [-0.60, 0.90, 0.35], len: 0.22, r: 0.13, bend: [0.0, 0.0, 0.02]}
+    - {id: side_top_l, a: 25,  t: 0.80, dir: [1.0, 0.20, 0.80],  len: 0.22, r: 0.12, bend: [0.0, 0.0, 0.02]}
+    - {id: side_top_r, a: 160, t: 0.80, dir: [-1.0, 0.20, 0.80], len: 0.22, r: 0.12, bend: [0.0, 0.0, 0.02]}
+    - {id: flyaway_l,  a: 12,  t: 0.66, dir: [1.0, 0.10, 0.45],  len: 0.14, r: 0.07, bend: [0.0, 0.0, 0.015], pin: hair_width}
+    - {id: flyaway_r,  a: 168, t: 0.66, dir: [-1.0, 0.10, 0.45], len: 0.14, r: 0.07, bend: [0.0, 0.0, 0.015], pin: hair_width}
+  # voorlokken hangen schuin over het voorhoofd (naar Mahirs rechterkant, -X);
+  # de laagste tip ligt exact op spec: wenkbrauw-bovenkant + 0.10 H
+  forelocks:
+    - {id: lock_1, a: 75,  t: 0.86, tip_x_H: 0.03,  tip_above_brow_H: 0.10, r: 0.10}
+    - {id: lock_2, a: 95,  t: 0.87, tip_x_H: -0.10, tip_above_brow_H: 0.12, r: 0.10}
+    - {id: lock_3, a: 115, t: 0.85, tip_x_H: -0.22, tip_above_brow_H: 0.16, r: 0.09}

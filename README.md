@@ -3,13 +3,14 @@
 Blender/bpy-productiepipeline voor een YouTube-serie rond Mahir en Malik.
 
 **Status:** modeling spec v1.2.0 (v1.0-proporties gelockt) · turnaround-templates en validator gereed ·
-volgende fase: definitieve turnaround van Mahir · nog geen modeling.
+Mahir: parametrisch 3D-blockout (Fase 2A) klaar voor visual review · nog geen definitief model.
 
 | Document | Inhoud |
 |---|---|
 | [`docs/FASE1_TECHNISCH_PLAN.md`](docs/FASE1_TECHNISCH_PLAN.md) | technisch plan, analyse character sheet |
 | [`docs/MODELING_TURNAROUND_SPEC.md`](docs/MODELING_TURNAROUND_SPEC.md) | maatvoering en turnaround-eisen |
 | [`docs/TURNAROUND_TEMPLATES.md`](docs/TURNAROUND_TEMPLATES.md) | templates genereren en turnarounds valideren |
+| [`docs/MAHIR_BLOCKOUT.md`](docs/MAHIR_BLOCKOUT.md) | parametrisch Blender-blockout van Mahir: bouwen, renderen, valideren |
 
 Source of truth: `characters/<naam>/modeling_spec.yaml` (maten) en
 `characters/_reference/mm_character_sheet_v001.png` (visuele identiteit).
@@ -19,4 +20,5 @@ pip install -r scripts/turnaround/requirements.txt
 python3 scripts/turnaround/generate_templates.py --check   # templates reproduceerbaar?
 python3 scripts/turnaround/validate_turnaround.py          # definitieve turnaround valideren
 python3 -m unittest tests.test_turnaround -v
+BLENDER=/pad/naar/blender scripts/blender/run_mahir_blockout.sh   # Mahir-blockout (Blender 4.2 LTS)
 ```

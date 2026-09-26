@@ -1,0 +1,707 @@
+{
+  "character": "mahir",
+  "validator_version": "1.0.0",
+  "tolerance_mm_default": 2.0,
+  "spec_version": "1.2.0",
+  "spec_sha256": "cbeae1685ba47ee98340a948f6470e940e3339132ed5b801c14caaef8760f350",
+  "style_version": "1.0.0",
+  "builder_version": "1.0.0",
+  "result": "FAIL",
+  "counts": {
+    "PASS": 64,
+    "FAIL": 4,
+    "INFO": 1
+  },
+  "checks": [
+    {
+      "id": "floor",
+      "status": "PASS",
+      "measured_m": 0.0,
+      "expected_m": 0.0,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "laagste punt model (schoenzolen) op Z=0",
+      "note": ""
+    },
+    {
+      "id": "total_height_hair_top",
+      "status": "PASS",
+      "measured_m": 1.175,
+      "expected_m": 1.175,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "hoogste punt model = haartop",
+      "note": ""
+    },
+    {
+      "id": "hair_top",
+      "status": "PASS",
+      "measured_m": 1.175,
+      "expected_m": 1.175,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "hoogste punt haar",
+      "note": ""
+    },
+    {
+      "id": "skull_top",
+      "status": "PASS",
+      "measured_m": 1.118,
+      "expected_m": 1.118,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hoogste punt schedel (zonder haar)",
+      "note": ""
+    },
+    {
+      "id": "chin",
+      "status": "PASS",
+      "measured_m": 0.858,
+      "expected_m": 0.858,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "laagste punt hoofd = kin",
+      "note": ""
+    },
+    {
+      "id": "head_height_H",
+      "status": "PASS",
+      "measured_m": 0.26,
+      "expected_m": 0.26,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hoofdhoogte H = schedeltop - kin",
+      "note": ""
+    },
+    {
+      "id": "height_to_skull_top",
+      "status": "PASS",
+      "measured_m": 1.118,
+      "expected_m": 1.118,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "lengte tot schedeltop",
+      "note": ""
+    },
+    {
+      "id": "head_width",
+      "status": "PASS",
+      "measured_m": 0.226,
+      "expected_m": 0.226,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "hoofdbreedte zonder oren",
+      "note": ""
+    },
+    {
+      "id": "head_width_with_ears",
+      "status": "PASS",
+      "measured_m": 0.299,
+      "expected_m": 0.299,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hoofdbreedte met oren",
+      "note": ""
+    },
+    {
+      "id": "head_depth",
+      "status": "PASS",
+      "measured_m": 0.265,
+      "expected_m": 0.265,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "diepte neuspunt -> achterhoofd",
+      "note": ""
+    },
+    {
+      "id": "ear_height_L",
+      "status": "PASS",
+      "measured_m": 0.078,
+      "expected_m": 0.078,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "oorhoogte (78 mm gelockt)",
+      "note": ""
+    },
+    {
+      "id": "ear_bottom_L",
+      "status": "PASS",
+      "measured_m": 0.91,
+      "expected_m": 0.91,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "onderkant oor",
+      "note": ""
+    },
+    {
+      "id": "ear_top_L",
+      "status": "PASS",
+      "measured_m": 0.988,
+      "expected_m": 0.988,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "bovenkant oor",
+      "note": ""
+    },
+    {
+      "id": "ear_protrusion_L",
+      "status": "PASS",
+      "measured_m": 0.0365,
+      "expected_m": 0.036,
+      "delta_mm": 0.5,
+      "tol_mm": 2.0,
+      "what": "oor steekt uit t.o.v. schedelzijde",
+      "note": ""
+    },
+    {
+      "id": "eye_line_L",
+      "status": "PASS",
+      "measured_m": 0.954,
+      "expected_m": 0.954,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden oog = ooglijn",
+      "note": ""
+    },
+    {
+      "id": "eye_width_L",
+      "status": "PASS",
+      "measured_m": 0.06,
+      "expected_m": 0.06,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "oogbreedte E",
+      "note": ""
+    },
+    {
+      "id": "eye_opening_L",
+      "status": "PASS",
+      "measured_m": 0.0468,
+      "expected_m": 0.0468,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "ooghoogte (opening)",
+      "note": ""
+    },
+    {
+      "id": "ear_height_R",
+      "status": "PASS",
+      "measured_m": 0.078,
+      "expected_m": 0.078,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "oorhoogte (78 mm gelockt)",
+      "note": ""
+    },
+    {
+      "id": "ear_bottom_R",
+      "status": "PASS",
+      "measured_m": 0.91,
+      "expected_m": 0.91,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "onderkant oor",
+      "note": ""
+    },
+    {
+      "id": "ear_top_R",
+      "status": "PASS",
+      "measured_m": 0.988,
+      "expected_m": 0.988,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "bovenkant oor",
+      "note": ""
+    },
+    {
+      "id": "ear_protrusion_R",
+      "status": "PASS",
+      "measured_m": 0.0365,
+      "expected_m": 0.036,
+      "delta_mm": 0.5,
+      "tol_mm": 2.0,
+      "what": "oor steekt uit t.o.v. schedelzijde",
+      "note": ""
+    },
+    {
+      "id": "eye_line_R",
+      "status": "PASS",
+      "measured_m": 0.954,
+      "expected_m": 0.954,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden oog = ooglijn",
+      "note": ""
+    },
+    {
+      "id": "eye_width_R",
+      "status": "PASS",
+      "measured_m": 0.06,
+      "expected_m": 0.06,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "oogbreedte E",
+      "note": ""
+    },
+    {
+      "id": "eye_opening_R",
+      "status": "PASS",
+      "measured_m": 0.0468,
+      "expected_m": 0.0468,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "ooghoogte (opening)",
+      "note": ""
+    },
+    {
+      "id": "eye_gap",
+      "status": "PASS",
+      "measured_m": 0.06,
+      "expected_m": 0.06,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "afstand tussen de ogen (binnenhoeken)",
+      "note": ""
+    },
+    {
+      "id": "nose_tip",
+      "status": "PASS",
+      "measured_m": 0.91,
+      "expected_m": 0.91,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hoogte neuspunt (meest voorwaartse punt)",
+      "note": ""
+    },
+    {
+      "id": "nose_width",
+      "status": "PASS",
+      "measured_m": 0.039,
+      "expected_m": 0.039,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "neusbreedte",
+      "note": ""
+    },
+    {
+      "id": "mouth_line",
+      "status": "PASS",
+      "measured_m": 0.889,
+      "expected_m": 0.889,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden mondlijn",
+      "note": ""
+    },
+    {
+      "id": "mouth_width",
+      "status": "PASS",
+      "measured_m": 0.09,
+      "expected_m": 0.09,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "mondbreedte in rust",
+      "note": ""
+    },
+    {
+      "id": "hair_width",
+      "status": "PASS",
+      "measured_m": 0.312,
+      "expected_m": 0.312,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "breedste punt haar",
+      "note": ""
+    },
+    {
+      "id": "hair_volume_top",
+      "status": "PASS",
+      "measured_m": 0.057,
+      "expected_m": 0.0572,
+      "delta_mm": -0.2,
+      "tol_mm": 2.0,
+      "what": "haarvolume boven de schedel",
+      "note": ""
+    },
+    {
+      "id": "hair_volume_back",
+      "status": "PASS",
+      "measured_m": 0.026,
+      "expected_m": 0.026,
+      "delta_mm": 0.0,
+      "tol_mm": 3.0,
+      "what": "haarvolume achter",
+      "note": ""
+    },
+    {
+      "id": "hair_volume_temples",
+      "status": "PASS",
+      "measured_m": 0.03103,
+      "expected_m": 0.0312,
+      "delta_mm": -0.17,
+      "tol_mm": 3.0,
+      "what": "haarvolume slapen (haarkap, zonder plukken)",
+      "note": ""
+    },
+    {
+      "id": "forelock_lowest_tip",
+      "status": "PASS",
+      "measured_m": 1.0364,
+      "expected_m": 1.0364,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "laagste voorlok = wenkbrauw + 0.10 H",
+      "note": ""
+    },
+    {
+      "id": "ears_free_of_hair",
+      "status": "PASS",
+      "measured_m": 0,
+      "expected_m": 0,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "aantal haar-vertices binnen het volume van de oren",
+      "note": ""
+    },
+    {
+      "id": "shoulder_line",
+      "status": "PASS",
+      "measured_m": 0.793,
+      "expected_m": 0.793,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "schouderlijn = bovenkant schouders (acromion)",
+      "note": ""
+    },
+    {
+      "id": "shoulder_width",
+      "status": "PASS",
+      "measured_m": 0.26,
+      "expected_m": 0.26,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "schouderbreedte acromion-acromion (romp + deltoïden, zonder armen)",
+      "note": ""
+    },
+    {
+      "id": "torso_top_neck_base",
+      "status": "INFO",
+      "measured_m": 0.80548,
+      "expected_m": null,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "hoogste punt romp (nekbasis/trapezius)",
+      "note": "stijlkeuze: iets boven de schouderlijn, niet in de spec"
+    },
+    {
+      "id": "neck_length",
+      "status": "PASS",
+      "measured_m": 0.065,
+      "expected_m": 0.065,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "kin -> schouderlijn",
+      "note": ""
+    },
+    {
+      "id": "crotch",
+      "status": "PASS",
+      "measured_m": 0.377,
+      "expected_m": 0.377,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "laagste punt romp = kruis",
+      "note": ""
+    },
+    {
+      "id": "hips_width",
+      "status": "PASS",
+      "measured_m": 0.221,
+      "expected_m": 0.221,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "heupbreedte",
+      "note": ""
+    },
+    {
+      "id": "waist_width",
+      "status": "PASS",
+      "measured_m": 0.2028,
+      "expected_m": 0.2028,
+      "delta_mm": 0.0,
+      "tol_mm": 3.0,
+      "what": "taillebreedte (smalste punt)",
+      "note": ""
+    },
+    {
+      "id": "upper_arm_L",
+      "status": "PASS",
+      "measured_m": 0.172,
+      "expected_m": 0.172,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "bovenarm gewricht -> elleboog",
+      "note": ""
+    },
+    {
+      "id": "forearm_L",
+      "status": "PASS",
+      "measured_m": 0.151,
+      "expected_m": 0.151,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "onderarm elleboog -> pols",
+      "note": ""
+    },
+    {
+      "id": "arm_angle_L",
+      "status": "PASS",
+      "measured_m": 45.0,
+      "expected_m": 45.0,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "bovenarm, graden onder de horizontaal",
+      "note": "eenheid: graden"
+    },
+    {
+      "id": "elbow_L",
+      "status": "FAIL",
+      "measured_m": 0.6394,
+      "expected_m": 0.67138,
+      "delta_mm": -31.98,
+      "tol_mm": 2.0,
+      "what": "elleboog-hoogte t.o.v. template-constructie",
+      "note": "Spec-conflict: de A-pose-constructie (v1.1.0) laat de armas door het acromion lopen; met armvolume zou de arm dan boven de gelockte schouderlijn uitsteken. Het gewricht ligt daarom een armstraal lager/binnen (zie docs/MAHIR_BLOCKOUT.md)."
+    },
+    {
+      "id": "wrist_L",
+      "status": "FAIL",
+      "measured_m": 0.53425,
+      "expected_m": 0.5646,
+      "delta_mm": -30.36,
+      "tol_mm": 2.0,
+      "what": "pols-hoogte t.o.v. template-constructie",
+      "note": "Spec-conflict: de A-pose-constructie (v1.1.0) laat de armas door het acromion lopen; met armvolume zou de arm dan boven de gelockte schouderlijn uitsteken. Het gewricht ligt daarom een armstraal lager/binnen (zie docs/MAHIR_BLOCKOUT.md)."
+    },
+    {
+      "id": "hand_length_L",
+      "status": "PASS",
+      "measured_m": 0.094,
+      "expected_m": 0.094,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hand: pols -> middelvingertop",
+      "note": ""
+    },
+    {
+      "id": "palm_width_L",
+      "status": "PASS",
+      "measured_m": 0.047,
+      "expected_m": 0.047,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "handpalmbreedte (palm-object, zonder duim)",
+      "note": ""
+    },
+    {
+      "id": "upper_arm_R",
+      "status": "PASS",
+      "measured_m": 0.172,
+      "expected_m": 0.172,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "bovenarm gewricht -> elleboog",
+      "note": ""
+    },
+    {
+      "id": "forearm_R",
+      "status": "PASS",
+      "measured_m": 0.151,
+      "expected_m": 0.151,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "onderarm elleboog -> pols",
+      "note": ""
+    },
+    {
+      "id": "arm_angle_R",
+      "status": "PASS",
+      "measured_m": 45.0,
+      "expected_m": 45.0,
+      "delta_mm": null,
+      "tol_mm": null,
+      "what": "bovenarm, graden onder de horizontaal",
+      "note": "eenheid: graden"
+    },
+    {
+      "id": "elbow_R",
+      "status": "FAIL",
+      "measured_m": 0.6394,
+      "expected_m": 0.67138,
+      "delta_mm": -31.98,
+      "tol_mm": 2.0,
+      "what": "elleboog-hoogte t.o.v. template-constructie",
+      "note": "Spec-conflict: de A-pose-constructie (v1.1.0) laat de armas door het acromion lopen; met armvolume zou de arm dan boven de gelockte schouderlijn uitsteken. Het gewricht ligt daarom een armstraal lager/binnen (zie docs/MAHIR_BLOCKOUT.md)."
+    },
+    {
+      "id": "wrist_R",
+      "status": "FAIL",
+      "measured_m": 0.53425,
+      "expected_m": 0.5646,
+      "delta_mm": -30.36,
+      "tol_mm": 2.0,
+      "what": "pols-hoogte t.o.v. template-constructie",
+      "note": "Spec-conflict: de A-pose-constructie (v1.1.0) laat de armas door het acromion lopen; met armvolume zou de arm dan boven de gelockte schouderlijn uitsteken. Het gewricht ligt daarom een armstraal lager/binnen (zie docs/MAHIR_BLOCKOUT.md)."
+    },
+    {
+      "id": "hand_length_R",
+      "status": "PASS",
+      "measured_m": 0.094,
+      "expected_m": 0.094,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "hand: pols -> middelvingertop",
+      "note": ""
+    },
+    {
+      "id": "palm_width_R",
+      "status": "PASS",
+      "measured_m": 0.047,
+      "expected_m": 0.047,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "handpalmbreedte (palm-object, zonder duim)",
+      "note": ""
+    },
+    {
+      "id": "knee_L",
+      "status": "PASS",
+      "measured_m": 0.187,
+      "expected_m": 0.187,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "midden kniegewricht",
+      "note": ""
+    },
+    {
+      "id": "ankle_L",
+      "status": "PASS",
+      "measured_m": 0.065,
+      "expected_m": 0.065,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden enkelgewricht (65 mm)",
+      "note": ""
+    },
+    {
+      "id": "shoe_length_L",
+      "status": "PASS",
+      "measured_m": 0.195,
+      "expected_m": 0.195,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "schoenlengte",
+      "note": ""
+    },
+    {
+      "id": "shoe_width_L",
+      "status": "PASS",
+      "measured_m": 0.078,
+      "expected_m": 0.078,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "schoenbreedte",
+      "note": ""
+    },
+    {
+      "id": "shoe_height_L",
+      "status": "PASS",
+      "measured_m": 0.091,
+      "expected_m": 0.091,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "schoenhoogte incl. kraag",
+      "note": ""
+    },
+    {
+      "id": "sole_thickness_L",
+      "status": "PASS",
+      "measured_m": 0.021,
+      "expected_m": 0.021,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "zooldikte",
+      "note": ""
+    },
+    {
+      "id": "knee_R",
+      "status": "PASS",
+      "measured_m": 0.187,
+      "expected_m": 0.187,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "midden kniegewricht",
+      "note": ""
+    },
+    {
+      "id": "ankle_R",
+      "status": "PASS",
+      "measured_m": 0.065,
+      "expected_m": 0.065,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "midden enkelgewricht (65 mm)",
+      "note": ""
+    },
+    {
+      "id": "shoe_length_R",
+      "status": "PASS",
+      "measured_m": 0.195,
+      "expected_m": 0.195,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "schoenlengte",
+      "note": ""
+    },
+    {
+      "id": "shoe_width_R",
+      "status": "PASS",
+      "measured_m": 0.078,
+      "expected_m": 0.078,
+      "delta_mm": 0.0,
+      "tol_mm": 2.0,
+      "what": "schoenbreedte",
+      "note": ""
+    },
+    {
+      "id": "shoe_height_R",
+      "status": "PASS",
+      "measured_m": 0.091,
+      "expected_m": 0.091,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "schoenhoogte incl. kraag",
+      "note": ""
+    },
+    {
+      "id": "sole_thickness_R",
+      "status": "PASS",
+      "measured_m": 0.021,
+      "expected_m": 0.021,
+      "delta_mm": -0.0,
+      "tol_mm": 2.0,
+      "what": "zooldikte",
+      "note": ""
+    },
+    {
+      "id": "symmetry_L_R",
+      "status": "PASS",
+      "measured_m": 0.0,
+      "expected_m": 0.0,
+      "delta_mm": 0.0,
+      "tol_mm": 0.5,
+      "what": "grootste verschil bounding box links vs gespiegeld rechts",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "character": "mahir",
+  "spec_version": "1.2.0",
+  "note": "GEMETEN op de blockout-mesh (validate_mahir_geometry.py), omgerekend naar template-pixels. Orthografische camera's zonder tilt: dezelfde y in elke view.",
+  "sets": {
+    "body": {
+      "front": {
+        "file": "mahir_body_front.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2887.5,
+          "knee": 2582.5,
+          "crotch": 2107.5,
+          "wrist": 1714.4,
+          "elbow": 1451.5,
+          "shoulder_line": 1067.5,
+          "chin": 905.0,
+          "eye_line": 665.0,
+          "skull_top": 255.0,
+          "hair_top": 112.5
+        }
+      },
+      "left": {
+        "file": "mahir_body_left.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2887.5,
+          "knee": 2582.5,
+          "crotch": 2107.5,
+          "shoulder_line": 1067.5,
+          "chin": 905.0,
+          "eye_line": 665.0,
+          "skull_top": 255.0,
+          "hair_top": 112.5
+        }
+      },
+      "right": {
+        "file": "mahir_body_right.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2887.5,
+          "knee": 2582.5,
+          "crotch": 2107.5,
+          "shoulder_line": 1067.5,
+          "chin": 905.0,
+          "eye_line": 665.0,
+          "skull_top": 255.0,
+          "hair_top": 112.5
+        }
+      },
+      "back": {
+        "file": "mahir_body_back.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2887.5,
+          "knee": 2582.5,
+          "crotch": 2107.5,
+          "wrist": 1714.4,
+          "elbow": 1451.5,
+          "shoulder_line": 1067.5,
+          "skull_top": 255.0,
+          "hair_top": 112.5
+        }
+      },
+      "three_quarter": {
+        "file": "mahir_body_three_quarter.png",
+        "landmarks_y_px": {
+          "floor": 3050.0,
+          "ankle": 2887.5,
+          "knee": 2582.5,
+          "crotch": 2107.5,
+          "shoulder_line": 1067.5,
+          "chin": 905.0,
+          "eye_line": 665.0,
+          "skull_top": 255.0,
+          "hair_top": 112.5
+        }
+      }
+    },
+    "head": {
+      "front": {
+        "file": "mahir_head_front.png",
+        "landmarks_y_px": {
+          "hair_top": 248.0,
+          "skull_top": 590.0,
+          "eye_line": 1574.0,
+          "nose_tip": 1838.0,
+          "mouth_line": 1964.0,
+          "chin": 2150.0,
+          "ear_top": 1370.0,
+          "ear_bottom": 1838.0
+        }
+      },
+      "left": {
+        "file": "mahir_head_left.png",
+        "landmarks_y_px": {
+          "hair_top": 248.0,
+          "skull_top": 590.0,
+          "eye_line": 1574.0,
+          "nose_tip": 1838.0,
+          "mouth_line": 1964.0,
+          "chin": 2150.0,
+          "ear_top": 1370.0,
+          "ear_bottom": 1838.0
+        }
+      },
+      "right": {
+        "file": "mahir_head_right.png",
+        "landmarks_y_px": {
+          "hair_top": 248.0,
+          "skull_top": 590.0,
+          "eye_line": 1574.0,
+          "nose_tip": 1838.0,
+          "mouth_line": 1964.0,
+          "chin": 2150.0,
+          "ear_top": 1370.0,
+          "ear_bottom": 1838.0
+        }
+      },
+      "back": {
+        "file": "mahir_head_back.png",
+        "landmarks_y_px": {
+          "hair_top": 248.0,
+          "skull_top": 590.0,
+          "ear_top": 1370.0,
+          "ear_bottom": 1838.0
+        }
+      },
+      "three_quarter": {
+        "file": "mahir_head_three_quarter.png",
+        "landmarks_y_px": {
+          "hair_top": 248.0,
+          "skull_top": 590.0,
+          "eye_line": 1574.0,
+          "nose_tip": 1838.0,
+          "mouth_line": 1964.0,
+          "chin": 2150.0
+        }
+      }
+    }
+  }
+}
