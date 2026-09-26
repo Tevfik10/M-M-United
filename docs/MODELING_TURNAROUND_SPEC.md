@@ -7,6 +7,8 @@
 > **v1.2.0** (2026-09-25) legt de oorhoogte numeriek vast en bevestigt de overige open punten. Geen andere proportie is gewijzigd.
 > **v1.3.0** (2026-09-26): schoudergewricht = gewrichtscentrum, één armstraal onder de schouderlijn (optie A);
 > elleboog en pols worden daarvan afgeleid. Geen v1.0-lichaamsmaat gewijzigd. Zie `MAHIR_BLOCKOUT.md` §9.
+> **v1.4.0** (2026-09-26, Mahir): zichtbare oogopening 0,64 E (iris 0,68 E gecentreerd, bovenlid 10% iris,
+> onderlid net onder de iris). Wenkbrauw-afstand herschreven naar 0,32 E: absolute positie ongewijzigd.
 > Templates en validator: [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md).
 >
 > **Source of truth:** `modeling_spec.yaml` voor alle maten (bij een maatconflict wint de YAML);
@@ -112,12 +114,12 @@ en met de hero-afbeelding.
 |---|---|---|
 | Ooglijn boven kin | 0,37 H | 0,40 H |
 | Oogbreedte E | 0,23 H (0,060 m) | 0,22 H (0,056 m) |
-| Ooghoogte (opening) | 0,78 E, licht zwaar bovenlid | 0,95 E, bijna rond, wijd open |
+| Zichtbare oogopening | **0,64 E** (v1.4.0; was 0,78 E), bovenlid bedekt 10% iris | 0,95 E, bijna rond, wijd open |
 | Afstand tussen de ogen | 1,00 E | 1,05 E |
 | Iris / pupil | 0,68 E / 0,45 iris | 0,72 E / 0,45 iris |
 | Iriskleur | **warmbruin** `#6B3A1E` | **amber** `#A0622A` |
 | Bovenlid in rust | bedekt ±10% van de iris | raakt de iris net |
-| Wenkbrauw | **dik** (0,30 E), vrij recht, binnenkant ±8° omlaag, `#1E0F0A` | **dun** (0,15 E), geboogd, hoog, `#6A3218` |
+| Wenkbrauw | **dik** (0,30 E), vrij recht, binnenkant ±8° omlaag, `#1E0F0A`; afstand 0,32 E boven de opening (positie ongewijzigd) | **dun** (0,15 E), geboogd, hoog, `#6A3218` |
 
 Maliks ogen ogen groter door hun **hoogte en ronde vorm**, niet door extra breedte.
 Beide krijgen aparte oogbollen met cornea voor catchlights, zodat die niet geschilderd hoeven te worden.

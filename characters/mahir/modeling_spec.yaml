@@ -17,7 +17,7 @@
 # =====================================================================
 
 character: mahir
-spec_version: 1.3.0
+spec_version: 1.4.0
 # changelog:
 #   1.0.0  2026-09-24  gelockt door eigenaar
 #   1.1.0  2026-09-24  ADDITIEF: ankle-landmark, sectie turnaround + tolerances.
@@ -29,6 +29,10 @@ spec_version: 1.3.0
 #   1.3.0  2026-09-26  Besluit eigenaar (optie A): schoudergewricht = gewrichtscentrum, één
 #                      armstraal onder de gelockte schouderlijn; elleboog/pols/vingertop worden
 #                      daarvan afgeleid. Geen enkele v1.0-lichaamsmaat gewijzigd.
+#   1.4.0  2026-09-26  Besluit eigenaar: zichtbare oogopening 0.64E (was 0.78E, niet te combineren
+#                      met iris 0.68E + 10% bovenlid + onderlid net onder de iris). Wenkbrauw-afstand
+#                      herschreven van 0.25E naar 0.32E t.o.v. de nieuwe opening: absolute wenkbrauw-
+#                      positie ONGEWIJZIGD. Geen andere geometrische waarde gewijzigd.
 age_look: 6
 role: oudere broer
 
@@ -97,11 +101,13 @@ face_shape:
 eyes:
   eye_line_above_chin: {H: 0.37, m: 0.096}
   width_E: 1.00
-  opening_height: {E: 0.78}           # iets zwaar bovenooglid = zelfverzekerd
+  opening_height: {E: 0.64}           # v1.4.0: ZICHTBARE opening, bovenlidrand -> onderlidrand (was 0.78E)
+  # afgeleid en consistent: iris 0.68E gecentreerd op de ooglijn; bovenlid bedekt 10% van de iris
+  # (rand op +0.272E); onderlidrand = bovenlidrand - 0.64E = -0.368E (0.028E ≈ 1.7 mm onder de iris)
   gap_between_eyes: {E: 1.00}
   shape: groot, afgerond amandel-rond; buitenooghoek licht hoger dan binnenooghoek
-  upper_lid_rest: bedekt ±10% van de iris; duidelijke dikke lidrand
-  lower_lid_rest: raakt de iris net niet
+  upper_lid_rest: bedekt ±10% van de iris; lidrand volgt de ronding van het oog
+  lower_lid_rest: raakt de iris net niet (±1.7 mm eronder, volgt uit opening 0.64E)
   iris_diameter: {E: 0.68}
   pupil_diameter: {iris: 0.45}
   catchlights: 2 (groot linksboven, klein rechtsonder) -> via cornea-shader, niet geschilderd
@@ -111,7 +117,7 @@ eyes:
     color: "#1E0F0A"
     thickness: {E: 0.30}
     length: {E: 1.20}
-    gap_above_eye: {E: 0.25}
+    gap_above_eye: {E: 0.32}    # v1.4.0: t.o.v. de bovenkant van de 0.64E-opening (= oude 0.25E t.o.v. 0.78E; positie gelijk)
     shape: dik, vrij recht, binnenkant licht omlaag (≈8°), buitenkant taps
     note: het sterkste expressiemiddel (boos, zelfvertrouwen)
 

@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE.parent / "turnaround"))
 import mm_spec as S  # noqa: E402
 import yaml  # noqa: E402
 
-BUILDER_VERSION = "2.0.0"
+BUILDER_VERSION = "3.0.0"
 RAD = math.radians
 
 
@@ -232,7 +232,7 @@ def bm_cone_curve(base, ctrl, tip, r0, seg=8, steps=10):
     return bm_loft(rings, bottom=B, top=T)
 
 
-def bm_lock(base, ctrl, tip, width, thick, nref, seg=14, steps=14, width_shape=0.55):
+def bm_lock(base, ctrl, tip, width, thick, nref, seg=14, steps=18, width_shape=0.55, wave=0.0, waves=1.0):
     """Brede, platte haarlok langs een kwadratische Bézier. De brede kant ligt loodrecht op nref
     (meestal de hoofdnormaal); de lok loopt taps uit naar één punt (tip exact)."""
     B, C, T = Vector(base), Vector(ctrl), Vector(tip)
@@ -247,6 +247,8 @@ def bm_lock(base, ctrl, tip, width, thick, nref, seg=14, steps=14, width_shape=0
             side = frame_for(D)[0]
         side.normalize()
         up = side.cross(D).normalized()
+        if wave:                                   # zachte golf zijwaarts, groeit naar de tip, 0 op de tip
+            P = P + side * (wave * math.sin(2 * math.pi * waves * s) * math.sin(math.pi * s))
         w = width / 2 * (1 - s ** 2.2) ** width_shape * (0.80 + 0.20 * math.sin(math.pi * min(1.0, s * 1.3)))
         th = thick / 2 * (1 - s ** 1.5) ** 0.6
         rings.append([P + side * (w * math.cos(2 * math.pi * j / seg)) + up * (th * math.sin(2 * math.pi * j / seg))
@@ -414,7 +416,8 @@ class Blockout:
         z_eye = self.lm["eye_line"]
         t_eye = self.t_of_z(z_eye)
         ex = eyes["gap_between_eyes"]["E"] * E / 2 + E / 2
-        half_open = eyes["opening_height"]["E"] * E / 2
+        half_open = eyes["opening_height"]["E"] * E / 2          # zichtbare opening (spec v1.4.0)
+        half_ball = st["eyeball_height_E"] * E / 2                 # oogbol-hoogte (stijl; ligt achter de leden)
         ed = st["eye_depth_H"] * H
         for side, sgn in (("L", 1), ("R", -1)):
             x = sgn * ex
@@ -428,25 +431,34 @@ class Blockout:
             pr = ir * eyes["pupil_diameter"]["iris"]
             lid = st["lids"]
             cover = lid["upper_iris_cover"]                             # spec: ±10% van de iris
-            up_edge = ir - cover * 2 * ir
-            lo_edge = -(ir + lid["lower_gap_H"] * H)
+            up_edge = ir - cover * 2 * ir                               # bovenlidrand in het midden
+            lo_edge = up_edge - 2 * half_open                           # onderlidrand: opening 0.64E (spec v1.4.0)
+            # gebogen lidranden (volgen de ronding van het oog): hoogste/laagste punt in het midden,
+            # naar de ooghoeken toe; buitenooghoek iets hoger dan de binnenooghoek (spec: shape)
+            c_in, c_out = lid["canthus_inner_H"] * H, lid["canthus_outer_H"] * H
+            pw = lid["edge_power"]
 
-            def lid_bm(scale, clamp_min=None, clamp_max=None):
-                bm = bm_ellipsoid((0, 0, 0), (E / 2 * scale[0], ed * scale[1], half_open * scale[2]), None, 48, 24)
+            def edge(xl, upper):
+                q = min(1.0, abs(xl) / (E / 2))
+                outer = (xl * sgn) > 0                                  # lokaal +x = buitenkant voor L
+                cz = c_out if outer else c_in
+                base = up_edge if upper else lo_edge
+                return base + (cz - base) * q ** pw
+
+            def lid_bm(scale, upper):
+                bm = bm_ellipsoid((0, 0, 0), (E / 2 * scale[0], ed * scale[1], half_ball * scale[2]), None, 64, 32)
                 for vv in bm.verts:
-                    if clamp_min is not None:
-                        vv.co.z = max(vv.co.z, clamp_min)
-                    if clamp_max is not None:
-                        vv.co.z = min(vv.co.z, clamp_max)
+                    e_ = edge(vv.co.x, upper)
+                    vv.co.z = max(vv.co.z, e_) if upper else min(vv.co.z, e_)
                 bmesh.ops.transform(bm, matrix=rot.to_4x4(), verts=bm.verts)
                 return bm
 
             parts = {
-                "EYE": (bm_ellipsoid((0, 0, 0), (E / 2, ed, half_open), rot), C, "sclera", f"eye_{side}"),
+                "EYE": (bm_ellipsoid((0, 0, 0), (E / 2, ed, half_ball), rot), C, "sclera", f"eye_{side}"),
                 "IRIS": (bm_ellipsoid((0, 0, 0), (ir, 0.002, ir), rot), C + n * (ed - 0.0012), "iris", f"iris_{side}"),
                 "PUPIL": (bm_ellipsoid((0, 0, 0), (pr, 0.0012, pr), rot), C + n * (ed + 0.0004), "pupil", f"pupil_{side}"),
-                "LID_UPPER": (lid_bm(lid["upper_scale"], clamp_min=up_edge), C, "skin", f"lid_upper_{side}"),
-                "LID_LOWER": (lid_bm(lid["lower_scale"], clamp_max=lo_edge), C, "skin", f"lid_lower_{side}"),
+                "LID_UPPER": (lid_bm(lid["upper_scale"], True), C, "skin", f"lid_upper_{side}"),
+                "LID_LOWER": (lid_bm(lid["lower_scale"], False), C, "skin", f"lid_lower_{side}"),
             }
             # geprojecteerde (front-view) oogbreedte exact E, gecentreerd op x = +/- ex (spec)
             exs = [v.co.x for v in parts["EYE"][0].verts]
@@ -462,6 +474,8 @@ class Blockout:
                 self.objs[f"{key}_{side}"] = ob
             eyeob = self.objs[f"EYE_{side}"]
             eyeob["mm_iris_radius"] = ir
+            eyeob["mm_eye_yaw"] = math.atan2(n.x, -n.y)          # lokaal oogframe voor de validator
+            eyeob["mm_eye_xscale"] = k
             eyeob["mm_upper_lid_edge_z"] = C.z + up_edge
             eyeob["mm_lower_lid_edge_z"] = C.z + lo_edge
             # wenkbrauw: dikte/lengte/afstand uit de spec, binnenkant 8 graden omlaag
@@ -541,7 +555,9 @@ class Blockout:
         z_m = self.lm["mouth_line"]
         t_m = self.t_of_z(z_m)
         mr = st["mouth_radius_H"] * H
-        pts = [(x, self.face_y(abs(x), t_m) + 0.0015, z_m) for x in [mw * (-0.5 + i / 16) for i in range(17)]]
+        lift = st.get("mouth_corner_lift_H", 0.0) * H
+        pts = [(x, self.face_y(abs(x), t_m) + 0.0015, z_m + lift * (2 * x / mw) ** 4)
+               for x in [mw * (-0.5 + i / 16) for i in range(17)]]
         bm = bm_tube(pts, mr)
         k = (mw / 2) / max(abs(vv.co.x) for vv in bm.verts)   # buiseinden exact op de spec-breedte
         for vv in bm.verts:
@@ -588,7 +604,10 @@ class Blockout:
             return ang_interp(a_deg, st["front_hairline_t"], st["side_hairline_t"], st["back_nape_t"])
 
         def thick(a_deg, t, t0):
-            mid = ang_interp(a_deg, st["front_thickness_H"] * H, vol["temples_each_side"] * H, vol["back"] * H)
+            # slaapvolume absoluut t.o.v. de spec-hoofdbreedte (niet t.o.v. de optisch smallere schedel)
+            w_here = self.head_ring_params(min(t, self.dome))[0]
+            temple = vol["temples_each_side"] * H + max(0.0, self.head_half - w_here)
+            mid = ang_interp(a_deg, st["front_thickness_H"] * H, temple, vol["back"] * H)
             edge = ang_interp(a_deg, st["edge_thickness_front_H"] * H, vol["above_ears"] * H, vol["nape"] * H)
             q = min(1.0, max(0.0, (t - t0) / st["edge_blend_t"]))
             q = q * q * (3 - 2 * q)
@@ -670,7 +689,9 @@ class Blockout:
                 L = row["len"] * H * rng.uniform(0.85, 1.15)
                 T = B + flow * L + N * row.get("tip_lift_H", 0.03) * H
                 Cc = B + flow * L * 0.5 + N * row.get("lift_H", 0.045) * H
-                bm = bm_lock(B, Cc, T, row["w"] * H * rng.uniform(0.9, 1.1), row["th"] * H, N)
+                bm = bm_lock(B, Cc, T, row["w"] * H * rng.uniform(0.9, 1.1), row["th"] * H, N,
+                             width_shape=row.get("width_shape", 0.55),
+                             wave=row.get("wave_H", 0.0) * H * rng.uniform(-1, 1), waves=row.get("waves", 1.0))
                 fit(bm, B, None, flow)
                 self.sc.obj_from_bm(f"HAIR_FLOW_{ri}_{k:02d}", bm, self.m["hair"], "HAIR", "hair_lock")
 
@@ -680,7 +701,8 @@ class Blockout:
             d = Vector(lk["dir"]).normalized()
             T = B + d * lk["len"] * H
             Cc = B + d * lk["len"] * H * 0.5 + N * lk.get("lift_H", 0.03) * H + Vector(lk.get("bend", (0, 0, 0)))
-            bm = bm_lock(B, Cc, T, lk["w"] * H, lk["th"] * H, N)
+            bm = bm_lock(B, Cc, T, lk["w"] * H, lk["th"] * H, N, width_shape=lk.get("width_shape", 0.55),
+                         wave=lk.get("wave_H", 0.0) * H, waves=lk.get("waves", 1.0))
             fit(bm, B, lk.get("pin"), d)
             self.sc.obj_from_bm(f"HAIR_LOCK_{lk['id']}", bm, self.m["hair"], "HAIR", "hair_lock")
 
@@ -700,7 +722,13 @@ class Blockout:
             my_ = self.face_y(abs(mid.x), self.t_of_z(mid.z)) - fl.get("lift_H", 0.06) * H
             Cc = Vector((mid.x, min(mid.y, my_), mid.z))
             nref = Vector((0, -1, 0.35))
-            bm = bm_lock(B, Cc, T, fl["w"] * H, fl["th"] * H, nref)
+            bm = bm_lock(B, Cc, T, fl["w"] * H, fl["th"] * H, nref, width_shape=fl.get("width_shape", 0.4),
+                         wave=fl.get("wave_H", 0.0) * H, waves=fl.get("waves", 1.0))
+            # nergens lager dan het spec-anker (wenkbrauw-bovenkant + 0.10 H)
+            floor_z = brow_top + 0.10 * H
+            mz = min(v.co.z for v in bm.verts)
+            if mz < floor_z:
+                scale_about(bm, B, (B.z - floor_z) / (B.z - mz))
             self.sc.obj_from_bm(f"HAIR_FORELOCK_{fl['id']}", bm, self.m["hair"], "HAIR", "hair_forelock")
         self.brow_top = brow_top
 

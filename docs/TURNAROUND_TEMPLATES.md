@@ -4,7 +4,7 @@
 > er is geen character op getekend. De definitieve views van Mahir en Malik worden er later op gemaakt en
 > daarna automatisch gevalideerd.
 >
-> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (v1.3.0).
+> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (Mahir v1.4.0, Malik v1.3.0).
 > Visuele identity source of truth: `characters/_reference/mm_character_sheet_v001.png`.
 > Bij een maatconflict wint de YAML; bij een identity-conflict wint de goedgekeurde character reference.
 

@@ -152,6 +152,18 @@ EEVEE en Workbench hebben een GPU/EGL nodig en zijn in een headless omgeving nie
     met een vaste seed, dus reproduceerbaar en asymmetrisch;
   - accentlokken op kruin en voorkant; pins op de spec-haartop en -haarbreedte;
   - automatisch begrensd op het haarvolume achter; oren vrij.
+**Nieuw in style/builder v3.0.0 (iteratie v003, likeness pass, alleen het hoofd):**
+- **Gezicht:** breedste punt op wanghoogte, schedel erboven optisch smaller (maximaal 0,95 van de spec-breedte);
+  vollere, lagere wangen. Het slaapvolume blijft absoluut t.o.v. de spec-breedte.
+- **Ogen:** gebogen lidranden die de ronding van het oog volgen. De buitenooghoek ligt iets hoger. Dunnere leden.
+  Minimale symmetrische mondhoek-lift (1,5 mm) voor een vriendelijk-neutrale uitdrukking.
+- **Wenkbrauwen:** meer boog (positie, lengte en dikte ongewijzigd).
+- **Neus:** compacte knop, veel minder brug; projectie vooral in de punt.
+- **Haar:**
+  - minder, maar bredere en golvende lokken (`wave_H`);
+  - 3 grote ponylokken schuin over het voorhoofd, nooit lager dan het spec-anker;
+  - hogere, dunne voorrand van de haarkap (geen "pet-rand").
+
 - **Lichaam:** armen, dijen en onderbenen ±15–20% voller; de dijen sluiten exact aan op de spec-heupbreedte (221 mm).
   Vollere trapezius en nekbasis; zacht buikje.
 
@@ -278,23 +290,21 @@ validators); blockout-builder.
 De templates tonen nu het gewricht (cirkel), het acromion (vierkantje) en de bovencontour (stippellijn).
 Geen enkele v1.0-lichaamsmaat is gewijzigd. Mahir: gewricht (114,9 mm; 756,6 mm), elleboog 635,0 mm, pols 528,2 mm.
 
-## 9b. Nieuwe spec-contradictie: zichtbare oogopening (beslissing nodig)
+## 9b. Zichtbare oogopening: opgelost in spec v1.4.0
 
-De spec combineert vier eisen die niet tegelijk kunnen:
-- oogopening **0,78 E** (46,8 mm);
-- iris **0,68 E** (40,8 mm), gecentreerd op de ooglijn;
-- bovenlid bedekt **±10%** van de iris;
-- onderlid "raakt de iris net niet".
+**Het probleem (v002):** de spec combineerde vier eisen die niet tegelijk konden:
+- opening 0,78 E;
+- iris 0,68 E, gecentreerd op de ooglijn;
+- bovenlid bedekt ±10% van de iris;
+- onderlid net onder de iris.
 
-Met iris, positie en 10%-lid (door de eigenaar expliciet te behouden) wordt de zichtbare opening maximaal ±0,64 E.
-**Gemeten: 38,3 mm (−8,5 mm).**
-
-De validator meldt dit als **WARNING** (niet verborgen, niet als modelfout).
-
-**Opties:**
-- (a) de opening herdefiniëren als oogbolhoogte (lidrand tot lidrand = gevolg);
-- (b) de opening verlagen naar 0,64 E;
-- (c) de irisdiameter of de lidbedekking aanpassen.
+**Besluit van de eigenaar (2026-09-26):** de zichtbare opening wordt **0,64 E** (38,4 mm). Iris, ooglijn, 10%-bovenlid
+en onderlid blijven.
+- **Afgeleid:** de bovenlidrand ligt +0,272 E boven de ooglijn, de onderlidrand −0,368 E (≈ 1,7 mm onder de iris).
+- **Wenkbrauwen:** `gap_above_eye` is herschreven van 0,25 E naar 0,32 E (t.o.v. de nieuwe opening). De absolute
+  positie van de wenkbrauwen is daardoor **ongewijzigd**; hetzelfde geldt voor het voorlok-anker.
+- **Oogbol:** de hoogte (`eyeball_height_E`, stijl) is losgekoppeld van de zichtbare opening. De validator meet de opening
+  tussen de lidranden, in het eigen oogframe, in het midden van het oog.
 
 ## 10. Beperkingen
 

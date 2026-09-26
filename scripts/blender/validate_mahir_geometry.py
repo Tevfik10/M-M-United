@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blockout_builder as BB  # noqa: E402
@@ -119,8 +119,8 @@ def main():
         eye = g.pts(f"eye_{s}")
         chk(f"eye_line_{s}", loc(f"EYE_{s}").z, lm["eye_line"], what="midden oog = ooglijn")
         chk(f"eye_width_{s}", max(p.x for p in eye) - min(p.x for p in eye), E, what="oogbreedte E")
-        chk(f"eye_opening_{s}", zmax(eye) - zmin(eye), spec["eyes"]["opening_height"]["E"] * E,
-            what="ooghoogte (opening)")
+        info(f"eyeball_height_{s}", zmax(eye) - zmin(eye), "oogbolhoogte (stijl, achter de oogleden)",
+             "de gelockte oogopening is de ZICHTBARE opening tussen de leden (spec v1.4.0)")
     eL, eR = g.pts("eye_L"), g.pts("eye_R")
     chk("eye_gap", min(p.x for p in eL) - max(p.x for p in eR), spec["eyes"]["gap_between_eyes"]["E"] * E,
         what="afstand tussen de ogen (binnenhoeken)")
@@ -128,8 +128,25 @@ def main():
     for s in ("L", "R"):
         eo = bpy.data.objects[f"{P}_EYE_{s}"]
         ir, cz = eo["mm_iris_radius"], eo.matrix_world.translation.z
-        up = [p for p in g.pts(f"lid_upper_{s}")]
-        lo = [p for p in g.pts(f"lid_lower_{s}")]
+        # lidranden gemeten in het midden van het oog, in het EIGEN oogframe (het oog volgt de kromming van
+        # het gezicht) en alleen aan de voorkant; de rand is gebogen naar de ooghoeken
+        C = eo.matrix_world.translation
+        yaw, kx = eo["mm_eye_yaw"], eo["mm_eye_xscale"]
+        Rinv = Matrix.Rotation(-yaw, 3, "Z")
+
+        def local(p):
+            q = p - C
+            return Rinv @ Vector((q.x / kx, q.y, q.z))
+
+        def mid_front(ps):
+            out = []
+            for p in ps:
+                l = local(p)
+                if abs(l.x) < 0.003 and l.y < 0:
+                    out.append(p)
+            return out
+        up = mid_front(g.pts(f"lid_upper_{s}"))
+        lo = mid_front(g.pts(f"lid_lower_{s}"))
         up_edge, lo_edge = zmin(up), zmax(lo)
         cover = (cz + ir - up_edge) / (2 * ir)
         checks.append({"id": f"upper_lid_iris_cover_{s}", "status": "PASS" if abs(cover - 0.10) <= 0.02 else "FAIL",
@@ -139,10 +156,8 @@ def main():
         checks.append({"id": f"lower_lid_below_iris_{s}", "status": "PASS" if 0 < gap <= 0.004 else "FAIL",
                        "measured_m": round(gap, 5), "expected_m": None, "delta_mm": round(gap * 1000, 2), "tol_mm": None,
                        "what": "onderlid net onder de iris (0 < gat <= 4 mm)", "note": ""})
-        chk(f"eye_visible_opening_{s}", up_edge - lo_edge, spec["eyes"]["opening_height"]["E"] * E, warn_only=True,
-            what="zichtbare oogopening tussen de oogleden",
-            note="SPEC-CONTRADICTIE: opening 0.78E is niet te combineren met iris 0.68E (gecentreerd), "
-                 "bovenlid 10% iris en onderlid net onder de iris (max. ±0.64E). Beslissing nodig; zie docs.")
+        chk(f"eye_visible_opening_{s}", up_edge - lo_edge, spec["eyes"]["opening_height"]["E"] * E,
+            what="zichtbare oogopening tussen de oogleden (spec v1.4.0: 0.64E)")
     # wenkbrauwen: lengte uit de spec
     for s in ("L", "R"):
         bw = g.pts(f"brow_{s}")

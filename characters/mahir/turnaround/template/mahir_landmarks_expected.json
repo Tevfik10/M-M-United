@@ -1,6 +1,6 @@
 {
   "character": "mahir",
-  "spec_version": "1.3.0",
+  "spec_version": "1.4.0",
   "note": "Verwachte landmark-y (px) per view. Kopieer naar final/<naam>_landmarks.json en vul de GEMETEN y-waarden van de definitieve render in.",
   "sets": {
     "body": {
