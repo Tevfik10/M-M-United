@@ -1,6 +1,7 @@
 # Mahir: parametrisch 3D-blockout (Fase 2A)
 
-> **Status:** blockout v1 gereviewd: **needs visual corrections** (zie §8). Dit is **niet** het definitieve character model:
+> **Status:** iteratie **v002** (visual correction pass), zie §8.2. v001 is gearchiveerd (§8.1).
+> Dit is **niet** het definitieve character model:
 > geen sculpt, kleding, textures of rig. Het blockout controleert de geometrie van `modeling_spec.yaml` in 3D.
 
 ## 1. Rollen: strikt gescheiden
@@ -38,16 +39,19 @@ Dat komt overeen met de view-definities in `modeling_spec.yaml → turnaround`.
 
 ```
 characters/mahir/model/blockout/
-├── mahir_blockout.blend                  # gegenereerd (compressed)
+├── mahir_blockout.blend                  # gegenereerd (compressed), altijd de laatste iteratie
 ├── mahir_blockout_style.yaml             # artistieke interpretatie (handmatig beheerd)
-├── renders/
-│   ├── mahir_blockout_{front,left,right,back,three_quarter}.png   # 2400×3200, 2,5 px/mm
-│   ├── head/mahir_blockout_head_{…}.png                           # 2400×2400, 6 px/mm
-│   └── mahir_blockout_overview.png                                # sheet voor menselijke review
-└── validation/
-    ├── mahir_geometry_report.{json,md}   # mesh vs spec, afwijkingen in mm
-    ├── mahir_landmarks_measured.json     # gemeten landmarks in template-pixels
-    └── turnaround/mahir/…                # rapport van scripts/turnaround/validate_turnaround.py
+└── iterations/
+    ├── v001/                             # eerste blockout (gearchiveerd, .blend in commit db9eaa9)
+    └── v002/                             # visual correction pass
+        ├── renders/
+        │   ├── mahir_blockout_{front,left,right,back,three_quarter}.png   # 2400×3200, 2,5 px/mm
+        │   ├── head/mahir_blockout_head_{…}.png                           # 2400×2400, 6 px/mm
+        │   └── mahir_blockout_overview.png                                # sheet voor menselijke review
+        └── validation/
+            ├── mahir_geometry_report.{json,md}   # mesh vs spec, afwijkingen in mm
+            ├── mahir_landmarks_measured.json     # gemeten landmarks in template-pixels
+            └── turnaround/mahir/…                # rapport van validate_turnaround.py
 scripts/blender/
 ├── blockout_builder.py        # generieke parametrische builder (herbruikbaar voor Malik)
 ├── build_mahir_blockout.py    # bouwt + bewaart Mahir
@@ -70,7 +74,7 @@ scripts/blender/
 
 **Alles in één keer**
 ```bash
-BLENDER=/pad/naar/blender scripts/blender/run_mahir_blockout.sh      # volledige resolutie (~10-15 min CPU)
+BLENDER=/pad/naar/blender ITER=v002 scripts/blender/run_mahir_blockout.sh   # volledige resolutie (~12 min CPU)
 BLENDER=/pad/naar/blender scripts/blender/run_mahir_blockout.sh --preview   # snelle 25%-renders (validator faalt dan op canvas)
 ```
 
@@ -134,6 +138,23 @@ EEVEE en Workbench hebben een GPU/EGL nodig en zijn in een headless omgeving nie
     begrensd binnen haartop, haarbreedte en haarvolume achter.
 - **Mannequinkleur** `#9AA3AD` voor romp en ledematen: een neutrale bodysuit, nog geen kleding.
 
+**Nieuw in style/builder v2.0.0 (iteratie v002):**
+- **Gezichtsvolumes** (`face_volumes`): wangen, onderwang, oogkassen en een lichte wenkbrauwboog, vloeiend in het
+  hoofdoppervlak. Ze zijn begrensd door de spec-hoofdbreedte en werken niet onder t = 0,07, dus de kinbreedte van
+  91 mm blijft exact.
+- **Oogleden** (`lids`): een zwaar bovenlid dat exact 10% van de iris bedekt (spec) en een zachte onderrand net
+  onder de iris.
+- **Wenkbrauwen** (`brow_shape`): taps, binnenkant zwaarder, lichte boog. Dikte, lengte en 8° komen uit de spec.
+- **Neus** (`nose`): één brede knop (breedte = spec), 15° opgewipt, op een lage ingebedde basis. De neuspunt ligt exact
+  op de spec-hoogte en -projectie.
+- **Haar** (`flow`, `locks`, `forelocks`):
+  - rijen overlappende brede lokken langs een stroming (voor omhoog/achteruit, zij achteruit, achter omlaag),
+    met een vaste seed, dus reproduceerbaar en asymmetrisch;
+  - accentlokken op kruin en voorkant; pins op de spec-haartop en -haarbreedte;
+  - automatisch begrensd op het haarvolume achter; oren vrij.
+- **Lichaam:** armen, dijen en onderbenen ±15–20% voller; de dijen sluiten exact aan op de spec-heupbreedte (221 mm).
+  Vollere trapezius en nekbasis; zacht buikje.
+
 ## 6. Landmarks en objecten
 
 **Landmark-empties** (collectie `LANDMARKS`, niet zichtbaar in renders, `mm_source = modeling_spec.yaml`):
@@ -165,7 +186,9 @@ EEVEE en Workbench hebben een GPU/EGL nodig en zijn in een headless omgeving nie
 
 Resultaten: zie §8.
 
-## 8. Resultaat blockout v1
+## 8. Resultaten
+
+### 8.1 Iteratie v001 (gearchiveerd)
 
 **Geometrie** (`validation/mahir_geometry_report.md`): **64 PASS · 0 WARNING · 4 FAIL** (+1 INFO).
 - De enige FAILs zijn het spec-conflict uit §9:
@@ -205,28 +228,41 @@ Resultaten: zie §8.
 (`mahir_blockout_style.yaml` en de vormfuncties in de builder) moet worden verbeterd. `modeling_spec.yaml`
 hoeft daarvoor niet te veranderen. Daarnaast is een beslissing nodig over het armconflict (§9).
 
-## 9. Spec-conflict: schoudergewricht en A-pose (beslissing nodig)
+## 9. Schoudergewricht en A-pose: opgelost in spec v1.3.0 (optie A)
 
-In spec **v1.1.0** heb ik de A-pose-constructie gedefinieerd als een **lijn vanaf het acromion**
-(de bovenkant van de schouder, op de schouderlijn), met elleboog en pols óp die lijn.
+**Het probleem (v001):** de A-pose-constructie (v1.1.0) liet de armas door het **acromion** lopen. Een arm met volume
+zou dan boven de gelockte schouderlijn uitsteken.
 
-Een arm met echte dikte kan niet om die lijn heen liggen zonder **boven de gelockte schouderlijn (0,793 m)
-uit te steken**: ±21 mm bij een armstraal van 32 mm. Het blockout houdt daarom de **gelockte v1.0-waarden** aan:
-- schouderlijn en schouderbreedte;
-- armsegment-lengtes;
-- de hoek van 45°.
+**Besluit van de eigenaar (2026-09-26): optie A.**
+- Het **schoudergewricht** is het gewrichtscentrum. Het ligt **één armstraal** (`arm_radius_at_shoulder` = 0,14 H =
+  36,4 mm) **onder** de gelockte schouderlijn, zó dat de bovencontour van de bovenarm precies door het acromion loopt:
+  - `z = schouderlijn − r`
+  - `|x| = acromion_x − r (1 − cos a) / sin a` (bij 45°: `− 0,414 r`)
+- Elleboog, pols en vingertop worden daarvan afgeleid via de gelockte segmentlengtes.
 
-Het schoudergewricht ligt één armstraal lager en binnenwaarts, zodat de **bovencontour** van de arm door het
-acromion loopt. Gevolg: elleboog en pols liggen **±32 / ±30 mm lager** dan de templateconstructie.
-De validator rapporteert dat eerlijk als FAIL.
+**Waar vastgelegd:** `modeling_spec.yaml → turnaround.arm_pose.shoulder_joint`; `mm_spec.py` (templates én
+validators); blockout-builder.
+
+De templates tonen nu het gewricht (cirkel), het acromion (vierkantje) en de bovencontour (stippellijn).
+Geen enkele v1.0-lichaamsmaat is gewijzigd. Mahir: gewricht (114,9 mm; 756,6 mm), elleboog 635,0 mm, pols 528,2 mm.
+
+## 9b. Nieuwe spec-contradictie: zichtbare oogopening (beslissing nodig)
+
+De spec combineert vier eisen die niet tegelijk kunnen:
+- oogopening **0,78 E** (46,8 mm);
+- iris **0,68 E** (40,8 mm), gecentreerd op de ooglijn;
+- bovenlid bedekt **±10%** van de iris;
+- onderlid "raakt de iris net niet".
+
+Met iris, positie en 10%-lid (door de eigenaar expliciet te behouden) wordt de zichtbare opening maximaal ±0,64 E.
+**Gemeten: 38,3 mm (−8,5 mm).**
+
+De validator meldt dit als **WARNING** (niet verborgen, niet als modelfout).
 
 **Opties:**
-- **A (advies):** spec v1.3 definieert het schoudergewricht als gewrichtscentrum (acromion − armstraal) en leidt
-  elleboog en pols daarvan af. Daarna templates regenereren. Er verandert geen gelockte v1.0-waarde.
-- **B:** de constructielijn blijft, maar wordt geherdefinieerd als *bovencontour* van de arm. De elleboog- en
-  pols-landmarks worden dan de gewrichtscentra eronder. Dit is numeriek hetzelfde als A.
-- **C:** het gewricht op het acromion houden en een verhoogde schouder accepteren. Dat breekt de gelockte schouderlijn;
-  **afgeraden**.
+- (a) de opening herdefiniëren als oogbolhoogte (lidrand tot lidrand = gevolg);
+- (b) de opening verlagen naar 0,64 E;
+- (c) de irisdiameter of de lidbedekking aanpassen.
 
 ## 10. Beperkingen
 

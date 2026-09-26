@@ -4,7 +4,7 @@
 > er is geen character op getekend. De definitieve views van Mahir en Malik worden er later op gemaakt en
 > daarna automatisch gevalideerd.
 >
-> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (v1.2.0).
+> Geometrische source of truth: `characters/<naam>/modeling_spec.yaml` (v1.3.0).
 > Visuele identity source of truth: `characters/_reference/mm_character_sheet_v001.png`.
 > Bij een maatconflict wint de YAML; bij een identity-conflict wint de goedgekeurde character reference.
 
@@ -102,7 +102,8 @@ deze tabel is een kopie ter inzage.
   H-liniaal rechts (hoofdhoogtes vanaf de schedeltop, tick per 0,5 H); titelblok met character, set, view,
   schaal, spec- en templateversie.
 - **front / back (body):** breedtemarkers voor hoofd, haarsilhouet, schouders (acromion) en heupen;
-  A-pose-armconstructie (45°, gestrekt) met cirkels op acromion, elleboog, pols en vingertop.
+  A-pose-armconstructie (45°, gestrekt) vanaf het **schoudergewricht** (spec v1.3.0), met cirkels op gewricht,
+  elleboog, pols en vingertop; het acromion als vierkantje, met de bovencontour van de bovenarm als stippellijn.
 - **three_quarter:** dezelfde markers, lateraal × cos 45° (**indicatief**: diepte telt niet mee in een orthografische ¾).
 - **left / right:** de middellijn is de loodlijn (plumb line). De head-set toont de hoofddiepte
   (**maat exact, positie indicatief**: gecentreerd op de middellijn).
@@ -218,9 +219,11 @@ python3 -m unittest tests.test_turnaround -v
    - Mahirs grote, uitstekende oren zijn een identity feature; die van Malik zijn duidelijk minder prominent.
    - In de templates is het oor geen indicatieve lijn meer. De validator controleert het als optionele landmark.
 2. **Enkelhoogte: bevestigd.** Mahir 65 mm (0,25 H), Malik 59 mm (0,23 H).
-3. **Elleboog en pols: bewuste vereenvoudiging.** Ze worden berekend met een **gestrekte** arm in A-pose 45°.
-   De 10° elleboogbuiging uit de spec zit niet in de constructie; het effect is < 1 cm en voor deze reference
-   templates niet relevant. Vastgelegd in `turnaround.arm_pose.elbow_bend_deg_ignored`.
+3. **Elleboog en pols: bewuste vereenvoudiging.** Ze worden berekend met een **gestrekte** arm in A-pose 45°,
+   vanaf het **schoudergewricht** (spec v1.3.0, optie A: gewrichtscentrum één armstraal onder de schouderlijn,
+   bovencontour van de arm door het acromion). De 10° elleboogbuiging uit de spec zit niet in de constructie;
+   het effect is < 2 mm en voor deze reference templates niet relevant. Vastgelegd in
+   `turnaround.arm_pose.shoulder_joint` en `turnaround.arm_pose.elbow_bend_deg_ignored`.
 4. **Voorlopig indicatief** (`turnaround.provisional`): de laterale posities in de **three_quarter**-view en de
    **positie** van de hoofddiepte in left/right. Deze worden visueel gelockt bij goedkeuring van de
    daadwerkelijke character turnaround. De validator controleert daar alleen hoogtes en silhouet.

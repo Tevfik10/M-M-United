@@ -5,6 +5,8 @@
 >
 > **Status:** spec **v1.0 gelockt** (2026-09-24); v1.1.0 voegt additief enkelhoogte, turnaround-instellingen en toleranties toe;
 > **v1.2.0** (2026-09-25) legt de oorhoogte numeriek vast en bevestigt de overige open punten. Geen andere proportie is gewijzigd.
+> **v1.3.0** (2026-09-26): schoudergewricht = gewrichtscentrum, één armstraal onder de schouderlijn (optie A);
+> elleboog en pols worden daarvan afgeleid. Geen v1.0-lichaamsmaat gewijzigd. Zie `MAHIR_BLOCKOUT.md` §9.
 > Templates en validator: [`TURNAROUND_TEMPLATES.md`](TURNAROUND_TEMPLATES.md).
 >
 > **Source of truth:** `modeling_spec.yaml` voor alle maten (bij een maatconflict wint de YAML);
