@@ -3,7 +3,7 @@
 Blender/bpy-productiepipeline voor een YouTube-serie rond Mahir en Malik.
 
 **Status:** modeling spec v1.2.0 (v1.0-proporties gelockt) · turnaround-templates en validator gereed ·
-Mahir: face-spec v1.5.0 (gelockt) · base mesh v003.5 · sculpt head v001 + art-directed head v002; handmatige modeling-stap nodig (zie docs).
+Mahir: face-spec v1.5.0 (gelockt) · base mesh v003.5 · sculpt head v001 + art-directed head v002 · v003 = handmatige modeling (klaargezet, zie `characters/mahir/model/sculpt/v003_manual/README.md`).
 
 | Document | Inhoud |
 |---|---|
