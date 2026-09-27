@@ -1,0 +1,115 @@
+# =====================================================================
+# MAHIR HEAD v002: ART-DIRECTED PASS (Fase 2B.2)
+#
+# Handmatig gekozen vormen (geen generator): elke controlepunt, contour en stroke hieronder is met de hand
+# geplaatst en per iteratie naast de hero-reference beoordeeld. Het script past ze toe op
+# characters/mahir/model/sculpt/v001/mahir_sculpt_head_v001.blend (startbasis).
+# Spec v1.5.0 blijft de geometrische guardrail (validator); oorpositie en haarbreedte zijn NOG NIET definitief
+# en mogen binnen de v1.5.0-ranges bewegen.
+#
+# Hoofdframe voor haar: bol-coördinaten vanuit c = (0, -0.005, 1.000) m:
+#   az = graden rond het hoofd (0 = voor/-Y, 90 = Mahirs LINKERkant/+X, 180 = achter, 270 = rechterkant/-X)
+#   el = graden boven de horizontaal door c;  lift = mm boven het huidoppervlak (langs de straal)
+# =====================================================================
+
+art_version: 2.0.0
+start_blend: characters/mahir/model/sculpt/v001/mahir_sculpt_head_v001.blend
+head_center_m: [0.0, -0.005, 1.0]
+
+ears:
+  bottom_above_chin_m: 0.033     # nog niet definitief (range 0.028-0.052)
+  y_m: 0.0052
+  # C-vormige buitencontour (u = naar achteren, v = omhoog, mm; ongeschaald, wordt op 78 mm gepind).
+  # Volgorde: voorboven (aanhechting) -> over de top -> achterkant -> lel -> voorrand (tragus) terug omhoog.
+  # rim: 1 = opgerolde helix, 0 = geen rand (lel/aanhechting)
+  outline:
+    - [-12, 31, 0.3]
+    - [-6, 37.5, 0.9]
+    - [3, 39.5, 1.0]
+    - [12, 37, 1.0]
+    - [19.5, 29, 1.0]
+    - [23.5, 17, 1.0]
+    - [24, 4, 1.0]
+    - [22, -8, 1.0]
+    - [17.5, -19, 0.9]
+    - [11, -28, 0.6]
+    - [4, -35.5, 0.2]
+    - [-3.5, -39, 0.0]
+    - [-10, -35, 0.0]
+    - [-13, -27, 0.0]
+    - [-14.5, -19, 0.0]
+    - [-16, -11, 0.0]
+    - [-16.5, 0, 0.0]
+    - [-16, 12, 0.0]
+    - [-15, 23, 0.1]
+  concha_center: [-3.5, -5.0]
+  # voorkant-profiel (w in mm) van concha-midden (r=0) naar de rand (r=1)
+  front_profile: [[0.0, -5.0], [0.30, -4.4], [0.48, -1.6], [0.62, 2.4], [0.72, 2.2], [0.80, 1.2], [0.88, 4.4], [0.95, 5.6], [1.0, 3.2]]
+  flat_profile:  [[0.0, -5.0], [0.30, -4.4], [0.48, -1.2], [0.62, 1.2], [0.80, 2.4], [0.92, 2.8], [1.0, 1.0]]   # lel/voorrand
+  back_w_mm: -6.0                 # achterkant van de oorschelp
+  antihelix_back_only: true       # antihelix alleen in de achterste helft (eenvoudige Y-vorm)
+  tragus: {u: -13.0, v: -8.0, radii: [3.6, 5.2, 3.4], w: 1.8}
+  cup_mm: 5.0                     # achterrand buigt naar voren: het oor leest als kom, ook in front view
+  root: {u: -13.0, v: -2.0, w: -5.0, inward_mm: 10.0, radii: [12.0, 10.0, 30.0]}
+  voxel_mm: 0.45
+  smooth_iterations: 3
+
+hair:
+  width_m: 0.350                  # nog niet definitief (range 0.34-0.36)
+  cap:
+    # haarmassa onder de clumps: gelofte schil op het hoofd, schone haarlijn (geen gekartelde rand)
+    # hairline_el = laagste el (graden) per az; thickness_mm = dikte per az; top_mm = dikte op de kruin
+    hairline_el: [[0, 40], [40, 30], [70, 8], [90, -2], [120, -15], [150, -40], [180, -52], [210, -40],
+                  [240, -15], [270, -2], [290, 8], [320, 30], [360, 40]]
+    thickness_mm: [[0, 9], [55, 18], [90, 26], [135, 20], [180, 14], [225, 20], [270, 26], [305, 18], [360, 9]]
+    top_mm: 20
+    edge_blend_deg: 12
+  # clumps: pts = [az, el, lift_mm] (pad door alle punten, lift boven de HUID), w/th = breedte/dikte in mm,
+  # twist = graden verdraaiing langs de lengte, group = front/top/side/back
+  clumps:
+    # FRONT: drie diagonale ponylokken naar Mahirs rechterkant (-X)
+    - {id: F1, group: front, w: 62, th: 22, twist: -8,  pts: [[30, 70, 16], [18, 56, 18], [6, 42, 12], [354, 31, 5]]}
+    - {id: F2, group: front, w: 70, th: 24, twist: -10, pts: [[10, 74, 16], [352, 58, 20], [336, 44, 13], [322, 33, 5]]}
+    - {id: F3, group: front, w: 56, th: 20, twist: -6,  pts: [[345, 70, 16], [322, 58, 18], [304, 46, 12], [290, 37, 6]]}
+    # TOP: grote golvende clumps omhoog en naar achteren; grote golf naar Mahirs rechterkant
+    - {id: T1, group: top, w: 90, th: 36, twist: 12,  pts: [[20, 62, 18], [350, 76, 36], [305, 76, 48], [272, 62, 44]]}
+    - {id: T2, group: top, w: 84, th: 34, twist: -14, pts: [[60, 60, 18], [70, 76, 34], [115, 76, 40], [150, 62, 34]]}
+    - {id: T3, group: top, w: 78, th: 32, twist: 10,  pts: [[330, 60, 18], [298, 64, 32], [258, 54, 38], [234, 40, 32]]}
+    - {id: T4, group: top, w: 86, th: 34, twist: 6,   pts: [[5, 82, 20], [150, 86, 34], [182, 70, 28], [190, 50, 22]]}
+    # SIDES: korte brede clumps boven de oren, naar buiten (oren blijven vrij)
+    - {id: SL, group: side, w: 74, th: 30, twist: 0,  pts: [[50, 44, 18], [76, 34, 36], [92, 26, 56], [102, 22, 68]]}
+    - {id: SR, group: side, w: 74, th: 30, twist: 0,  pts: [[308, 42, 18], [284, 32, 34], [268, 24, 54], [258, 20, 66]]}
+    - {id: SL2, group: side, w: 60, th: 24, twist: 0, pts: [[66, 24, 16], [88, 14, 34], [104, 8, 46]]}
+    - {id: SR2, group: side, w: 60, th: 24, twist: 0, pts: [[294, 26, 16], [272, 16, 32], [256, 9, 44]]}
+    # BACK: korte overlappende clumps die naar de schedel toe lopen (taps achterhoofd)
+    - {id: B1, group: back, w: 80, th: 30, twist: 4,  pts: [[148, 58, 16], [172, 38, 23], [184, 12, 17], [190, -18, 6]]}
+    - {id: B2, group: back, w: 80, th: 30, twist: -4, pts: [[214, 54, 16], [200, 34, 23], [190, 8, 17], [174, -24, 6]]}
+    - {id: B3, group: back, w: 64, th: 24, twist: 0,  pts: [[180, 36, 12], [180, 14, 17], [180, -12, 11], [181, -36, 3]]}
+
+eyes:
+  cornea: {radius_iris: 1.10, bulge_mm: 2.2, offset_mm: 0.15}
+  strokes:   # in het oogframe: z t.o.v. de lidrand (mm), amount mm langs de normaal, radius mm
+    lid_crease: {dz_mm: 6.2, span: 0.90, amount_mm: -0.9, radius_mm: 1.9}
+    upper_lid:  {dz_mm: 2.8, span: 0.92, amount_mm: 0.45, radius_mm: 2.8}
+    lower_lid:  {dz_mm: -2.2, span: 0.80, amount_mm: 0.45, radius_mm: 1.8}
+    lower_crease: {dz_mm: -5.2, span: 0.60, amount_mm: -0.35, radius_mm: 2.2}
+  lash_outer_boost: 1.25          # buitenste helft wimperlijn iets dikker (zachtere, zelfverzekerde blik)
+
+brows:
+  depth_scale: 0.50
+  # dikteprofiel langs de wenkbrauw (0 = binnenkant, 1 = buitenkant), fractie van de spec-dikte
+  profile: [[0.0, 0.45], [0.12, 0.90], [0.30, 1.0], [0.55, 0.85], [0.80, 0.50], [1.0, 0.12]]
+
+nose:
+  smooth_radius_mm: 24.0
+  keep_tip_radius_mm: 9.0
+  smooth_iterations: 10
+  alar_crease: {amount_mm: -0.5, radius_mm: 2.0}
+
+mouth:
+  strokes:
+    upper_lip:   {dz_mm: 2.6, half_width_mw: 0.40, amount_mm: 0.9, radius_mm: 2.8}
+    lower_lip:   {dz_mm: -3.8, half_width_mw: 0.30, amount_mm: 1.2, radius_mm: 3.4}
+    corners:     {dz_mm: 0.4, amount_mm: -1.1, radius_mm: 3.0}
+    chin_crease: {dz_mm: -10.0, half_width_mw: 0.22, amount_mm: -0.5, radius_mm: 3.2}
+  line_radius_mm: 1.0
